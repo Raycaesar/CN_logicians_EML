@@ -1,0 +1,145 @@
+.profile-page {
+    --primary-color: #2c3e50;
+    --secondary-color: #c0392b;
+    --bg-color: #f9fbfd;
+    --text-color: #333;
+}
+
+.clf-page { --secondary-color: #16a085; }
+
+.profile-page nav { position: static; }
+
+.profile-page .nav-container {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: normal;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.profile-page .back-link {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.profile-page .back-link:hover { border-bottom: 1px solid white; }
+
+.profile-page .hero {
+    background: #e8f1f5;
+    padding: 3rem 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--secondary-color);
+}
+
+.profile-page .hero h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.profile-page .hero p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.profile-page .content-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 20px;
+}
+
+.profile-page .section-block {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    border-left: 5px solid var(--primary-color);
+}
+
+.profile-page .section-block h2 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.profile-page ul.pub-list {
+    list-style-type: square;
+    margin-left: 20px;
+}
+
+.profile-page ul.pub-list li { margin-bottom: 10px; }
+
+.profile-page footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    background: transparent;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+}
+
+.scholar-profile-page .photo-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.scholar-profile-page .photo-frame {
+    width: min(250px, 100%);
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border-radius: 8px;
+    background: #eef3f6;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.scholar-profile-page .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.scholar-profile-page .photo-position {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 10px;
+}
+
+.scholar-profile-page .photo-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.scholar-profile-page .photo-controls button {
+    padding: 8px 12px;
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    background: white;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.scholar-profile-page .photo-controls button:hover { background: #e8f1f5; }
+
+.scholar-profile-page .photo-error {
+    color: #8a2c1c;
+    margin-top: 10px;
+}
+
+.scholar-profile-page .directory-list {
+    margin: 1rem 0 0 1.25rem;
+}
+
+.scholar-profile-page .directory-list li { margin-bottom: 0.5rem; }

@@ -15,7 +15,7 @@ The project must remain a lightweight static website based on HTML, CSS, and van
 Before making substantial changes, read:
 
 1. this `AGENTS.md`;
-2. `revision/00_CN_logicians_EML_repository_audit.md`;
+2. `revision/CN_logicians_EML_repository_audit.md`;
 3. the files explicitly named in the current task.
 
 Treat the audit as the current defect register and staged modernization plan. Do not edit or rewrite the audit report.

@@ -15,7 +15,9 @@ This remained a static HTML/CSS/vanilla-JavaScript repair. It did not redesign t
 - The audit identifies `main` commit `63baa257952af57d73768b16518845097c625d55` as its audited source. That object is not present in the local Git object database.
 - Actual checked-out local branch: `controlled-modernization`.
 - Actual local `HEAD`, unchanged during Stage 1C: `63baa257fc841332c7de158c989ccb6675ab4059` (`2026-05-17T02:25:38+08:00`, `fix some bugs and wording problems`).
-- Work began from the user-supplied post-Stage-1A/1B working tree. No attempt was made to replace, reset, or reconcile that working tree through Git.
+- Work began from the user-supplied post-Stage-1A/1B working tree. During implementation, the Stage 1 changes remained working-tree changes over that `HEAD`; no attempt was made to replace, reset, commit, or reconcile them through Git.
+- The committed Stage 1 candidate subsequently reviewed by Work Max is `controlled-modernization` at `8b505d46ae303fd34eb89a1104d7b1fa2d01a978` (`refine page`). Its exact parent and merge base with `main` is `63baa257fc841332c7de158c989ccb6675ab4059`.
+- The RA-01–RA-04 closure repairs are later uncommitted working-tree changes against candidate `HEAD` `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`.
 
 ## 3. Scope completed
 
@@ -23,7 +25,7 @@ This remained a static HTML/CSS/vanilla-JavaScript repair. It did not redesign t
 - Completed the Stage 1B audit-directed scholarly corrections in Chinese and English.
 - Completed the Stage 1C five-stage proof stepper without changing the reviewed derivation.
 - Performed a complete local Stage 1 closure audit and one narrow closure repair to remove a residual, avoidable founder superlative from the Parry description.
-- Created this unified Stage 1 log.
+- Created this unified Stage 1 log as one of the candidate's repository-support files.
 
 ## 4. Audit issues addressed
 
@@ -53,9 +55,9 @@ This remained a static HTML/CSS/vanilla-JavaScript repair. It did not redesign t
 
 `ARCH-01`–`ARCH-04` were deliberately not treated as Stage 1 migrations.
 
-## 5. Files changed or created
+## 5. Repository inventory
 
-Changed across Stage 1:
+Website implementation files modified from `main` in the committed Stage 1 candidate:
 
 - `index.html`
 - `style.css`
@@ -66,11 +68,20 @@ Changed across Stage 1:
 - `CLF.html`
 - `README.md`
 
-Created:
+Repository-support files added to the committed candidate:
 
+- `AGENTS.md`
 - `revision/01_stage1_p1_repairs_implementation_log.md`
 
-No permanent test/support file was added. The behavior matrix used a temporary non-repository VM harness under `/tmp`.
+Audit material added to the committed candidate, separate from the website implementation and repository-support inventory:
+
+- `revision/CN_logicians_EML_repository_audit.md` (SHA-256 `180cb9b9f5c3cbc7b0e9ddd6936d0bbbcaf83c13836f6f91c6e078ea67b181e7`)
+
+The committed candidate also added `revision/CN_logicians_EML_repository_audit.md:Zone.Identifier`, a 25-byte generated Windows metadata sidecar. RA-01 removes only that sidecar in the closure working tree; it does not modify the audit Markdown file.
+
+Accordingly, `main..8b505d46ae303fd34eb89a1104d7b1fa2d01a978` contains 12 changed paths: eight modified website files, two added repository-support files, the added audit, and the added sidecar. With the RA-01 deletion applied, the base-to-closure working tree contains the same eight modified website files and three added Markdown files, but not the sidecar. The separately supplied Work Max re-audit and its untracked metadata sidecar are working-tree inputs, not files in the committed Stage 1 candidate or changes made by the Stage 1 implementation.
+
+No permanent test harness was added. The behavior matrix used a temporary non-repository VM harness under `/tmp`; `AGENTS.md` and this implementation log are permanent repository-support documents, not test harnesses.
 
 ## 6. Stage 1A technical and accessibility repairs
 
@@ -185,7 +196,7 @@ Material inspection and validation commands included:
 - A working-tree-versus-`HEAD` SHA-256 loop for all portrait binaries.
 - `python3 -m http.server 8124 --bind 127.0.0.1`.
 - A `curl` route loop covering homepage, both research pages, `CLF.html`, all five scholar IDs, missing ID, and unknown ID.
-- Read-only Git commands: `git rev-parse HEAD`, `git log -1`, `git branch --show-current`, `git cat-file -t`, `git status --short`, `git diff --name-only`, `git diff --stat`, `git diff --numstat -- portraits`, and `git diff --check`.
+- Read-only Git commands: `git rev-parse HEAD`, `git log -1`, `git branch --show-current`, `git cat-file -t`, `git status --short`, `git diff --name-only`, `git diff --stat`, `git diff --numstat -- portraits`, and `git diff --check`. The implementation-time `git diff --check` used no ref or range arguments: it checked the unstaged working-tree diff against the index while local `HEAD` was `63baa257fc841332c7de158c989ccb6675ab4059`; it did not test a base-to-candidate range. The RA-01–RA-04 closure recheck likewise used `git diff --check` with no ref or range arguments, checking the unstaged closure diff against the index at candidate `HEAD` `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`.
 
 No package was installed.
 
@@ -205,7 +216,8 @@ No package was installed.
 - Scholarly policy: 41 required reviewed markers and 14 forbidden/high-risk formulations; passed after the narrow Parry wording cleanup.
 - Portrait protection: all 10 working-tree hashes matched their `HEAD` blobs.
 - Audit file hash remained unchanged during Stage 1C.
-- `git diff --check`: passed.
+- Implementation-time `git diff --check` with no arguments (unstaged working tree versus index at `63baa257fc841332c7de158c989ccb6675ab4059`): passed. This was not a `main..candidate` range check.
+- RA-01–RA-04 closure `git diff --check` with no arguments (unstaged closure working tree versus index at `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`): passed.
 
 Initial validation runs included test-infrastructure-only errors: one nested-shell route-loop quoting error, one Python harness variable error, case sensitivity in one expected phrase, and early VM assertions that did not account for cross-realm arrays or prior legitimate topology render calls. The corrected commands/harness were rerun to the passing results above; none of those initial failures identified a site regression.
 
@@ -242,14 +254,14 @@ These limitations do not leave a known Stage 1 functional defect, but they requi
 ## 18. Protected material and files left unchanged
 
 - All 10 portrait binaries match their tracked `HEAD` blobs byte-for-byte by SHA-256.
-- The audit and its Zone Identifier were not edited during Stage 1C.
+- The audit and its Zone Identifier were not edited during Stage 1C. The later RA-01 closure deleted only the sidecar; the audit retained SHA-256 `180cb9b9f5c3cbc7b0e9ddd6936d0bbbcaf83c13836f6f91c6e078ea67b181e7`.
 - Existing public route filenames and all five scholar query IDs remain unchanged.
 - No Theme III, Theme IV, Resources, Timeline, or Network page was created.
 - No Stage 2 directory architecture was created.
 - `CLF.html` remains present and was neither redirected nor deleted.
 - No private scan or unauthorized source material was added.
 - The reviewed derivation formula sequence is unchanged by the recorded formula hash.
-- Local `HEAD` remained `63baa257fc841332c7de158c989ccb6675ab4059`; no Git write operation was performed.
+- During implementation, local `HEAD` remained `63baa257fc841332c7de158c989ccb6675ab4059` and no Git write operation was performed. The subsequently committed Stage 1 candidate is `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`; the RA-01–RA-04 closure repairs remain uncommitted working-tree changes against it.
 
 ## 19. Remaining known issues
 
