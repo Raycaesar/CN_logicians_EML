@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>学者档案 | Scholar Profile</title>
+    <link rel="stylesheet" href="style.css">
     <style>
         :root {
             --primary-color: #2c3e50;
@@ -28,9 +29,13 @@
         .content-container { max-width: 800px; margin: 2rem auto; padding: 0 20px; }
         
         .photo-container { text-align: center; margin-bottom: 2rem; }
-        .photo-container img { max-width: 250px; height: auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; }
-        .photo-container img:hover { transform: scale(1.02); }
-        .photo-hint { font-size: 0.85rem; color: #888; margin-top: 10px; }
+        .photo-frame { width: min(250px, 100%); aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; margin: 0 auto; border-radius: 8px; background: #eef3f6; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .photo-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+        .photo-position { font-size: 0.9rem; color: #555; margin-top: 10px; }
+        .photo-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .photo-controls button { padding: 8px 12px; border: 1px solid var(--primary-color); border-radius: 4px; background: white; color: var(--primary-color); cursor: pointer; font-weight: bold; }
+        .photo-controls button:hover { background: #e8f1f5; }
+        .photo-error { color: #8a2c1c; margin-top: 10px; }
 
         .section-block { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 2rem; border-left: 5px solid var(--primary-color); }
         .section-block h2 { color: var(--secondary-color); margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
@@ -38,50 +43,83 @@
         ul.pub-list { list-style-type: square; margin-left: 20px; }
         ul.pub-list li { margin-bottom: 10px; }
 
-        footer { text-align: center; padding: 20px; color: #777; font-size: 0.9rem; margin-top: 2rem; }
+        .directory-list { margin: 1rem 0 0 1.25rem; }
+        .directory-list li { margin-bottom: 0.5rem; }
+
+        footer { text-align: center; padding: 20px; color: #777; background: transparent; font-size: 0.9rem; margin-top: 2rem; }
     </style>
 </head>
 <body>
 
-    <nav>
+    <nav aria-label="Site navigation">
         <div class="nav-container">
             <a href="index.html" class="back-link" id="nav_back">← 返回主页 / Back to Home</a>
-            <button id="lang-toggle">EN / 中文</button>
+            <button id="lang-toggle" type="button">EN</button>
         </div>
     </nav>
 
     <header class="hero">
-        <h1 id="hero_name">加载中...</h1>
+        <h1 id="hero_name">学者档案 / Scholar Profiles</h1>
         <p id="hero_dates"></p>
         <p style="margin-top: 10px; font-weight: bold;" id="hero_title"></p>
     </header>
 
     <main class="content-container">
-        <div class="photo-container">
-            <img id="scholar_photo" src="" alt="Scholar Photo" onclick="nextPhoto()">
-            <p class="photo-hint" id="photo_hint">点击图片切换照片 / Click image to switch</p>
-        </div>
+        <section id="route-message" class="section-block" aria-labelledby="route-message-title" hidden>
+            <h2 id="route-message-title"></h2>
+            <p id="route-message-text"></p>
+            <ul id="scholar-directory-list" class="directory-list"></ul>
+        </section>
 
-        <div class="section-block">
-            <h2 id="sec_bio_title">生平简介</h2>
-            <p id="sec_bio_content"></p>
-        </div>
+        <noscript>
+            <section class="section-block">
+                <h2>学者目录 / Scholar Directory</h2>
+                <p>请启用 JavaScript 查看学者档案。请选择一位学者：/ Enable JavaScript to view a profile. Choose a scholar:</p>
+                <ul class="directory-list">
+                    <li><a href="scholar.html?id=shen-yuting">沈有鼎 / Shen Yuting</a></li>
+                    <li><a href="scholar.html?id=shen-youqian">沈有乾 / Eugene Shen</a></li>
+                    <li><a href="scholar.html?id=tang-zaozhen">湯璪真 / 汤璪真 / Tang Zaozhen / Tang Tsao-Chen</a></li>
+                    <li><a href="scholar.html?id=jin-yuelin">金岳霖 / Jin Yuelin</a></li>
+                    <li><a href="scholar.html?id=ladd-franklin">Christine Ladd-Franklin</a></li>
+                </ul>
+            </section>
+        </noscript>
 
-        <div class="section-block">
-            <h2 id="sec_logic_title">学术贡献</h2>
-            <p id="sec_logic_content"></p>
-        </div>
+        <section id="profile-content" hidden>
+            <figure class="photo-container" aria-labelledby="photo-position">
+                <div class="photo-frame">
+                    <img id="scholar_photo" src="portraits/shen-yuting/shen1.jpg" alt="Portrait of Shen Yuting" width="250" height="333" decoding="async">
+                </div>
+                <figcaption id="photo-position" class="photo-position" role="status" aria-live="polite"></figcaption>
+                <div id="photo-controls" class="photo-controls">
+                    <button id="previous-photo" type="button">Previous image</button>
+                    <button id="next-photo" type="button">Next image</button>
+                </div>
+                <p id="photo-error" class="photo-error" role="status" hidden></p>
+            </figure>
 
-        <div class="section-block">
-            <h2 id="sec_pub_title">主要著作与发表</h2>
-            <ul class="pub-list" id="pub_list"></ul>
-        </div>
+            <div class="section-block">
+                <h2 id="sec_bio_title">生平简介</h2>
+                <p id="sec_bio_content"></p>
+            </div>
+
+            <div class="section-block">
+                <h2 id="sec_logic_title">学术贡献</h2>
+                <p id="sec_logic_content"></p>
+            </div>
+
+            <div class="section-block">
+                <h2 id="sec_pub_title">主要著作与发表</h2>
+                <ul class="pub-list" id="pub_list"></ul>
+            </div>
+        </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Project on Early Chinese Logicians & Modal Logic.</p>
+        <p id="footer-text">&copy; 2026 Project on Early Chinese Logicians &amp; Modal Logic.</p>
     </footer>
 
+    <script src="script.js"></script>
     <script>
         const scholarsData = {
             "shen-yuting": {
@@ -91,15 +129,15 @@
     ], 
                 zh: {
                     name: "沈有鼎 (Shen Yuting)", dates: "1908 – 1989", title: "逻辑学家、哲学家",
-                    bio_title: "生平简介", bio_content: "沈有鼎是中国现代著名的逻辑学家。他早年赴哈佛大学留学，深受当时国际顶级逻辑学和哲学思潮的影响。在结束哈佛的学业后，他远赴德国跟随现象学大师胡塞尔学习现象学，这段跨越分析哲学与大陆哲学的求学经历极大地塑造了他的学术视野。他晚年依然笔耕不辍，留下了大量关于模态逻辑的珍贵手稿。",
-                    logic_title: "模态逻辑与语义学贡献", logic_content: "沈有鼎在模态逻辑的公理化方面做出了奠基性的工作。在哈佛留学期间，他对德国逻辑学家 Oskar Becker 的工作进行了关键性修正。Becker 曾提出对 C.I. Lewis 的系统添加公理 4, B, 5，但错误地认为添加 4 和 B 会导致一个介于 S4 和 S5 之间的系统。沈有鼎敏锐地指出了这一谬误（S4 + B = S5），这一修正对模态逻辑 S4 和 S5 系统的确立及其语义学的发展具有不可磨灭的意义。",
-                    pub_title: "主要著作与发表", pubs: ["《论表达式》 - 结合现象学与逻辑学的早期重要工作。", "沈有鼎悖论","初基演算系统", "晚年关于模态逻辑的未刊手稿。"]
+                    bio_title: "生平简介", bio_content: "沈有鼎是中国现代逻辑学家、哲学家，1929–1931年间曾在哈佛大学学习，后来又在德国接触现象学。本档案在现阶段只陈述与已审定来源记录相关的经历和逻辑工作。",
+                    logic_title: "Lewis 系统中的公理可推导关系", logic_content: "在相关的 Lewis 基础系统中，尤其按本项目采用的系统 B 重构，C10 与 C12 可以推出 C11；C11 也分别推出 C10 与 C12。《Symbolic Logic》附录二把 C10 + C12 → C11 这一方向归功于 Y. T. Shen，但没有把反向可推导关系归功于他。现代的“4、B、5”称呼只能在明确历史编号 C10、C12、C11 与基础系统之后作为助记。",
+                    pub_title: "书目线索（状态待核）", pubs: ["《论表达式》（准确版本与书目信息待核）。", "“沈有鼎悖论”（对应出版记录待核）。", "初基演算系统（对应出版记录待核）。", "晚年模态逻辑手稿（未刊；馆藏与使用权限待核）。"]
                 },
                 en: {
                     name: "Shen Yuting", dates: "1908 – 1989", title: "Logician, Philosopher",
-                    bio_title: "Biography", bio_content: "Shen Yuting was a prominent modern Chinese logician. He studied at Harvard, where he was deeply influenced by international logical and philosophical currents. Following his time at Harvard, he studied phenomenology under Edmund Husserl in Germany. This unique trajectory profoundly shaped his academic vision.",
-                    logic_title: "Contributions to Modal Logic and Semantics", logic_content: "During his time at Harvard, Shen made a critical correction to the work of Oskar Becker. Becker had proposed adding axioms 4, B, and 5 to C.I. Lewis's system, but mistakenly believed adding 4 and B would result in a system strictly between S4 and S5. Shen pointed out this error (S4 + B = S5), a correction of monumental importance for the formulation of S4 and S5.",
-                    pub_title: "Selected Works", pubs: ["'On Expressions' - An early work bridging phenomenology and logic.", "Shen Yuting's paradox", , "Pure logic calculus", "Late-life unpublished manuscripts on modal logic."]
+                    bio_title: "Biography", bio_content: "Shen Yuting was a modern Chinese logician and philosopher who studied at Harvard from 1929 to 1931 and later encountered phenomenology in Germany. At this stage, the profile limits itself to biographical and logical claims supported by the reviewed source record.",
+                    logic_title: "Derivability Relations in Lewis's Systems", logic_content: "Over the relevant Lewis base—especially System B in the reconstruction used here—C10 and C12 derive C11, while C11 separately yields C10 and C12. Appendix II of Symbolic Logic credits Y. T. Shen with the C10 + C12 → C11 direction, but does not attribute the reverse derivability to him. The modern labels “4,” “B,” and “5” are only mnemonics after the historical C10, C12, and C11 designations and the base system have been made explicit.",
+                    pub_title: "Bibliographic Leads (Status Unverified)", pubs: ["On Expressions (exact edition and bibliographic record to be verified).", "“Shen Yuting's paradox” (corresponding publication record to be verified).", "Elementary calculus system (corresponding publication record to be verified).", "Late modal-logic manuscripts (unpublished; holding and access status to be verified)."]
                 }
             },
             "shen-youqian": {
@@ -110,15 +148,15 @@
     ],
                 zh: {
                     name: "沈有乾 (Eugene Shen)", dates: "1900 – 1996", title: "逻辑学家、心理学家",
-                    bio_title: "生平简介", bio_content: "沈有乾（Eugene Shen）是中国极早接触并研究现代代数逻辑的学者。作为心理学和逻辑学的跨界学者，他在20世纪20年代末深入研究了当时国际前沿的逻辑学理论，并积极参与了国际学术界的探讨。",
-                    logic_title: "对 Ladd-Franklin 的捍卫与模态逻辑溯源", logic_content: "沈有乾的突出贡献在于1927年对 Christine Ladd-Franklin “反三段论”逻辑系统的系统性捍卫。当代学者 Roy Cook 认为 Ladd-Franklin 是现代模态逻辑的真正开创者。沈有乾在对 Ladd-Franklin 的辩护中，实际上已经接触到了从皮尔士到 C.I. Lewis 过渡时期最核心的现代模态逻辑理念。",
-                    pub_title: "主要著作与发表", pubs: ["1927年关于捍卫 Ladd-Franklin 反三段论的英文学术论文。", "早期探索逻辑代数与心理学交叉领域的文献。"]
+                    bio_title: "生平简介", bio_content: "沈有乾（Eugene Shen）从事心理学与逻辑学研究；其1927年的英文论文是本档案讨论早期代数逻辑国际交流的主要文献依据。",
+                    logic_title: "1927年对 Ladd-Franklin 逻辑的阐释", logic_content: "沈有乾1927年的论文阐释并发展了 Ladd-Franklin 的记号、八种命题形式、变换，以及把三段论推理归约到反三段论框架的方式。该文早于 Ladd-Franklin 1928年的优先权说明；Ladd-Franklin 后来引用了沈有乾，因此他不是在回应尚未发生的争议。把这项工作与系统 D 联系起来只能作为现代重构的研究假设，仍需明确的形式翻译与原则比较。",
+                    pub_title: "已核出版物与书目线索", pubs: ["Shen, E. (1927). “The Ladd-Franklin Formula in Logic: The Antilogism.” Mind 36(141), 54–60.", "其他逻辑代数与心理学文献：准确书目与出版状态待核。"]
                 },
                 en: {
                     name: "Eugene Shen (Shen Youqian)", dates: "1900 – 1996", title: "Logician, Psychologist",
-                    bio_title: "Biography", bio_content: "Eugene Shen was one of the earliest Chinese scholars to encounter modern algebraic logic. As an interdisciplinary scholar in psychology and logic, he deeply engaged with international logical theories in the late 1920s.",
-                    logic_title: "Defense of Ladd-Franklin and Roots of Modal Logic", logic_content: "A standout contribution was his systematic defense in 1927 of Christine Ladd-Franklin's 'antilogism'. Contemporary scholar Roy Cook argues LF is the true pioneer of modern modal logic. In his defense, Shen effectively engaged with the core concepts of modern modal logic during the critical transition from C.S. Peirce to C.I. Lewis.",
-                    pub_title: "Selected Works", pubs: ["1927 English academic paper defending Ladd-Franklin's antilogism.", "Early literature exploring the intersection of the algebra of logic and psychology."]
+                    bio_title: "Biography", bio_content: "Eugene Shen worked in psychology and logic. His 1927 English-language paper is the principal reviewed source used here to discuss his participation in the international exchange surrounding algebraic logic.",
+                    logic_title: "The 1927 Exposition of Ladd-Franklin's Logic", logic_content: "Shen's 1927 paper explains and develops Ladd-Franklin's notation, eight proposition forms, transformations, and the reduction of syllogistic reasoning to the antilogism framework. It predates Ladd-Franklin's 1928 priority note, and she later cited Shen; he therefore was not responding to a dispute that had not yet occurred. Connecting this work to System D remains a modern reconstruction hypothesis requiring an explicit formal translation and comparison of principles.",
+                    pub_title: "Verified Publication and Bibliographic Leads", pubs: ["Shen, E. (1927). “The Ladd-Franklin Formula in Logic: The Antilogism.” Mind 36(141), 54–60.", "Other work in the algebra of logic and psychology: exact bibliography and publication status to be verified."]
                 }
             },
             "tang-zaozhen": {
@@ -127,16 +165,16 @@
         "portraits/tang-zaozhen/tang2.jpg"
     ],
                 zh: {
-                    name: "汤藻真 (Tang Tsao-Chen)", dates: "1898 – 1951", title: "数学家、逻辑学家",
-                    bio_title: "生平简介", bio_content: "汤藻真是中国早期的杰出数学家。他早年与毛泽东是同窗挚友。建国后不久，汤藻真不幸早逝，其夫人曾请求毛泽东给予家庭照顾，这段历史为他的学术生涯增添了深厚的时代印记。",
-                    logic_title: "拓扑语义的先驱与严格蕴涵悖论", logic_content: "汤藻真在模态逻辑语义学上做出了超前的贡献。著名拓扑逻辑学者 Nick Bezhanishvili 确认，早在1936-1937年间，汤藻真就已经为系统 S2 建立了一套严密的拓扑/代数语义，早于1944年 McKinsey 和 Tarski 的经典文章。此外，他对 C.I. Lewis 严格蕴涵悖论的研究也具有极高的前瞻性。",
-                    pub_title: "主要著作与发表", pubs: ["1936-1937年间关于 S2 系统拓扑/代数语义的先驱性论文。", "关于严格蕴涵悖论的数学/逻辑学分析。"]
+                    name: "湯璪真 / 汤璪真（Tang Zaozhen；历史署名 Tang Tsao-Chen）", dates: "1898 – 1951", title: "数学家、逻辑学家",
+                    bio_title: "生平简介", bio_content: "湯璪真（简体：汤璪真；规范拼音 Tang Zaozhen）以 Tang Tsao-Chen 署名发表英文数学与逻辑论文。本档案保留现有网址标识 tang-zaozhen 以维持兼容。",
+                    logic_title: "1936年悖论研究与1938年早期拓扑解释", logic_content: "汤璪真1936年发表关于 Lewis 严格蕴涵悖论的论文，1938年另文给出 Lewis 严格蕴涵演算的一种早期布尔代数/几何或拓扑解释，并导出若干 Lewis 原则。Baylis 1939年的同期评论指出反向论证没有建立；现有证据因而不足以把该结构称为恰好对 S2 健全且完备的语义，其确切系统范围仍需限定。该工作可称为早期或开创性的1938年拓扑解释，早于 McKinsey–Tarski 1944年的处理；由于 Tarski 在1938年也有相关工作，不能据此主张汤璪真无条件优先于 Tarski。现代已发表研究把汤璪真列入早期贡献者，而不是依赖未经记录的个人“确认”。",
+                    pub_title: "已核出版物", pubs: ["Tang Tsao-Chen. (1936). “A Paradox of Lewis's Strict Implication.” Bulletin of the American Mathematical Society 42, 707–709. DOI: 10.1090/S0002-9904-1936-06406-2.", "Tang Tsao-Chen. (1938). “Algebraic Postulates and a Geometric Interpretation for the Lewis Calculus of Strict Implication.” Bulletin of the American Mathematical Society 44(10), 737–744. DOI: 10.1090/S0002-9904-1938-06860-7."]
                 },
                 en: {
-                    name: "Tang Tsao-Chen (Tang Zaozhen)", dates: "1898 – 1951", title: "Mathematician, Logician",
-                    bio_title: "Biography", bio_content: "Tang Tsao-Chen was a distinguished early Chinese mathematician. Notably, he was a classmate and close friend of Mao Zedong in his early years. Passing away shortly after the founding of the PRC, his widow reached out to Mao for support—a historical detail that adds profound depth to his life story.",
-                    logic_title: "Pioneer of Topological Semantics", logic_content: "Tang made incredibly advanced contributions to the semantics of modal logic. Prominent researcher Nick Bezhanishvili has confirmed that Tang had already established a rigorous topological/algebraic semantics for System S2 between 1936 and 1937, pre-dating McKinsey and Tarski. Furthermore, his research on the paradoxes of strict implication was highly forward-looking.",
-                    pub_title: "Selected Works", pubs: ["Pioneering papers (1936-1937) establishing topological/algebraic semantics for the S2 system.", "Mathematical analyses of the paradoxes of strict implication."]
+                    name: "Tang Tsao-Chen (Tang Zaozhen; 湯璪真 / 汤璪真)", dates: "1898 – 1951", title: "Mathematician, Logician",
+                    bio_title: "Biography", bio_content: "Tang Zaozhen (traditional Chinese: 湯璪真; simplified: 汤璪真) published English-language work under the historical byline Tang Tsao-Chen. The existing route identifier tang-zaozhen is retained for compatibility.",
+                    logic_title: "The 1936 Paradox Paper and the Early 1938 Topological Interpretation", logic_content: "Tang published on a paradox of Lewis's strict implication in 1936 and, in a separate 1938 paper, supplied an early Boolean-algebraic and geometric or topological interpretation of Lewis's strict-implication calculus, deriving important Lewis principles. Baylis's 1939 contemporary review noted that the converse direction was not established; the reviewed evidence therefore does not show an exact sound-and-complete semantics for S2, and the construction's precise system-theoretic scope requires qualification. It may be described as an early or pioneering 1938 topological interpretation, prior to the McKinsey–Tarski treatment of 1944; because Tarski also had relevant work in 1938, this is not an unqualified priority claim over Tarski. Published modern scholarship places Tang among the early contributors without relying on an undocumented personal “confirmation.”",
+                    pub_title: "Verified Publications", pubs: ["Tang Tsao-Chen. (1936). “A Paradox of Lewis's Strict Implication.” Bulletin of the American Mathematical Society 42, 707–709. DOI: 10.1090/S0002-9904-1936-06406-2.", "Tang Tsao-Chen. (1938). “Algebraic Postulates and a Geometric Interpretation for the Lewis Calculus of Strict Implication.” Bulletin of the American Mathematical Society 44(10), 737–744. DOI: 10.1090/S0002-9904-1938-06860-7."]
                 }
             },
             "jin-yuelin": {
@@ -146,15 +184,15 @@
     ],
                 zh: {
                     name: "金岳霖 (Jin Yuelin)", dates: "1895 – 1984", title: "哲学家、逻辑学家",
-                    bio_title: "生平简介", bio_content: "金岳霖是中国现代哲学的奠基人之一，清华大学哲学系的创办者。他将西方分析哲学系统地引入中国，培养了包括沈有鼎在内的一大批杰出学者，是中国早期逻辑学研究的绝对核心与学术枢纽。",
-                    logic_title: "模态逻辑的引介与学术网络枢纽", logic_content: "虽然金岳霖先生并非数学科班出身，但他对模态逻辑在中国的传播起到了不可替代的桥梁作用。在他的经典著作《逻辑》一书中，他专门提及并引介了 Ladd-Franklin 以及沈有乾的工作。通过他的普及与串联，模态逻辑的早期火种得以在中国学术圈生根发芽。",
-                    pub_title: "主要著作与发表", pubs: ["《逻辑》 - 中国现代逻辑学教育的奠基之作，书中引介了LF与沈有乾的工作。", "《知识论》 - 中国本土构建的最庞大、最严密的认识论体系。", "《论道》 - 结合西方逻辑分析方法与中国传统哲学的著作。"]
+                    bio_title: "生平简介", bio_content: "金岳霖创办清华大学哲学系，并持续研究和讲授当代逻辑。现有文献支持把他描述为中国现代逻辑制度建设与知识传播中的一个重要节点，而不是由单一个人造成模态逻辑在中国传播的因果叙述。",
+                    logic_title: "制度角色、文献传播与解释性问题", logic_content: "经审阅的1935年教学文本明确提到 Ladd-Franklin 与沈有乾，金岳霖的其他工作也显示他关注 C. I. Lewis；《论“所以”》讨论了 Lewis Carroll 的推理回归。把这些材料进一步解释为关于逻辑规范性、实在论或反心理主义的系统立场，属于需要论证的解释性论题；“建构主义”在未说明其证明论、认识论或社会意义之前仍是开放问题。",
+                    pub_title: "著作与来源说明", pubs: ["《逻辑》：本页涉及1935年教学文本；应与后来的商业版本区分。", "《论“所以”》：讨论 Lewis Carroll 的推理回归；已有2017年英文翻译与讨论。", "《知识论》与《论道》：保留为著作线索，准确版本与页码待后续书目工作补充。"]
                 },
                 en: {
                     name: "Jin Yuelin", dates: "1895 – 1984", title: "Philosopher, Logician",
-                    bio_title: "Biography", bio_content: "Jin Yuelin was one of the founders of modern Chinese philosophy and the founder of the Philosophy Department at Tsinghua University. He mentored a generation of outstanding scholars, including Shen Yuting, acting as the absolute core of early Chinese logic research.",
-                    logic_title: "Transmission of Modal Logic and Academic Hub", logic_content: "Although Jin was not trained as a mathematician, he played an irreplaceable bridging role in the spread of modal logic in China. In his seminal textbook 'Logic', he explicitly mentioned and introduced the work of Christine Ladd-Franklin and Eugene Shen, allowing the early sparks of modal logic to take root.",
-                    pub_title: "Selected Works", pubs: ["'Logic' (逻辑) - The foundational textbook for modern logic education in China.", "'Knowledge Theory' (知识论) - A massive and rigorous epistemological system.", "'On the Tao' (论道) - Combining Western logical analysis with traditional Chinese philosophy."]
+                    bio_title: "Biography", bio_content: "Jin Yuelin founded Tsinghua University's Philosophy Department and maintained sustained engagement with the study and teaching of contemporary logic. The reviewed record supports describing him as an important institutional and intellectual transmission node in modern Chinese logic, not a single-person causal account of modal logic's circulation in China.",
+                    logic_title: "Institutional Role, Textual Transmission, and Interpretive Questions", logic_content: "The reviewed 1935 teaching text explicitly names Ladd-Franklin and Eugene Shen, while other work documents Jin's attention to C. I. Lewis; “On ‘Therefore’” addresses Lewis Carroll's regress. Reading these materials as a systematic position on logical normativity, realism, or anti-psychologism is an interpretive thesis that requires argument. “Constructivism” remains an open question until its proof-theoretic, epistemic, or social sense is defined.",
+                    pub_title: "Works and Source Notes", pubs: ["Logic (逻辑): this profile concerns the 1935 teaching text, which should be distinguished from later commercial editions.", "“On ‘Therefore’”: discusses Lewis Carroll's regress; an English translation and discussion appeared in 2017.", "Knowledge Theory (知识论) and On the Tao (论道): retained as bibliographic leads; exact editions and pages await later bibliography work."]
                 }
             },
             "ladd-franklin": {
@@ -162,72 +200,170 @@
         "portraits/ladd-franklin/clf2.jpg",],
                 zh: {
                     name: "克里斯蒂娜·拉德-弗兰克林 (C. Ladd-Franklin)", dates: "1847 – 1930", title: "逻辑学家、数学家",
-                    bio_title: "生平简介", bio_content: "拉德-弗兰克林在约翰斯·霍普金斯大学师从著名逻辑学家查尔斯·S·皮尔士（Charles S. Peirce）。她在1882年就完成了博士学位的所有要求，但因女性身份被拒授学位，直到1926年（78岁高龄）才获得迟到44年的博士学位。",
-                    logic_title: "反三段论 (Antilogism) 与模态逻辑先声", logic_content: "她提出了一套代数逻辑系统，即“反三段论”，将传统有效三段论还原为一个极优雅的对称形式。Roy Cook 等学者认为，这套系统给出了一个接近现代模态逻辑系统 D 的框架，使她成为现代模态逻辑的真正开创者之一。中国早期学者沈有乾对该系统进行了深入研究与捍卫。此外，她还提出了基于进化论的色彩视觉理论。",
-                    pub_title: "主要著作与发表", pubs: ["《论逻辑代数》 (1883) - 收录于皮尔士主编的《逻辑研究》，确立反三段论。","《色彩与色彩理论》 (1929) - 视觉心理学领域的长期研究成果。"]
+                    bio_title: "生平简介", bio_content: "拉德-弗兰克林在约翰斯·霍普金斯大学师从查尔斯·S·皮尔士（Charles S. Peirce）。她在1882年完成博士学位要求，但因当时对女性的制度性排斥未获学位；约翰斯·霍普金斯大学于1926年正式授予她博士学位。",
+                    logic_title: "反三段论 (Antilogism) 与现代重构问题", logic_content: "Ladd-Franklin 的关系性类代数把有效三段论变换为不一致三元组或相应的类代数形式。近期研究支持考察它的现代模态读法；它是否可形式重构为接近系统 D 的体系仍是研究假设，必须通过明确翻译与原则比较才能建立。沈有乾1927年的论文阐释了该记号、命题形式、变换与归约，而不是在1928年优先权争议中进行辩护。她还提出了进化论色彩视觉理论。",
+                    pub_title: "已核出版物", pubs: ["Ladd-Franklin, C. (1883). “On the Algebra of Logic.” In Studies in Logic, pp. 17–71.", "Ladd-Franklin, C. (1928). “The Antilogism.” Mind 37(148), 532–534.", "Colour and Colour Theories (1929)."]
                 },
                 en: {
                     name: "Christine Ladd-Franklin", dates: "1847 – 1930", title: "Logician, Mathematician",
-                    bio_title: "Biography", bio_content: "Ladd-Franklin studied under the eminent logician Charles S. Peirce at Johns Hopkins University. She completed all requirements for her Ph.D. in 1882 but was refused the degree because she was a woman. It was not until 1926, at age 78, that she was officially awarded her Ph.D.",
-                    logic_title: "The Antilogism and Precursors to Modal Logic", logic_content: "She discovered the 'Antilogism', reducing all valid syllogisms to a single symmetrical formula. Scholars like Roy Cook argue this framework, resembling System D, marks her as a true pioneer of modern modal logic. Her system was notably defended by early Chinese logician Eugene Shen. She also proposed an influential Evolutionary Theory of Color Vision.",
-                    pub_title: "Selected Works", pubs: ["'On the Algebra of Logic' (1883) - Published in Studies in Logic, edited by C.S. Peirce.", "Colour and Colour Theories (1929) - A compilation of visual psychology research."]
+                    bio_title: "Biography", bio_content: "Ladd-Franklin studied with Charles S. Peirce at Johns Hopkins University. She completed the Ph.D. requirements in 1882 but did not receive the degree because of the institution's exclusion of women; Johns Hopkins formally awarded it in 1926.",
+                    logic_title: "The Antilogism and a Modern Reconstruction Question", logic_content: "Ladd-Franklin's relational class algebra transforms valid syllogisms into inconsistent triads or corresponding class-algebraic forms. Recent scholarship supports investigating a modern modal reading; whether the system can be formally reconstructed as close to System D remains a research hypothesis requiring an explicit translation and comparison of principles. Eugene Shen's 1927 paper explains its notation, proposition forms, transformations, and reductions rather than defending it in the later 1928 priority dispute. She also developed an evolutionary theory of color vision.",
+                    pub_title: "Verified Publications", pubs: ["Ladd-Franklin, C. (1883). “On the Algebra of Logic.” In Studies in Logic, pp. 17–71.", "Ladd-Franklin, C. (1928). “The Antilogism.” Mind 37(148), 532–534.", "Colour and Colour Theories (1929)."]
                 }
             }
         };
 
         const urlParams = new URLSearchParams(window.location.search);
-        const currentScholar = urlParams.get('id') || 'shen-yuting'; 
-
+        const requestedScholarId = urlParams.get('id');
+        const hasRequestedId = typeof requestedScholarId === 'string' && requestedScholarId.length > 0;
+        const hasKnownScholar = hasRequestedId && Object.prototype.hasOwnProperty.call(scholarsData, requestedScholarId);
+        const scholar = hasKnownScholar ? scholarsData[requestedScholarId] : null;
         let currentLang = 'zh';
         let currentPhotoIndex = 0;
-        const scholar = scholarsData[currentScholar] || scholarsData['shen-yuting'];
 
-        function renderContent() {
+        const ui = {
+            zh: {
+                directoryTitle: '学者目录',
+                directoryText: '请选择一位学者查看档案：',
+                notFoundTitle: '未找到学者档案',
+                notFoundText: '此学者 ID 不受支持。请从当前有效档案中选择：',
+                back: '← 返回主页',
+                footer: '© 2026 早期中国逻辑学家与模态逻辑项目。',
+                previous: '上一张图片',
+                next: '下一张图片',
+                imagePosition: (position, total) => `图片 ${position} / ${total}`,
+                imageAlt: (name, position, total) => `${name}的肖像，图片 ${position} / ${total}`,
+                imageError: (name) => `无法加载 ${name} 的此张肖像。请使用上一张或下一张图片按钮。`
+            },
+            en: {
+                directoryTitle: 'Scholar Directory',
+                directoryText: 'Choose a scholar profile:',
+                notFoundTitle: 'Scholar Profile Not Found',
+                notFoundText: 'This scholar ID is not supported. Choose from the current valid profiles:',
+                back: '← Back to Home',
+                footer: '© 2026 Project on Early Chinese Logicians & Modal Logic.',
+                previous: 'Previous image',
+                next: 'Next image',
+                imagePosition: (position, total) => `Image ${position} of ${total}`,
+                imageAlt: (name, position, total) => `Portrait of ${name}, image ${position} of ${total}`,
+                imageError: (name) => `This portrait of ${name} could not be loaded. Use the previous or next image button to try another image.`
+            }
+        };
+
+        function renderDirectoryList(language) {
+            const list = document.getElementById('scholar-directory-list');
+            list.replaceChildren();
+            Object.entries(scholarsData).forEach(([id, record]) => {
+                const item = document.createElement('li');
+                const link = document.createElement('a');
+                link.href = `scholar.html?id=${encodeURIComponent(id)}`;
+                link.textContent = record[language].name;
+                item.appendChild(link);
+                list.appendChild(item);
+            });
+        }
+
+        function renderPhoto() {
+            const image = document.getElementById('scholar_photo');
+            const controls = document.getElementById('photo-controls');
+            const position = document.getElementById('photo-position');
+            const error = document.getElementById('photo-error');
             const data = scholar[currentLang];
+            const total = scholar.images.length;
+
+            currentPhotoIndex = (currentPhotoIndex + total) % total;
+            image.src = scholar.images[currentPhotoIndex];
+            image.alt = ui[currentLang].imageAlt(data.name, currentPhotoIndex + 1, total);
+            position.textContent = ui[currentLang].imagePosition(currentPhotoIndex + 1, total);
+            error.hidden = true;
+            controls.hidden = total <= 1;
+            document.getElementById('previous-photo').disabled = total <= 1;
+            document.getElementById('next-photo').disabled = total <= 1;
+            document.getElementById('previous-photo').setAttribute('aria-label', `${ui[currentLang].previous}: ${data.name}`);
+            document.getElementById('next-photo').setAttribute('aria-label', `${ui[currentLang].next}: ${data.name}`);
+            document.getElementById('previous-photo').textContent = ui[currentLang].previous;
+            document.getElementById('next-photo').textContent = ui[currentLang].next;
+        }
+
+        function renderProfile() {
+            const data = scholar[currentLang];
+            document.getElementById('route-message').hidden = true;
+            document.getElementById('profile-content').hidden = false;
             document.getElementById('hero_name').textContent = data.name;
             document.getElementById('hero_dates').textContent = data.dates;
             document.getElementById('hero_title').textContent = data.title;
-            
             document.getElementById('sec_bio_title').textContent = data.bio_title;
             document.getElementById('sec_bio_content').textContent = data.bio_content;
-            
             document.getElementById('sec_logic_title').textContent = data.logic_title;
             document.getElementById('sec_logic_content').textContent = data.logic_content;
-            
             document.getElementById('sec_pub_title').textContent = data.pub_title;
-            
+
             const pubList = document.getElementById('pub_list');
-            pubList.innerHTML = '';
-            data.pubs.forEach(pub => {
-                const li = document.createElement('li');
-                li.textContent = pub;
-                pubList.appendChild(li);
+            pubList.replaceChildren();
+            data.pubs.forEach((publication) => {
+                const item = document.createElement('li');
+                item.textContent = publication;
+                pubList.appendChild(item);
             });
-
-            document.getElementById('nav_back').textContent = currentLang === 'zh' ? '← 返回主页' : '← Back to Home';
-            document.getElementById('photo_hint').textContent = currentLang === 'zh' ? '点击图片切换照片' : 'Click image to switch';
-            
-            if(scholar.images && scholar.images.length > 0) {
-                document.getElementById('scholar_photo').src = scholar.images[currentPhotoIndex];
-            } else {
-                document.getElementById('scholar_photo').style.display = 'none';
-                document.getElementById('photo_hint').style.display = 'none';
-            }
+            renderPhoto();
         }
 
-        function nextPhoto() {
-            if(scholar.images && scholar.images.length > 1) {
-                currentPhotoIndex = (currentPhotoIndex + 1) % scholar.images.length;
-                document.getElementById('scholar_photo').src = scholar.images[currentPhotoIndex];
+        function renderRoute() {
+            const labels = ui[currentLang];
+            document.getElementById('nav_back').textContent = labels.back;
+            document.getElementById('footer-text').textContent = labels.footer;
+
+            if (scholar) {
+                renderProfile();
+                return;
             }
+
+            const isUnknown = hasRequestedId;
+            document.getElementById('profile-content').hidden = true;
+            document.getElementById('route-message').hidden = false;
+            document.getElementById('route-message-title').textContent = isUnknown ? labels.notFoundTitle : labels.directoryTitle;
+            document.getElementById('route-message-text').textContent = isUnknown ? labels.notFoundText : labels.directoryText;
+            document.getElementById('hero_name').textContent = isUnknown ? labels.notFoundTitle : labels.directoryTitle;
+            document.getElementById('hero_dates').textContent = '';
+            document.getElementById('hero_title').textContent = '';
+            renderDirectoryList(currentLang);
         }
 
-        document.getElementById('lang-toggle').addEventListener('click', () => {
-            currentLang = currentLang === 'zh' ? 'en' : 'zh';
-            renderContent();
+        function movePhoto(offset) {
+            if (!scholar || scholar.images.length <= 1) {
+                return;
+            }
+            currentPhotoIndex = (currentPhotoIndex + offset + scholar.images.length) % scholar.images.length;
+            renderPhoto();
+        }
+
+        document.getElementById('previous-photo').addEventListener('click', () => movePhoto(-1));
+        document.getElementById('next-photo').addEventListener('click', () => movePhoto(1));
+        document.getElementById('scholar_photo').addEventListener('error', () => {
+            if (!scholar || document.getElementById('profile-content').hidden) {
+                return;
+            }
+            const error = document.getElementById('photo-error');
+            error.textContent = ui[currentLang].imageError(scholar[currentLang].name);
+            error.hidden = false;
         });
 
-        window.onload = renderContent;
+        CNLogic.initializeLanguage({
+            titles: (language) => {
+                if (scholar) {
+                    return language === 'zh'
+                        ? `${scholar.zh.name} | 学者档案`
+                        : `${scholar.en.name} | Scholar Profile`;
+                }
+                return language === 'zh'
+                    ? (hasRequestedId ? '未找到学者档案 | 学者目录' : '学者目录')
+                    : (hasRequestedId ? 'Scholar Profile Not Found | Scholar Directory' : 'Scholar Directory');
+            },
+            onLanguageChange(language) {
+                currentLang = language;
+                renderRoute();
+            }
+        });
     </script>
 </body>
 </html>
