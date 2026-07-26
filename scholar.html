@@ -1,15 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hans">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>学者档案 | Scholar Profile</title>
+    <meta id="page-description" name="description" content="学者目录 / Scholar Directory">
+    <meta id="og-title" property="og:title" content="学者档案 | Scholar Profiles">
+    <meta id="og-description" property="og:description" content="学者目录 / Scholar Directory">
+    <meta id="og-type" property="og:type" content="website">
+    <meta id="og-url" property="og:url" content="https://raycaesar.github.io/CN_logicians_EML/scholar.html">
+    <meta property="og:site_name" content="Early Chinese Logicians &amp; Modal Logic">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/scholar.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
 </head>
 <body class="profile-page scholar-profile-page">
+    <a class="skip-link" href="#main-content"><span lang="zh-Hans">跳到主要内容</span><span aria-hidden="true"> / </span><span lang="en">Skip to main content</span></a>
 
-    <nav aria-label="Site navigation">
+    <nav aria-label="Profile navigation / 档案导航">
         <div class="nav-container">
             <a href="index.html" class="back-link" id="nav_back">← 返回主页 / Back to Home</a>
             <button id="lang-toggle" type="button">EN</button>
@@ -22,26 +30,24 @@
         <p style="margin-top: 10px; font-weight: bold;" id="hero_title"></p>
     </header>
 
-    <main class="content-container">
+    <main id="main-content" class="content-container" tabindex="-1">
+        <section id="scholar-fallback" class="section-block" aria-labelledby="scholar-fallback-title">
+            <h2 id="scholar-fallback-title">学者目录 / Scholar Directory</h2>
+            <p><span lang="zh-Hans">学者档案无法初始化或 JavaScript 不可用。请选择一位学者：</span>/<span lang="en"> The scholar profile could not be initialized or JavaScript is unavailable. Choose a scholar:</span></p>
+            <ul class="directory-list">
+                <li><a href="scholar.html?id=shen-yuting">沈有鼎 / Shen Yuting</a></li>
+                <li><a href="scholar.html?id=shen-youqian">沈有乾 / Eugene Shen</a></li>
+                <li><a href="scholar.html?id=tang-zaozhen">湯璪真 / 汤璪真 / Tang Zaozhen / Tang Tsao-Chen</a></li>
+                <li><a href="scholar.html?id=jin-yuelin">金岳霖 / Jin Yuelin</a></li>
+                <li><a href="scholar.html?id=ladd-franklin">Christine Ladd-Franklin</a></li>
+            </ul>
+        </section>
+
         <section id="route-message" class="section-block" aria-labelledby="route-message-title" hidden>
             <h2 id="route-message-title"></h2>
             <p id="route-message-text"></p>
             <ul id="scholar-directory-list" class="directory-list"></ul>
         </section>
-
-        <noscript>
-            <section class="section-block">
-                <h2>学者目录 / Scholar Directory</h2>
-                <p>请启用 JavaScript 查看学者档案。请选择一位学者：/ Enable JavaScript to view a profile. Choose a scholar:</p>
-                <ul class="directory-list">
-                    <li><a href="scholar.html?id=shen-yuting">沈有鼎 / Shen Yuting</a></li>
-                    <li><a href="scholar.html?id=shen-youqian">沈有乾 / Eugene Shen</a></li>
-                    <li><a href="scholar.html?id=tang-zaozhen">湯璪真 / 汤璪真 / Tang Zaozhen / Tang Tsao-Chen</a></li>
-                    <li><a href="scholar.html?id=jin-yuelin">金岳霖 / Jin Yuelin</a></li>
-                    <li><a href="scholar.html?id=ladd-franklin">Christine Ladd-Franklin</a></li>
-                </ul>
-            </section>
-        </noscript>
 
         <section id="profile-content" hidden>
             <figure class="photo-container" aria-labelledby="photo-position">
@@ -49,7 +55,7 @@
                     <img id="scholar_photo" src="portraits/shen-yuting/shen1.jpg" alt="Portrait of Shen Yuting" width="250" height="333" decoding="async">
                 </div>
                 <figcaption id="photo-position" class="photo-position" role="status" aria-live="polite"></figcaption>
-                <div id="photo-controls" class="photo-controls">
+                <div id="photo-controls" class="photo-controls" role="group" aria-label="肖像控制 / Portrait controls">
                     <button id="previous-photo" type="button">Previous image</button>
                     <button id="next-photo" type="button">Next image</button>
                 </div>
