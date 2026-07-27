@@ -43,9 +43,9 @@ Stage 2 reduced duplicated presentation, language-state, accordion, mathematics,
 | Modified | `scholar.html` | Stage 2 architecture extraction by Codex |
 | Modified | `script.js` | Carried Stage 1 closure repair plus Stage 2 extraction by Codex |
 
-The original audit Markdown was inherited from the Stage 1 candidate and remains separate from this 20-path Stage 2 range. The supplied Work report and its sidecar are therefore branch inventory facts even though they were not Stage 2 implementation content. The later `revision/03_stage1_closure_and_stage2_work_audit.md` is a supplied closure-audit input in the current working tree and is not part of `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f`.
+The original audit Markdown was inherited from the Stage 1 candidate and remains separate from this 20-path Stage 2 range. The supplied Work report and its sidecar are therefore branch inventory facts even though they were not Stage 2 implementation content. The later `revision/03_stage1_closure_and_stage2_work_audit.md` was supplied closure-audit material during implementation and is not part of `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f`.
 
-No future closure-commit identifier is recorded here: the S2-01 through S2-05 repairs below are working-tree changes until the user performs normal Git operations.
+At implementation time, no future closure-commit identifier was recorded: the S2-01 through S2-05 repairs below were then working-tree changes pending the user's normal Git operations. Section 26 records their later audited committed state without fabricating any subsequent repair-commit identifier.
 
 ## 3. Stage 1 closure repairs confirmed
 
@@ -119,7 +119,7 @@ The modifications are mechanical architecture changes: stylesheet/script referen
 
 The only deletion in the committed Stage 2 candidate is the carried Stage 1 RA-01 cleanup of `revision/CN_logicians_EML_repository_audit.md:Zone.Identifier`.
 
-The current S2-01 closure working tree deletes only `revision/02_stage1_p1_repairs_work_reaudit.md:Zone.Identifier` and adds the root `.gitignore` rule `*:Zone.Identifier`. The report Markdown remains unchanged. Because Git staging and commits are user-owned, the deleted sidecar remains visible to index-based `git ls-files` output until the user stages the deletion; no future commit identifier is inferred here.
+The implementation-time S2-01 closure working tree deleted only `revision/02_stage1_p1_repairs_work_reaudit.md:Zone.Identifier` and added the root `.gitignore` rule `*:Zone.Identifier`. The report Markdown remained unchanged. Before the later candidate commit, the deleted sidecar remained visible to index-based `git ls-files` output because its deletion was unstaged; Section 26 records the audited committed result.
 
 ## 9. Shared CSS decisions
 
@@ -224,7 +224,13 @@ Cross-page Chinese → English → Chinese persistence, `html.lang`, titles, acc
 The commands and results in this section through the implementation-time `git diff --check` entry describe the Stage 2 working tree while `HEAD` was `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`; they are not claims about a later committed branch range.
 
 - Required-document/source inspection with `sed`, `rg`, `find`, `wc`, `git show`, and `sha256sum`.
-- JavaScript syntax: `node --check script.js` and `node --check js/*.js`.
+- JavaScript syntax used the explicit per-file loop:
+
+  ```sh
+  for file in script.js js/*.js; do
+      node --check "$file"
+  done
+  ```
 - CSS delimiter/source validation: `node /tmp/stage2_css_check.js`.
 - HTML/local-reference validation: `python3 /tmp/stage2_structural_check.py`.
 - Translation/data validation: `node /tmp/stage2_translation_check.js`.
@@ -239,13 +245,13 @@ The commands and results in this section through the implementation-time `git di
 - Post-commit reconciliation used `git diff --name-status 8b505d46ae303fd34eb89a1104d7b1fa2d01a978..3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f` for the exact committed 20-path inventory in Section 2.1. That branch-range inspection is distinct from the no-argument working-tree check.
 - `git diff --check 8b505d46ae303fd34eb89a1104d7b1fa2d01a978..3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f` reports the two-space Markdown hard breaks in the supplied Work report. They are deliberate Markdown formatting in supplied audit material; this log does not relabel that range check as a clean source-code result.
 
-Current closure-working-tree checks against `HEAD` `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f` additionally used:
+Implementation-time closure-working-tree checks against `HEAD` `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f` additionally used:
 
-- `node --check script.js` and `node --check js/*.js`; the existing temporary CSS, structural, translation/data, and VM behavior harnesses were rerun after the closure edits.
+- the explicit per-file JavaScript syntax loop above; the existing temporary CSS, structural, translation/data, and VM behavior harnesses were rerun after the closure edits.
 - a static-server route loop covering `/`, all five current HTML pages, the five valid scholar IDs, missing ID, unknown ID, and encoded unknown ID.
 - VM simulations with each of `script.js`, `js/scholars-data.js`, and `js/scholar-page.js` omitted in turn, plus a missing required scholar DOM root.
 - `sha256sum`/`git show` comparisons for both protected audit reports, all ten portrait blobs, and the unchanged `research-2.html` static proof source; source-level navigation-cascade and active-source dead-key checks.
-- a complete working-tree sidecar scan excluding `.git`, `git check-ignore --no-index` for the new ignore rule, `git diff --check` with no arguments for tracked working-tree changes, and `git diff --no-index --check /dev/null .gitignore` for the new untracked ignore file.
+- a complete working-tree sidecar scan excluding `.git`, `git check-ignore --no-index` for the new ignore rule, `git diff --check` with no arguments for tracked working-tree changes, and `git diff --no-index --check /dev/null .gitignore` for the then-untracked ignore file.
 
 No package was installed.
 
@@ -265,11 +271,11 @@ No package was installed.
 - **Implementation-time result:** the final working-tree scope then contained only the supplied Stage 1 inputs/closure changes and Stage 2 allowlisted paths.
 - **Implementation-time result:** `git diff --check` with no ref/range arguments passed for the unstaged tracked working-tree diff against the index at `HEAD` `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`. It was not a base-to-candidate range check and did not include untracked files.
 - Per-file `git diff --no-index --check` produced no whitespace diagnostics for the untracked Stage 2-created source/log files.
-- Current closure-working-tree syntax, CSS, structural/link, duplicate-key, resolved-`data-i18n`, source-level responsive/navigation-cascade, portrait-hash, protected-audit-hash, and proof-preservation checks passed.
+- Implementation-time closure-working-tree syntax, CSS, structural/link, duplicate-key, resolved-`data-i18n`, source-level responsive/navigation-cascade, portrait-hash, protected-audit-hash, and proof-preservation checks passed.
 - The VM behavior matrix passed normal language persistence, all five valid scholar routes, missing/unknown/encoded-unknown states, portrait controls/state, proof Step 1–5/Previous/Next/Reset/Show all behavior, topology state, and normal/missing/throwing KaTeX paths. It also passed each required scholar dependency-failure simulation and the missing-root guard without an uncaught exception or blank route state.
 - The closure static-server route loop returned HTTP 200 for all 13 requested route forms.
-- The working-tree sidecar scan found no sidecar. The sidecar is still listed by `git ls-files` only because it is an unstaged deletion in the user-owned index; the new `*:Zone.Identifier` rule correctly ignores a simulated future sidecar.
-- Current `git diff --check` passed for the tracked working-tree diff against `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f`, and `.gitignore` passed its separate no-index whitespace check. The committed `8b505d46..3a9c35f1` range retains only the supplied-report Markdown hard-break diagnostics described above.
+- The implementation-time working-tree sidecar scan found no sidecar. At that time, the sidecar was still listed by `git ls-files` only because it was an unstaged deletion in the user-owned index; the new `*:Zone.Identifier` rule correctly ignored a simulated future sidecar.
+- The implementation-time `git diff --check` passed for the tracked working-tree diff against `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f`, and `.gitignore` passed its separate no-index whitespace check. The committed `8b505d46..3a9c35f1` range retains only the supplied-report Markdown hard-break diagnostics described above.
 
 ## 20. Checks unavailable and limitations
 
@@ -302,7 +308,7 @@ Stage 2 did not create a Tang Tsao-Chen/Tang Zaozhen research page or a Jin Yuel
 
 ## 24. Stage 2 closure repairs and remaining known issues
 
-The following closure repairs are applied in the current working tree after Work audited committed candidate `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f`. They have no fabricated future commit identifier.
+The following closure repairs describe the implementation-time working tree after Work audited committed candidate `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f`. They had no fabricated future commit identifier at that time; Section 26 records their later audited committed state.
 
 - **S2-01:** deletes only `revision/02_stage1_p1_repairs_work_reaudit.md:Zone.Identifier` and adds `.gitignore` with only `*:Zone.Identifier`. The two Markdown audit reports remain present and unchanged.
 - **S2-02:** this reconciliation records the Stage 1 candidate, implementation-time starting `HEAD`, Work-reviewed Stage 2 candidate, exact committed range, Codex-authored source work, supplied report material, metadata sidecars, and the distinction between working-tree and branch-range checks.
@@ -316,8 +322,28 @@ Remaining known issues outside this closure scope:
 - Browser-rendered visual parity, real narrow-viewport overflow, screen-reader output, and production Pages behavior remain to be confirmed in an environment with a browser/deployment surface.
 - KaTeX remains an externally hosted pinned 0.16.8 dependency without vendoring or SRI because changing its delivery was explicitly excluded.
 - Portrait source/rights metadata and other audit-deferred provenance/licensing work remain unresolved and were outside this architecture stage.
-- The S2-01 sidecar deletion is intentionally unstaged in this working tree because Git staging and commits are user-owned; `git ls-files` will continue to show the index entry until the user stages that deletion.
+- At implementation time, the S2-01 sidecar deletion was intentionally unstaged because Git staging and commits are user-owned; `git ls-files` then continued to show the index entry. It is not a current-state statement.
 
 ## 25. Final readiness verdict for Work Max
 
-`S2-01 THROUGH S2-05 CLOSED IN THE WORKING TREE; S2-06 DEFERRED PENDING USER-APPROVED CONTENT GOVERNANCE`
+`IMPLEMENTATION-TIME VERDICT: S2-01 THROUGH S2-05 CLOSED IN THE WORKING TREE; S2-06 DEFERRED PENDING USER-APPROVED CONTENT GOVERNANCE`
+
+## 26. Post-commit reconciliation (2026-07-26)
+
+This addendum reconciles the historical implementation-time descriptions above with the Work-audited committed candidate. It does not assign a SHA to the later bounded repair described outside this log.
+
+- Audited committed candidate: `bef939af10582d17dff5de234b1624d5aec08793`.
+- Direct parent: `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f`.
+- S2-01 through S2-05 were committed in that candidate: the sidecar removal and tracked `.gitignore`; the Stage 2 reconciliation; the scholar-navigation cascade repair; the guarded scholar fallback; and the dead proof-translation cleanup.
+- The candidate working tree was clean when Work audited it. `.gitignore` was tracked, and both the tracked index and working tree contained zero `Zone.Identifier` paths.
+- The Work reports are supplied audit material, not Stage 2 implementation source. This includes the earlier supplied reports recorded above and the subsequent Work audit used for this reconciliation.
+- S2-06 remains explicitly deferred: no Ladd-Franklin merge, redirect, canonical-governance choice, or content-parity rewrite was made.
+- Statements above about an unstaged closure working tree, an index-visible sidecar, or an untracked `.gitignore` are implementation-time history only and do not describe the audited candidate.
+
+The reproducible JavaScript syntax check is:
+
+```sh
+for file in script.js js/*.js; do
+    node --check "$file"
+done
+```

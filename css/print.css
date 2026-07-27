@@ -63,6 +63,13 @@ main,
 .card,
 .section-block,
 .reference-panel,
+.research-authority,
+.chronology-strip,
+.book-architecture,
+.boundary-box,
+.transcription-panel,
+.verification-note,
+.translation-caution,
 .widget-container,
 .symbol-detail,
 .topo-container,
@@ -133,9 +140,25 @@ main,
 .math-scroll,
 .proof-lines,
 .katex-display,
-pre {
+pre,
+.table-scroll {
     max-width: none !important;
     overflow: visible !important;
+    white-space: normal !important;
+}
+
+.research-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 8.5pt;
+}
+
+.research-table th,
+.research-table td {
+    padding: 2mm !important;
+}
+
+.theorem-table td:nth-child(2) {
     white-space: normal !important;
 }
 

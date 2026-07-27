@@ -270,6 +270,12 @@ nav {
     background: #ffffff;
 }
 
+#lang-toggle[hidden],
+.symbol-list[hidden],
+.topo-controls[hidden] {
+    display: none !important;
+}
+
 :where(a, button, [tabindex]):focus-visible {
     outline: 3px solid var(--focus-color);
     outline-offset: 3px;
@@ -437,6 +443,15 @@ h6 {
     background: #e4e1d9;
     border-color: var(--color-border-strong);
     border-left-color: var(--secondary-color);
+}
+
+.accordion:disabled,
+.accordion:disabled:hover {
+    color: var(--color-muted);
+    background: var(--color-surface-muted);
+    border-color: var(--color-border);
+    border-left-color: var(--color-border-strong);
+    cursor: not-allowed;
 }
 
 .panel {

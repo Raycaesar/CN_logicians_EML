@@ -218,6 +218,201 @@
     color: var(--secondary-color) !important;
 }
 
+/* Theme III source-and-claim presentation */
+.research-authority,
+.chronology-strip {
+    margin-bottom: var(--space-5);
+    padding: var(--space-5);
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--radius-md);
+}
+
+.research-authority h2,
+.chronology-strip h2 {
+    margin-bottom: var(--space-3);
+    color: var(--primary-color);
+    font-size: clamp(1.2rem, 3vw, 1.45rem);
+}
+
+.epistemic-note,
+.notation-caution,
+.claim-kind {
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-ink);
+    background: #f3efe5;
+    border-left: 3px solid var(--secondary-color);
+    border-radius: var(--radius-sm);
+}
+
+.claim-kind {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.source-chronology {
+    margin: var(--space-3) 0 0;
+}
+
+.source-chronology li,
+.result-list li,
+.source-list li {
+    margin-bottom: var(--space-3);
+}
+
+.table-scroll {
+    max-width: 100%;
+    margin: var(--space-5) 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    scrollbar-width: thin;
+}
+
+.research-table {
+    width: 100%;
+    min-width: 42rem;
+    border-collapse: collapse;
+    background: var(--color-surface);
+}
+
+.research-table caption {
+    padding: var(--space-3) var(--space-4);
+    color: var(--primary-color);
+    background: var(--color-surface-muted);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-reading);
+    font-weight: 700;
+    text-align: start;
+}
+
+.research-table th,
+.research-table td {
+    padding: var(--space-3) var(--space-4);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    text-align: start;
+    vertical-align: top;
+}
+
+.research-table th {
+    color: var(--primary-color);
+    background: var(--color-surface-muted);
+}
+
+.research-table tr:last-child > * {
+    border-bottom: 0;
+}
+
+.research-table tr > *:last-child {
+    border-right: 0;
+}
+
+.notation-table {
+    min-width: 48rem;
+}
+
+.theorem-table {
+    min-width: 58rem;
+}
+
+.theorem-table td:nth-child(2) {
+    white-space: nowrap;
+}
+
+.tang-formula-block {
+    margin: var(--space-4) 0;
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+}
+
+.boundary-box {
+    margin: var(--space-5) 0;
+    padding: var(--space-4) var(--space-5);
+    background: #fff8ef;
+    border: 1px solid #c9a77b;
+    border-left: 4px solid var(--secondary-color);
+    border-radius: var(--radius-sm);
+}
+
+.boundary-box h3 {
+    margin-bottom: var(--space-3);
+    font-size: 1.1rem;
+}
+
+.research-3-page .reference-panel h3,
+.research-4-page .reference-panel h3 {
+    margin: var(--space-5) 0 var(--space-3);
+    font-size: 1.15rem;
+}
+
+.research-3-page .reference-panel h3:first-child,
+.research-4-page .reference-panel h3:first-child {
+    margin-top: 0;
+}
+
+.research-3-page .source-list,
+.research-4-page .source-list {
+    padding-inline-start: 1.75rem;
+}
+
+.research-4-page .verification-note,
+.research-4-page .translation-caution {
+    padding: var(--space-4);
+    background: #fff8ef;
+    border: 1px solid #c9a77b;
+    border-left: 4px solid var(--secondary-color);
+    border-radius: var(--radius-sm);
+}
+
+.book-architecture {
+    margin-block: var(--space-6);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.architecture-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.transcription-panel {
+    margin-block: var(--space-5);
+    padding: var(--space-5);
+    background: #f7fafc;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--radius-sm);
+}
+
+.transcription-panel blockquote {
+    margin: var(--space-4) 0;
+    padding-inline-start: var(--space-4);
+    color: var(--primary-color);
+    border-left: 2px solid var(--color-border);
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+}
+
+.passage-label,
+.site-translation {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.jin-forms-table {
+    min-width: 44rem;
+}
+
+.jin-forms-table td:nth-child(2) {
+    font-family: var(--font-serif);
+}
+
 .research-2-page [style*="color:#27ae60"],
 .research-2-page [style*="color:#1e8449"],
 .research-2-page [style*="color:#145a32"] {
@@ -269,6 +464,10 @@
     .topo-container,
     .reference-panel {
         padding: var(--space-4);
+    }
+
+    .architecture-list {
+        grid-template-columns: 1fr;
     }
 
     .symbol-list,

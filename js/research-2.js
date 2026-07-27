@@ -1,3 +1,7 @@
+(function (global) {
+    'use strict';
+
+let sharedRuntime = null;
 let currentLang = 'zh';
 let mathReady = false;
 const topologyState = { expression: 'p', visual: '' };
@@ -24,12 +28,17 @@ function topologyStatus() {
 
 function updateTopologyState() {
     const shape = document.getElementById('topo-shape');
+    const log = document.getElementById('topo-log');
+    if (!shape || !log || !sharedRuntime) {
+        return;
+    }
+
     shape.className = topologyState.visual
         ? `topo-shape topo-${topologyState.visual}`
         : 'topo-shape';
-    CNLogic.replaceTrustedHTML(document.getElementById('topo-log'), topologyStatus());
+    sharedRuntime.replaceTrustedHTML(log, topologyStatus());
     if (mathReady) {
-        CNLogic.renderMath(document.getElementById('topo-log'));
+        sharedRuntime.renderMath(log);
     }
 }
 
@@ -100,8 +109,8 @@ function renderRevealedProofStep(step) {
     }
 
     step.classList.remove('math-pending');
-    if (mathReady) {
-        CNLogic.renderMath(step);
+    if (mathReady && sharedRuntime) {
+        sharedRuntime.renderMath(step);
     }
 }
 
@@ -239,7 +248,7 @@ const translations = {
         p_5_wajsberg: "<strong>Mordchaj Wajsberg (1902–1942)：</strong>Lewis 记录了 Wajsberg 在1927年传来的矩阵或通信材料，其中涉及一个与后来 S5 相应的系统。本页没有得到能够把某个确切1933年形式结果与具名出版物对应起来的书目记录，因而不把1933年描述成已有充分书目支持的单一形式化事件。",
         p_5_parry: "<strong>William T. Parry (1908–1988)：</strong>Parry 曾师从 A. N. Whitehead。他自己的回顾把分析蕴涵工作区分为1931年的维也纳报告、1932年的学位论文和1933年的简短报告。其变元共享或限制性原则使他成为相关逻辑史上的重要先驱与贡献者。",
         p_1_logic_box: "<p><strong>形式语言与算子：</strong></p><ul style='margin-left: 20px; margin-bottom: 10px;'><li><strong>命题变元：</strong> $p, q, r, \\dots$</li><li><strong>基本联结词：</strong> 否定 $\\sim p$；逻辑积 $p \\cdot q$（常简写为 $pq$）。</li><li><strong>模态算子：</strong> 可能性 $\\Diamond p$（Lewis 称之为 self-consistent，即自洽的/可能的）。</li></ul><p><strong>核心定义：</strong></p><ul style='margin-left: 20px; margin-bottom: 10px;'><li><strong>严格蕴涵 (Strict Implication):</strong> $p \\prec q =_{def} \\sim\\Diamond(p \\cdot \\sim q)$ （不可能 $p$ 为真且 $q$ 为假）</li><li><strong>严格等价 (Strict Equivalence):</strong> $p = q =_{def} (p \\prec q) \\cdot (q \\prec p)$</li></ul><p><strong>本页使用的公理/原则 B1–B7（节选）：</strong></p><ul style='list-style-type: none; padding-left: 0;'><li><strong>B1.</strong> $pq \\prec qp$ (交换律)</li><li><strong>B2.</strong> $pq \\prec p$ (合取化简)</li><li><strong>B3.</strong> $p \\prec pp$ (幂等律)</li><li><strong>B4.</strong> $(pq)r \\prec p(qr)$ (结合律)</li><li><strong>B5.</strong> $p \\prec \\sim(\\sim p)$ (双重否定)</li><li><strong>B6.</strong> $(p \\prec q) \\cdot (q \\prec r) \\prec (p \\prec r)$ (传递律)</li><li><strong>B7.</strong> $p \\cdot (p \\prec q) \\prec q$ (假言推理的内化)</li></ul><p><small>本页只列当前说明所用的 B1–B7；完整来源还包含 B8 与 B9，本页不在缺少经审定公式的情况下转录它们。</small></p><p><strong>四条推理规则 (Rules of Inference)：</strong></p><ol style='margin-left: 20px;'><li><strong>代入规则 (Substitution):</strong> 允许用任意公式一致地替换定理中的命题变元。</li><li><strong>随伴规则 (Adjunction):</strong> 若 $\\vdash \\alpha$ 且 $\\vdash \\beta$，则 $\\vdash \\alpha \\cdot \\beta$。（即已证定理的合取仍是定理）。</li><li><strong>分离规则 (Modus Ponens):</strong> 若 $\\vdash \\alpha$ 且 $\\vdash \\alpha \\prec \\beta$，则 $\\vdash \\beta$。</li><li><strong>严格等价替换 (Strict Equivalence Replacement):</strong> 若 $\\vdash \\alpha = \\beta$，且 $\\phi(\\alpha)$ 是包含 $\\alpha$ 的公式，则 $\\vdash \\phi(\\alpha) = \\phi(\\beta)$。在缺乏演绎定理的早期系统中，这一规则对于深层语法归约至关重要。</li></ol>",
-        nav_home: "首页", nav_research: "研究计划", nav_forum: "讨论区",
+        nav_home: "首页", nav_research: "研究计划", nav_theme_3: "版块 III", nav_theme_4: "版块 IV", nav_forum: "讨论区",
         page_title: "研究版块 II：沈有鼎与 C10、C12、C11 的可推导关系",
         page_subtitle: "Lewis 历史演算中的公理关系、现代形式重构与后续语义解释",
 
@@ -304,7 +313,7 @@ const translations = {
         p_5_wajsberg: "<strong>Mordchaj Wajsberg (1902–1942):</strong> Lewis records matrices or correspondence transmitted by Wajsberg in 1927, involving a system corresponding to what was later called S5. This page does not have a bibliographic record tying a precise 1933 formal result to a named publication, so it does not present 1933 as a single bibliographically verified formalization event.",
         p_5_parry: "<strong>William T. Parry (1908–1988):</strong> Parry studied under A. N. Whitehead. His retrospective account distinguishes a 1931 Vienna presentation, a 1932 thesis, and a brief 1933 report on analytic implication. His variable-sharing or proscriptive principle makes him an important precursor and contributor to relevance logic.",
         p_1_logic_box: "<p><strong>Formal Language and Operators:</strong></p><ul style='margin-left: 20px; margin-bottom: 10px;'><li><strong>Propositional Variables:</strong> $p, q, r, \\dots$</li><li><strong>Connectives:</strong> Negation $\\sim p$; Logical product $p \\cdot q$ (often written $pq$).</li><li><strong>Modal Operator:</strong> Possibility $\\Diamond p$ (Lewis called it 'self-consistent').</li></ul><p><strong>Core Definitions:</strong></p><ul style='margin-left: 20px; margin-bottom: 10px;'><li><strong>Strict Implication:</strong> $p \\prec q =_{def} \\sim\\Diamond(p \\cdot \\sim q)$ (Impossible for $p$ to be true and $q$ false)</li><li><strong>Strict Equivalence:</strong> $p = q =_{def} (p \\prec q) \\cdot (q \\prec p)$</li></ul><p><strong>Axioms/principles B1–B7 used in this exposition (selection):</strong></p><ul style='list-style-type: none; padding-left: 0;'><li><strong>B1.</strong> $pq \\prec qp$ (Commutativity)</li><li><strong>B2.</strong> $pq \\prec p$ (Simplification)</li><li><strong>B3.</strong> $p \\prec pp$ (Idempotency)</li><li><strong>B4.</strong> $(pq)r \\prec p(qr)$ (Associativity)</li><li><strong>B5.</strong> $p \\prec \\sim(\\sim p)$ (Double Negation)</li><li><strong>B6.</strong> $(p \\prec q) \\cdot (q \\prec r) \\prec (p \\prec r)$ (Transitivity)</li><li><strong>B7.</strong> $p \\cdot (p \\prec q) \\prec q$ (Internalized Modus Ponens)</li></ul><p><small>This page lists only B1–B7 as used in the current exposition. The complete source presentation also contains B8 and B9; their formulas are not transcribed here without reviewed text.</small></p><p><strong>Rules of Inference:</strong></p><ol style='margin-left: 20px;'><li><strong>Substitution:</strong> Uniform replacement of variables in a theorem.</li><li><strong>Adjunction:</strong> If $\\vdash \\alpha$ and $\\vdash \\beta$, then $\\vdash \\alpha \\cdot \\beta$.</li><li><strong>Modus Ponens:</strong> If $\\vdash \\alpha$ and $\\vdash \\alpha \\prec \\beta$, then $\\vdash \\beta$.</li><li><strong>Strict Equivalence Replacement:</strong> If $\\vdash \\alpha = \\beta$, and $\\phi(\\alpha)$ is a formula containing $\\alpha$, then $\\vdash \\phi(\\alpha) = \\phi(\\beta)$. Crucial for deep syntactic reduction in early systems lacking the deduction theorem.</li></ol>",
-        nav_home: "Home", nav_research: "Research Plan", nav_forum: "Forum",
+        nav_home: "Home", nav_research: "Research Plan", nav_theme_3: "Theme III", nav_theme_4: "Theme IV", nav_forum: "Forum",
         page_title: "Theme II: Shen Yuting and the Derivability of C10, C12, and C11",
         page_subtitle: "Axiom relations in Lewis's historical calculus, modern formal reconstruction, and later semantic interpretation",
 
@@ -365,51 +374,115 @@ const translations = {
     }
 };
 
-document.querySelectorAll('[data-topo-action]').forEach((button) => {
-    button.addEventListener('click', () => {
-        const action = button.dataset.topoAction;
-        if (action === 'reset') {
-            resetTopologyMnemonic();
-        } else {
-            applyTopologyNotation(action);
-        }
-    });
-});
-
-CNLogic.initializeAccordions(document.getElementById('theme2-content'), { idPrefix: 'theme2' });
-initializeProofStepper();
-CNLogic.initializeLanguage({
-    translations,
-    htmlKeys: [
-        'p_1_1', 'p_1_logic_box', 'p_2_1', 'p_2_2', 'p_2_3', 'p_2_4',
-        'p_3_1', 'p_3_axioms', 'p_3_3', 'p_4_1', 'p_4_provenance',
-        'p_4_2_intro', 'p_4_scope',
-        'p_5_wajsberg', 'p_5_parry', 'p_5_2', 'p_6_1', 'p_6_2', 'p_6_3',
-        'slides_link', 'topo_interior', 'topo_closure', 'topo_reset'
-    ],
-    titles: {
-        zh: '沈有鼎与 C10/C12/C11 | 研究详情',
-        en: 'Shen Yuting and C10/C12/C11 | Research Detail'
-    },
-    onLanguageChange(language, changed) {
-        currentLang = language;
-        document.getElementById('math-fallback').textContent = translations[language].math_fallback;
-        updateProofStepperLabels(language);
-        updateTopologyLabels(language);
-        updateTopologyState();
-        if (mathReady) {
-            changed.forEach((root) => CNLogic.renderMath(root));
-        }
-    }
-});
-
 function renderInitialMath() {
+    const content = document.getElementById('theme2-content');
+    if (!sharedRuntime || !content) {
+        return;
+    }
+
     mathReady = true;
-    CNLogic.renderMath(document.getElementById('theme2-content'));
+    sharedRuntime.renderMath(content);
+}
+
+function scheduleInitialMathRendering() {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderInitialMath, { once: true });
+    } else {
+        renderInitialMath();
+    }
+}
+
+function initializeResearchTwoPage() {
+    const body = document.body;
+    const content = document.getElementById('theme2-content');
+    const languageControl = document.getElementById('lang-toggle');
+    const topologyControls = document.getElementById('topology-controls');
+    const topologyButtons = Array.from(document.querySelectorAll('[data-topo-action]'));
+    const requiredTopologyActions = ['interior', 'closure', 'reset'];
+    const shared = global.CNLogic;
+
+    const hasRequiredTopologyRoots = topologyControls
+        && document.getElementById('topo-shape')
+        && document.getElementById('topo-log')
+        && document.getElementById('math-fallback')
+        && topologyButtons.length === requiredTopologyActions.length
+        && requiredTopologyActions.every((action) => topologyButtons.some(
+            (button) => button.dataset.topoAction === action
+        ));
+
+    if (
+        !body
+        || !body.classList.contains('research-2-page')
+        || !content
+        || !languageControl
+        || !hasRequiredTopologyRoots
+        || !shared
+        || typeof shared.initializeAccordions !== 'function'
+        || typeof shared.initializeLanguage !== 'function'
+        || typeof shared.revealEnhancement !== 'function'
+        || typeof shared.renderMath !== 'function'
+        || typeof shared.replaceTrustedHTML !== 'function'
+    ) {
+        return;
+    }
+
+    sharedRuntime = shared;
+
+    try {
+        shared.initializeLanguage({
+            translations,
+            htmlKeys: [
+                'p_1_1', 'p_1_logic_box', 'p_2_1', 'p_2_2', 'p_2_3', 'p_2_4',
+                'p_3_1', 'p_3_axioms', 'p_3_3', 'p_4_1', 'p_4_provenance',
+                'p_4_2_intro', 'p_4_scope',
+                'p_5_wajsberg', 'p_5_parry', 'p_5_2', 'p_6_1', 'p_6_2', 'p_6_3',
+                'slides_link', 'topo_interior', 'topo_closure', 'topo_reset'
+            ],
+            titles: {
+                zh: '沈有鼎与 C10/C12/C11 | 研究详情',
+                en: 'Shen Yuting and C10/C12/C11 | Research Detail'
+            },
+            onLanguageChange(language, changed) {
+                currentLang = language;
+                document.getElementById('math-fallback').textContent = translations[language].math_fallback;
+                updateProofStepperLabels(language);
+                updateTopologyLabels(language);
+                updateTopologyState();
+                if (mathReady) {
+                    changed.forEach((root) => sharedRuntime.renderMath(root));
+                }
+            }
+        });
+
+        topologyButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const action = button.dataset.topoAction;
+                if (action === 'reset') {
+                    resetTopologyMnemonic();
+                } else {
+                    applyTopologyNotation(action);
+                }
+            });
+        });
+
+        initializeProofStepper();
+
+        if (!shared.revealEnhancement(topologyControls)
+            || !shared.revealEnhancement(languageControl)) {
+            showProofStepperFallback();
+            return;
+        }
+
+        scheduleInitialMathRendering();
+        shared.initializeAccordions(content, { idPrefix: 'theme2' });
+    } catch (error) {
+        showProofStepperFallback(error);
+    }
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderInitialMath, { once: true });
+    document.addEventListener('DOMContentLoaded', initializeResearchTwoPage, { once: true });
 } else {
-    renderInitialMath();
+    initializeResearchTwoPage();
 }
+}(window));

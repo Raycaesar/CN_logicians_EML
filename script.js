@@ -136,37 +136,117 @@
         return changed;
     }
 
-    function initializeAccordions(root, options) {
-        const scope = root || document;
-        const prefix = (options && options.idPrefix) || 'accordion';
+    function revealEnhancement(root) {
+        if (!root) {
+            return false;
+        }
 
-        scope.querySelectorAll('.accordion').forEach((button, index) => {
-            const panel = button.nextElementSibling;
-            if (!panel || !panel.classList.contains('panel')) {
-                return;
+        try {
+            root.hidden = false;
+            if (typeof root.removeAttribute === 'function') {
+                root.removeAttribute('hidden');
             }
+            if (typeof root.disabled === 'boolean') {
+                root.disabled = false;
+                if (typeof root.removeAttribute === 'function') {
+                    root.removeAttribute('disabled');
+                }
+            }
+            if (
+                typeof root.getAttribute === 'function'
+                && root.getAttribute('aria-disabled') !== null
+            ) {
+                root.setAttribute('aria-disabled', 'false');
+            }
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
 
-            const itemNumber = index + 1;
-            const panelId = panel.id || `${prefix}-panel-${itemNumber}`;
-            const buttonId = button.id || `${prefix}-button-${itemNumber}`;
-            panel.id = panelId;
-            button.id = buttonId;
-            button.type = 'button';
-            button.setAttribute('aria-controls', panelId);
-            panel.setAttribute('role', 'region');
-            panel.setAttribute('aria-labelledby', buttonId);
+    function restoreAccordionFallback(scope) {
+        if (!scope || typeof scope.querySelectorAll !== 'function') {
+            return;
+        }
 
-            const setExpanded = (expanded) => {
-                button.setAttribute('aria-expanded', String(expanded));
-                button.classList.toggle('active', expanded);
-                panel.hidden = !expanded;
-            };
+        scope.querySelectorAll('.accordion').forEach((button) => {
+            if (typeof button.disabled === 'boolean') {
+                button.disabled = true;
+            }
+            button.setAttribute('aria-disabled', 'true');
+            button.setAttribute('aria-expanded', 'true');
+            button.classList.remove('active');
 
-            setExpanded(false);
-            button.addEventListener('click', () => {
-                setExpanded(button.getAttribute('aria-expanded') !== 'true');
-            });
+            const panel = button.nextElementSibling;
+            if (panel && panel.classList.contains('panel')) {
+                panel.hidden = false;
+            }
         });
+    }
+
+    function initializeAccordions(root) {
+        const scope = root || document;
+        if (!scope || typeof scope.querySelectorAll !== 'function') {
+            return false;
+        }
+
+        const buttons = Array.from(scope.querySelectorAll('.accordion'));
+        if (buttons.length === 0) {
+            restoreAccordionFallback(scope);
+            return false;
+        }
+
+        const items = buttons.map((button) => {
+            const panel = button.nextElementSibling;
+            return { button, panel };
+        });
+
+        const hasRequiredRelationships = items.every(({ button, panel }) => (
+            button.tagName === 'BUTTON'
+            && panel
+            && panel.classList.contains('panel')
+            && button.id
+            && panel.id
+            && button.getAttribute('aria-controls') === panel.id
+        ));
+
+        if (!hasRequiredRelationships) {
+            restoreAccordionFallback(scope);
+            return false;
+        }
+
+        try {
+            items.forEach(({ button, panel }) => {
+                button.type = 'button';
+                panel.setAttribute('role', 'region');
+                panel.setAttribute('aria-labelledby', button.id);
+            });
+
+            items.forEach(({ button, panel }) => {
+                const setExpanded = (expanded) => {
+                    button.setAttribute('aria-expanded', String(expanded));
+                    button.classList.toggle('active', expanded);
+                    panel.hidden = !expanded;
+                };
+
+                button.addEventListener('click', () => {
+                    setExpanded(button.getAttribute('aria-expanded') !== 'true');
+                });
+            });
+
+            items.forEach(({ button, panel }) => {
+                button.setAttribute('aria-expanded', 'false');
+                button.classList.remove('active');
+                panel.hidden = true;
+                if (!revealEnhancement(button)) {
+                    throw new Error('Unable to enable an accordion control.');
+                }
+            });
+            return true;
+        } catch (error) {
+            restoreAccordionFallback(scope);
+            return false;
+        }
     }
 
     function initializeLanguage(options) {
@@ -215,6 +295,7 @@
         applyTranslations,
         initializeAccordions,
         initializeLanguage,
+        revealEnhancement,
         renderMath,
         replaceTrustedHTML,
         setDocumentTitle

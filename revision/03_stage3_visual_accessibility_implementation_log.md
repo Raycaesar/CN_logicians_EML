@@ -13,13 +13,13 @@ Stage 3 did not revise historical or logical claims, change the research section
 - Stage 1 parent of that candidate: `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`.
 - Stage 3 began on the current working tree after the bounded Stage 2 closure repairs had been applied but not staged or committed.
 - The pre-Stage-3 working-tree HTML, CSS, JavaScript, audit inputs, and protected hashes were copied to `/tmp/cnlogic-stage3-baseline` for local comparison.
-- No future commit identifier is recorded or inferred.
+- No future commit identifier was recorded or inferred at implementation time; the later audited candidate is reconciled in Section 30 without fabricating a subsequent repair-commit identifier.
 - No Git write operation was performed.
 
 ## 3. Stage 2 closure repairs confirmed
 
 - **S2-01:** the filesystem scan excluding `.git` finds zero paths ending in `:Zone.Identifier`. The root `.gitignore` contains only `*:Zone.Identifier`, and `git check-ignore --no-index` confirms the rule. The legitimate audit Markdown files remain present with unchanged hashes.
-- **S2-01 index limitation:** the deleted Work-report sidecar remains listed once by `git ls-files` because its deletion is intentionally unstaged under the task’s Git restrictions. The file is absent from the working tree.
+- **Implementation-time S2-01 index limitation:** before the later candidate commit, the deleted Work-report sidecar remained listed once by `git ls-files` because its deletion was intentionally unstaged under the task’s Git restrictions. The file was absent from the working tree; Section 30 records the later committed state.
 - **S2-02:** `revision/02_stage2_shared_architecture_implementation_log.md` distinguishes the Stage 1 candidate, implementation-time state, Work-reviewed Stage 2 candidate, supplied audit material, Codex-authored source, and working-tree versus branch-range checks.
 - **S2-03:** `css/scholar.css` contains no `position: static`, `flex-wrap: nowrap`, or `gap: normal` profile-navigation reset. Profile and CLF navigation inherit shared sticky/wrapping behavior.
 - **S2-04:** the ordinary scholar HTML retains the bilingual five-link directory/failure state. The VM matrix confirms readable fallback for missing `script.js`, `js/scholars-data.js`, `js/scholar-page.js`, and a missing required DOM root.
@@ -218,21 +218,21 @@ Stage 3 modified:
 - `CLF.html`
 - `js/scholar-page.js` — query-specific metadata only
 
-`js/research-2.js` and `revision/02_stage2_shared_architecture_implementation_log.md` are modified in the overall working tree by the pre-Stage-3 Stage 2 closure repairs; Stage 3 did not change them.
+At implementation time, `js/research-2.js` and `revision/02_stage2_shared_architecture_implementation_log.md` were modified in the overall working tree by the pre-Stage-3 Stage 2 closure repairs; Stage 3 did not change them.
 
 ## 18. Files deleted
 
 Stage 3 deleted no file.
 
-The only deletion in the overall current working tree is the pre-Stage-3 S2-01 deletion:
+The only deletion in the overall pre-commit working tree was the pre-Stage-3 S2-01 deletion:
 
 - `revision/02_stage1_p1_repairs_work_reaudit.md:Zone.Identifier`
 
 No legitimate source, audit, research, or portrait file was deleted.
 
-### Combined current working-tree scope against `HEAD`
+### Historical combined working-tree scope before the candidate commit
 
-Tracked modifications:
+Historical tracked modifications:
 
 - `CLF.html`
 - `css/research.css`
@@ -246,11 +246,11 @@ Tracked modifications:
 - `scholar.html`
 - `style.css`
 
-Tracked deletion:
+Historical tracked deletion:
 
 - `revision/02_stage1_p1_repairs_work_reaudit.md:Zone.Identifier` — Stage 2 closure only
 
-Untracked paths:
+Historical untracked paths:
 
 - `.gitignore` — Stage 2 closure only
 - `css/print.css`
@@ -321,7 +321,13 @@ All 21 local CSS, JavaScript, and portrait assets returned HTTP 200 from the loc
 
 - Required document/source inspection with `sed`, `rg`, `find`, `wc`, `file`, `git status`, `git diff --name-status`, `git diff --stat`, `git rev-parse`, `sha256sum`, and `git show`-based prior evidence where applicable.
 - Pre-Stage-3 baseline copy under `/tmp/cnlogic-stage3-baseline`.
-- JavaScript syntax: `node --check script.js` and `node --check js/*.js`.
+- JavaScript syntax used the explicit per-file loop:
+
+  ```sh
+  for file in script.js js/*.js; do
+      node --check "$file"
+  done
+  ```
 - Existing CSS delimiter/source check: `node /tmp/stage2_css_check.js /home/raycaesar/code/CN_logicians_EML`.
 - Existing HTML/local-reference check: `python3 /tmp/stage2_structural_check.py /home/raycaesar/code/CN_logicians_EML`.
 - Trusted translated links: `node /tmp/stage2_trusted_link_check.js /home/raycaesar/code/CN_logicians_EML`.
@@ -334,7 +340,7 @@ All 21 local CSS, JavaScript, and portrait assets returned HTTP 200 from the loc
 - Local asset delivery: static server plus `curl` for every file under `css/`, `js/`, and `portraits/`.
 - Sidecar checks: filesystem `find`, index-only `git ls-files | rg`, and `git check-ignore --no-index`.
 - Framework/dependency/new-route source searches with `rg` and `find`.
-- Exact current scope: `git status --short`, `git diff --name-status`, `git ls-files --others --exclude-standard`, `git diff --stat`, and `git diff --numstat -- portraits`.
+- Implementation-time scope: `git status --short`, `git diff --name-status`, `git ls-files --others --exclude-standard`, `git diff --stat`, and `git diff --numstat -- portraits`.
 - Whitespace: no-argument `git diff --check` for tracked working-tree changes; `git diff --no-index --check /dev/null` for new Stage 3 files.
 
 No package was installed.
@@ -358,7 +364,7 @@ No package was installed.
 - Filesystem `Zone.Identifier` count excluding `.git`: zero.
 - Future sidecar ignore rule: pass.
 - No framework, package manifest, module router, fetch path, new research page, or Stage 4 page exists.
-- Current no-argument `git diff --check`: pass.
+- Implementation-time no-argument `git diff --check`: pass.
 - New `css/print.css` no-index whitespace check: pass.
 
 ## 24. Browser, screen-reader, or viewport checks unavailable
@@ -411,11 +417,63 @@ A future user-approved field-level parity map remains required before content-go
 ## 28. Remaining known issues
 
 - Real-browser responsive, focus, forced-color, and print-preview verification remains unavailable as declared in Section 24.
-- The deleted S2-01 sidecar remains visible in the Git index until the user stages the deletion; the working-tree filesystem itself is clean and future sidecars are ignored.
+- At implementation time, the deleted S2-01 sidecar remained visible in the Git index until the user staged the deletion; the working-tree filesystem itself was clean and future sidecars were ignored. This is not a current-candidate statement.
 - KaTeX remains the existing pinned external 0.16.8 CDN dependency without vendoring or SRI; changing it was outside Stage 3.
 - Portrait provenance/rights metadata, licensing decisions, and broader bibliographic work remain audit-deferred and were not altered.
-- No remaining Stage 3 source or behavior blocker was found.
+- No Stage 3 source or behavior blocker was identified in the implementation-time evidence; the later Work audit identified the bounded progressive-enhancement and reconciliation repairs addressed by this continuation.
 
 ## 29. Final readiness verdict for Work Max
 
 `READY FOR WORK MAX STAGE 3 AUDIT WITH DECLARED LIMITATIONS`
+
+## 30. Post-commit reconciliation (2026-07-26)
+
+This addendum reconciles the implementation-time account with Work's audited committed candidate. It does not assign a SHA to the later bounded repair described outside this log.
+
+- Audited candidate: `bef939af10582d17dff5de234b1624d5aec08793`.
+- Direct parent: `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f`.
+- Work found the candidate working tree clean at audit time. `.gitignore` was tracked, and the generated `revision/02_stage1_p1_repairs_work_reaudit.md:Zone.Identifier` sidecar was removed from both the tracked index and working tree.
+- The Work reports are supplied audit material, not implementation source. The Stage 2 closure source and Stage 3 visual/accessibility authorship remain distinct as classified below.
+
+### Exact committed range inventory
+
+The exact range `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f..bef939af10582d17dff5de234b1624d5aec08793` contains these 16 paths:
+
+| Status | Path | Classification |
+|---|---|---|
+| Added | `.gitignore` | Stage 2 closure / repository cleanup |
+| Modified | `CLF.html` | Stage 3 implementation source |
+| Added | `css/print.css` | Stage 3 implementation source |
+| Modified | `css/research.css` | Stage 3 implementation source |
+| Modified | `css/scholar.css` | Stage 2 closure plus Stage 3 implementation source |
+| Modified | `index.html` | Stage 3 implementation source |
+| Modified | `js/research-2.js` | Stage 2 closure / S2-05 |
+| Modified | `js/scholar-page.js` | Stage 2 closure / S2-04 plus Stage 3 metadata source |
+| Modified | `research-1.html` | Stage 3 implementation source |
+| Modified | `research-2.html` | Stage 3 implementation source |
+| Deleted | `revision/02_stage1_p1_repairs_work_reaudit.md:Zone.Identifier` | generated metadata cleanup / S2-01 |
+| Modified | `revision/02_stage2_shared_architecture_implementation_log.md` | Stage 2 closure documentation |
+| Added | `revision/03_stage1_closure_and_stage2_work_audit.md` | supplied Work audit material |
+| Added | `revision/03_stage3_visual_accessibility_implementation_log.md` | Stage 3 implementation log |
+| Modified | `scholar.html` | Stage 2 closure / S2-04 plus Stage 3 implementation source |
+| Modified | `style.css` | Stage 3 implementation source |
+
+Stage 2 closure comprises S2-01 through S2-05, including the sidecar cleanup, ignore rule, scholar fallback, navigation cascade, and dead proof-key cleanup. Stage 3 authorship comprises the visual system, semantic shell, print CSS, metadata helper, and related mechanical HTML/CSS work. S2-06 remains explicitly deferred; no Ladd-Franklin governance decision was made.
+
+### Work-recorded candidate inventory
+
+Work records 35 tracked candidate files: five public HTML files (`index.html`, `research-1.html`, `research-2.html`, `scholar.html`, `CLF.html`); four stylesheets (`style.css`, `css/research.css`, `css/scholar.css`, `css/print.css`); seven JavaScript/data files (`script.js`, `js/home.js`, `js/research-1.js`, `js/research-2.js`, `js/scholar-page.js`, `js/clf.js`, `js/scholars-data.js`); ten portraits; three instruction/support files (`AGENTS.md`, `README.md`, `.gitignore`); and six revision documents. The candidate contains no framework, package manifest, build output, router, backend, or generated dependency directory.
+
+The reproducible JavaScript syntax check is:
+
+```sh
+for file in script.js js/*.js; do
+    node --check "$file"
+done
+```
+
+The real narrow-viewport, graphical print-preview, forced-colors, and screen-reader-speech limitations in Sections 7, 13, and 24 are implementation-time evidence limitations, not current source defects.
+
+## 31. Later non-mutating verification item (S3-EV-01)
+
+A later non-mutating verification pass should measure 320 px, 375 px, 768 px, 1024 px, and desktop in both languages, plus forced colors, print-to-PDF, and one actual screen reader. Source changes are warranted only if that measurement finds a failure.

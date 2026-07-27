@@ -48,18 +48,36 @@
     };
 
     function initializeHomePage() {
-        if (!document.body || !document.body.classList.contains('home-page')) {
+        const body = document.body;
+        const control = document.getElementById('lang-toggle');
+        const main = document.getElementById('main-content');
+        const shared = global.CNLogic;
+
+        if (
+            !body
+            || !body.classList.contains('home-page')
+            || !main
+            || !control
+            || !shared
+            || typeof shared.initializeLanguage !== 'function'
+            || typeof shared.revealEnhancement !== 'function'
+        ) {
             return;
         }
 
-        global.CNLogic.initializeLanguage({
-            translations: homeTranslations,
-            htmlKeys: ['theme_1_title', 'theme_2_title', 'theme_3_title', 'theme_4_title'],
-            titles: {
-                zh: '早期中国逻辑学家与模态逻辑 | Early Chinese Logicians & Modal Logic',
-                en: 'Early Chinese Logicians & Modal Logic | 早期中国逻辑学家与模态逻辑'
-            }
-        });
+        try {
+            shared.initializeLanguage({
+                translations: homeTranslations,
+                htmlKeys: ['theme_1_title', 'theme_2_title', 'theme_3_title', 'theme_4_title'],
+                titles: {
+                    zh: '早期中国逻辑学家与模态逻辑 | Early Chinese Logicians & Modal Logic',
+                    en: 'Early Chinese Logicians & Modal Logic | 早期中国逻辑学家与模态逻辑'
+                }
+            });
+            shared.revealEnhancement(control);
+        } catch (error) {
+            // The static page remains readable when an enhancement dependency fails.
+        }
     }
 
     if (document.readyState === 'loading') {

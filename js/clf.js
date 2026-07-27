@@ -1,3 +1,6 @@
+(function (global) {
+    'use strict';
+
 const translations = {
     zh: {
         nav_back: "← 返回主页", hero_name: "克里斯蒂娜·拉德-弗兰克林", hero_title: "逻辑学家、数学家、心理学家",
@@ -31,11 +34,42 @@ const translations = {
     }
 };
 
-CNLogic.initializeLanguage({
-    translations,
-    htmlKeys: ['pub_1', 'pub_2', 'pub_3'],
-    titles: {
-        zh: 'Christine Ladd-Franklin | 逻辑学家介绍',
-        en: 'Christine Ladd-Franklin | Logician Profile'
+function initializeClfPage() {
+    const body = document.body;
+    const control = document.getElementById('lang-toggle');
+    const main = document.getElementById('main-content');
+    const shared = global.CNLogic;
+
+    if (
+        !body
+        || !body.classList.contains('clf-page')
+        || !main
+        || !control
+        || !shared
+        || typeof shared.initializeLanguage !== 'function'
+        || typeof shared.revealEnhancement !== 'function'
+    ) {
+        return;
     }
-});
+
+    try {
+        shared.initializeLanguage({
+            translations,
+            htmlKeys: ['pub_1', 'pub_2', 'pub_3'],
+            titles: {
+                zh: 'Christine Ladd-Franklin | 逻辑学家介绍',
+                en: 'Christine Ladd-Franklin | Logician Profile'
+            }
+        });
+        shared.revealEnhancement(control);
+    } catch (error) {
+        // The static page remains readable when an enhancement dependency fails.
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeClfPage, { once: true });
+} else {
+    initializeClfPage();
+}
+}(window));

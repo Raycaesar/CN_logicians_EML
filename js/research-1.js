@@ -1,4 +1,7 @@
 // Existing scholarly strings remain static, reviewed source content.
+(function (global) {
+    'use strict';
+
 const symbolData = {
     zh: {
         exclusion: { title: "排除号：(a ∨̄ b)", modern: "类代数关系：a 与 b 相互排除，在所取论域中没有共同成员", desc: "上划楔号是 Ladd-Franklin 的排除号。它陈述类之间的关系；任何现代命题或模态类比都只是有限助记，不能代替形式翻译。" },
@@ -31,7 +34,7 @@ function showSymbol(symbolKey) {
 
 const translations = {
     zh: {
-        nav_home: "首页", nav_about: "项目简介", nav_research: "研究计划", nav_team: "研究团队", nav_publications: "成果与资料", nav_forum: "讨论区",
+        nav_home: "首页", nav_about: "项目简介", nav_research: "研究计划", nav_theme_3: "版块 III", nav_theme_4: "版块 IV", nav_team: "研究团队", nav_publications: "成果与资料", nav_forum: "讨论区",
         page_title: "研究版块 I：沈有乾与 Ladd-Franklin", page_subtitle: "Ladd-Franklin 的类代数、沈有乾1927年的阐释与现代重构问题",
         acc_1: "1. 研究背景：历史材料与现代重构",
         p_1_1: "现代模态逻辑的常见历史叙述会讨论 <strong>C.I. Lewis</strong>、<strong>Hugh MacColl</strong> 等人。Roy Cook 对 Ladd-Franklin 逻辑的近期研究支持一种现代模态解读，但这并不等于已经确定了她的体系与某一现代系统的形式对应。",
@@ -48,7 +51,7 @@ const translations = {
         symbol_modern_label: "类代数解释:", symbol_desc_label: "学术解析:", footer_text: "© 2026 早期中国逻辑学家与模态逻辑项目。"
     },
     en: {
-        nav_home: "Home", nav_about: "About", nav_research: "Research Plan", nav_team: "Team", nav_publications: "Publications", nav_forum: "Forum",
+        nav_home: "Home", nav_about: "About", nav_research: "Research Plan", nav_theme_3: "Theme III", nav_theme_4: "Theme IV", nav_team: "Team", nav_publications: "Publications", nav_forum: "Forum",
         page_title: "Theme I: Eugene Shen & Ladd-Franklin", page_subtitle: "Ladd-Franklin's class algebra, Eugene Shen's 1927 exposition, and a modern reconstruction question",
         acc_1: "1. Background: Historical Evidence and Modern Reconstruction",
         p_1_1: "Standard histories of modern modal logic discuss figures including <strong>C.I. Lewis</strong> and <strong>Hugh MacColl</strong>. Roy Cook's recent work on Ladd-Franklin supports a modern modal reading, but it does not by itself establish a formal correspondence between her system and any particular modern system.",
@@ -66,24 +69,77 @@ const translations = {
     }
 };
 
-document.querySelectorAll('.symbol-btn').forEach((button) => {
-    button.addEventListener('click', () => showSymbol(button.dataset.symbol));
-});
+function initializeResearchOnePage() {
+    const body = document.body;
+    const content = document.getElementById('theme1-content');
+    const languageControl = document.getElementById('lang-toggle');
+    const symbolControls = document.getElementById('symbol-buttons');
+    const detailTitle = document.getElementById('detail-title');
+    const detailModern = document.getElementById('detail-modern');
+    const detailDescription = document.getElementById('detail-desc');
+    const symbolButtons = Array.from(document.querySelectorAll('.symbol-btn'));
+    const shared = global.CNLogic;
+    const hasSymbols = symbolButtons.length === 4
+        && symbolButtons.every((button) => (
+            button.dataset.symbol
+            && symbolData.zh[button.dataset.symbol]
+            && symbolData.en[button.dataset.symbol]
+        ));
 
-CNLogic.initializeAccordions(document.getElementById('theme1-content'), { idPrefix: 'theme1' });
-CNLogic.initializeLanguage({
-    translations,
-    htmlKeys: ['p_1_1', 'p_1_2', 'p_3_1', 'p_3_2', 'p_4_1'],
-    titles: {
-        zh: '沈有乾与 Ladd-Franklin | 研究详情',
-        en: 'Eugene Shen and Ladd-Franklin | Research Detail'
-    },
-    onLanguageChange(language) {
-        currentLang = language;
-        document.getElementById('symbol-buttons').setAttribute(
-            'aria-label',
-            language === 'zh' ? '逻辑符号' : 'Logical symbols'
-        );
-        showSymbol(currentSymbol);
+    if (
+        !body
+        || !body.classList.contains('research-1-page')
+        || !content
+        || !languageControl
+        || !symbolControls
+        || !detailTitle
+        || !detailModern
+        || !detailDescription
+        || !hasSymbols
+        || !shared
+        || typeof shared.initializeAccordions !== 'function'
+        || typeof shared.initializeLanguage !== 'function'
+        || typeof shared.revealEnhancement !== 'function'
+    ) {
+        return;
     }
-});
+
+    try {
+        symbolButtons.forEach((button) => {
+            button.addEventListener('click', () => showSymbol(button.dataset.symbol));
+        });
+
+        shared.initializeLanguage({
+            translations,
+            htmlKeys: ['p_1_1', 'p_1_2', 'p_3_1', 'p_3_2', 'p_4_1'],
+            titles: {
+                zh: '沈有乾与 Ladd-Franklin | 研究详情',
+                en: 'Eugene Shen and Ladd-Franklin | Research Detail'
+            },
+            onLanguageChange(language) {
+                currentLang = language;
+                symbolControls.setAttribute(
+                    'aria-label',
+                    language === 'zh' ? '逻辑符号' : 'Logical symbols'
+                );
+                showSymbol(currentSymbol);
+            }
+        });
+
+        if (!shared.revealEnhancement(symbolControls)
+            || !shared.revealEnhancement(languageControl)) {
+            return;
+        }
+
+        shared.initializeAccordions(content, { idPrefix: 'theme1' });
+    } catch (error) {
+        // Static panels and the initial explanatory detail remain readable on failure.
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeResearchOnePage, { once: true });
+} else {
+    initializeResearchOnePage();
+}
+}(window));

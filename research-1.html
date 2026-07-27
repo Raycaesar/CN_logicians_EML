@@ -25,11 +25,13 @@
                 <li><a href="index.html" data-i18n="nav_home">首页</a></li>
                 <li><a href="index.html#about" data-i18n="nav_about">项目简介</a></li>
                 <li><a href="index.html#research" aria-current="location" data-i18n="nav_research">研究计划</a></li>
+                <li><a href="research-3.html" data-i18n="nav_theme_3">版块 III</a></li>
+                <li><a href="research-4.html" data-i18n="nav_theme_4">版块 IV</a></li>
                 <li><a href="index.html#team" data-i18n="nav_team">研究团队</a></li>
                 <li><a href="index.html#publications" data-i18n="nav_publications">成果与资料</a></li>
                 <li><a href="https://github.com/Raycaesar/CN_logicians_EML/discussions/1" target="_blank" rel="noopener noreferrer" data-i18n="nav_forum">讨论区</a></li>
             </ul>
-            <button id="lang-toggle" type="button">EN</button>
+            <button id="lang-toggle" type="button" hidden aria-disabled="true">EN</button>
         </div>
     </nav>
 
@@ -40,18 +42,18 @@
 
     <main id="theme1-content" class="content-container" tabindex="-1">
         
-        <button id="theme1-accordion-1" class="accordion" type="button" aria-expanded="true" aria-controls="theme1-panel-1" data-i18n="acc_1">1. 研究背景：历史材料与现代重构</button>
+        <button id="theme1-accordion-1" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme1-panel-1" data-i18n="acc_1">1. 研究背景：历史材料与现代重构</button>
         <div id="theme1-panel-1" class="panel">
             <p data-i18n="p_1_1">现代模态逻辑的常见历史叙述会讨论 <strong>C.I. Lewis</strong>、<strong>Hugh MacColl</strong> 等人。Roy Cook 对 Ladd-Franklin 逻辑的近期研究支持一种现代模态解读，但这并不等于已经确定了她的体系与某一现代系统的形式对应。</p>
             <p data-i18n="p_1_2"><strong>研究假设：</strong><a href="https://sites.google.com/view/unilog2025/k-speakers/roy-cook" target="_blank" rel="noopener noreferrer" class="ref-link">Unilog 2025 摘要</a>和 Cook 的<a href="#ref-cook-ajl" class="ref-link">论文</a>为重新考察 <a href="scholar.html?id=ladd-franklin" class="scholar-link">Christine Ladd-Franklin (CLF)</a> 的关系性、类代数系统提供了依据。它是否可重构为接近系统 D 的现代体系仍是待检验问题；要建立这种关系，必须给出明确的形式翻译并逐项比较原则。</p>
         </div>
 
-        <button id="theme1-accordion-2" class="accordion" type="button" aria-expanded="true" aria-controls="theme1-panel-2" data-i18n="acc_2">2. CLF 的逻辑：从 19 世纪符号到现代语言</button>
+        <button id="theme1-accordion-2" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme1-panel-2" data-i18n="acc_2">2. CLF 的逻辑：从 19 世纪符号到现代语言</button>
         <div id="theme1-panel-2" class="panel">
             <p data-i18n="p_2_1">以下面板给出保守的类代数解释。原体系是关系性的类代数，不应把面板中的有限现代类比当作完整的命题逻辑翻译。</p>
             
             <div class="widget-container">
-                <div class="symbol-list" id="symbol-buttons" role="group" aria-label="逻辑符号">
+                <div class="symbol-list" id="symbol-buttons" role="group" aria-label="逻辑符号" hidden>
                     <button class="symbol-btn selected" type="button" data-symbol="exclusion" aria-pressed="true" data-i18n="symbol_exclusion">(a ∨̄ b) [排除]</button>
                     <button class="symbol-btn" type="button" data-symbol="overlap" aria-pressed="false" data-i18n="symbol_overlap">(a ∨ b) [不完全排除/重叠]</button>
                     <button class="symbol-btn" type="button" data-symbol="universe" aria-pressed="false" data-i18n="symbol_universe">∞ &amp; 0 [论域/零]</button>
@@ -67,12 +69,12 @@
         </div>
 
       
-        <button id="theme1-accordion-3" class="accordion" type="button" aria-expanded="true" aria-controls="theme1-panel-3" data-i18n="acc_3">3. 沈有乾1927年的阐释与发展</button>
+        <button id="theme1-accordion-3" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme1-panel-3" data-i18n="acc_3">3. 沈有乾1927年的阐释与发展</button>
         <div id="theme1-panel-3" class="panel">
             <p data-i18n="p_3_1">1927年，<a href="scholar.html?id=shen-youqian" class="scholar-link">沈有乾 (Eugene Shen)</a> 发表<a href="#ref-shen-1927" class="ref-link">论文</a>，阐释并发展 Ladd-Franklin 的记号、八种命题形式、变换方法，以及把三段论推理归约到反三段论框架的做法。该文不是系统 D 的证明，也不以捍卫几何性质为主旨。</p>
             <p data-i18n="p_3_2">时间顺序是：沈有乾的论文发表于1927年；Ladd-Franklin 的<a href="#ref-lf-1928" class="ref-link">优先权说明</a>发表于1928年，并对 W. E. Johnson 涉及“Antilogism”一词的未注明使用提出指称；Ladd-Franklin 后来引用了沈有乾。因此，沈有乾不可能是在回应尚未发生的1928年优先权争议。</p>
         </div>
-        <button id="theme1-accordion-4" class="accordion" type="button" aria-expanded="true" aria-controls="theme1-panel-4" data-i18n="acc_4">4. C.I. Lewis 对 CLF 的评价与体系演变</button>
+        <button id="theme1-accordion-4" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme1-panel-4" data-i18n="acc_4">4. C.I. Lewis 对 CLF 的评价与体系演变</button>
         <div id="theme1-panel-4" class="panel">
             <p data-i18n="p_4_1">本项目将比较 C.I. Lewis 的<a href="#ref-lewis-1918" class="ref-link">著作</a>对 Ladd-Franklin 的引用与两套体系的不同形式背景。现阶段不能据此断言一条从反三段论直接通向严格蕴涵或系统 D 的线性演化路径；这种关系需要文献证据和明确的形式比较。</p>
         </div>

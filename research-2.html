@@ -27,9 +27,11 @@
             <ul class="nav-links">
                 <li><a href="index.html" data-i18n="nav_home">首页</a></li>
                 <li><a href="index.html#research" aria-current="location" data-i18n="nav_research">研究计划</a></li>
+                <li><a href="research-3.html" data-i18n="nav_theme_3">版块 III</a></li>
+                <li><a href="research-4.html" data-i18n="nav_theme_4">版块 IV</a></li>
                 <li><a href="https://github.com/Raycaesar/CN_logicians_EML/discussions/1" target="_blank" rel="noopener noreferrer" data-i18n="nav_forum">讨论区</a></li>
             </ul>
-            <button id="lang-toggle" type="button">EN</button>
+            <button id="lang-toggle" type="button" hidden aria-disabled="true">EN</button>
         </div>
     </nav>
 
@@ -40,7 +42,7 @@
 
     <main id="theme2-content" class="content-container" tabindex="-1">
         
-        <button id="theme2-accordion-1" class="accordion" type="button" aria-expanded="true" aria-controls="theme2-panel-1" data-i18n="acc_1">1. Lewis 的严格蕴涵系统 (System B)</button>
+        <button id="theme2-accordion-1" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme2-panel-1" data-i18n="acc_1">1. Lewis 的严格蕴涵系统 (System B)</button>
         <div id="theme2-panel-1" class="panel">
             <p data-i18n="p_1_1">C.I. Lewis 与 C.H. Langford 在1932年的 <a href="#ref-lewis-1932" class="ref-link"><em>Symbolic Logic</em></a> 第六章中给出<strong>系统 B</strong>。附录二分别使用公设组 A 与 B：A 与 Lewis 修订后的早期演算相联系，B 是第六章另行公理化的基础。本页采用系统 B 说明相关扩展，并不把后来的系统简单表述为从一个基础线性产生的序列。</p>
             <div class="math-scroll" tabindex="0" style="background:#f8f9fa; padding:20px; border-left:4px solid #34495e; font-size:1.05em; overflow-x:auto; margin-bottom:15px; border-radius: 4px;" data-i18n="p_1_logic_box">
@@ -76,7 +78,7 @@
             </div>
         </div>
 
-        <button id="theme2-accordion-2" class="accordion" type="button" aria-expanded="true" aria-controls="theme2-panel-2" data-i18n="acc_2">2. 系统的起源：从“模态坍塌”到系统 A 与 B 的分立</button>
+        <button id="theme2-accordion-2" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme2-panel-2" data-i18n="acc_2">2. 系统的起源：从“模态坍塌”到系统 A 与 B 的分立</button>
         <div id="theme2-panel-2" class="panel">
             <p data-i18n="p_2_1">Lewis 对严格蕴涵的早期系统性处理见于1918年的 <a href="#ref-lewis-1918" class="ref-link"><em>A Survey of Symbolic Logic</em></a>。该书原始演算把 $(p \prec q) = (\sim q \prec \sim p)$ 作为基本原则之一；在这部早期著作中，$\sim$ 的相关用法带有“不可能”的读法。</p>
             <p data-i18n="p_2_2">Emil L. Post 指出，该原则会导出 $p \prec q = p \supset q$，使严格蕴涵与实质蕴涵在该演算中合并，因而消去原本要表达的模态区分。</p>
@@ -84,7 +86,7 @@
             <p data-i18n="p_2_4">系统 B 的性质与模态迭代的归约关系仍需研究；例如，J. C. C. McKinsey 后来讨论了 B5 在特定扩展中的冗余性，Oskar Becker 则提出了处理模态迭代的附加原则。</p>
         </div>
 
-        <button id="theme2-accordion-3" class="accordion" type="button" aria-expanded="true" aria-controls="theme2-panel-3" data-i18n="acc_3">3. Oskar Becker 的现象学直观与“十模态演算”</button>
+        <button id="theme2-accordion-3" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme2-panel-3" data-i18n="acc_3">3. Oskar Becker 的现象学直观与“十模态演算”</button>
         <div id="theme2-panel-3" class="panel">
             <p data-i18n="p_3_1">Oskar Becker (1889–1964) 是德国数学家、哲学家，受胡塞尔 (Edmund Husserl) 与布劳威尔 (L. E. J. Brouwer) 思想影响。在1930年的《模态逻辑》(<em>Zur Logik der Modalitäten</em>) 中，他把 Lewis 系统未能归约模态算子迭代称为一个“开放的位置” (<em>eine offene Stelle</em>)。</p>
             <p data-i18n="p_3_2">Becker 为这些模态原则提供了哲学与现象学解释，并提出三条归约公理：</p>
@@ -96,7 +98,7 @@
             <p data-i18n="p_3_3">Becker 认为加入 C11 会把模态词归约为六种；但他把同时加入 C10 与 C12 的情形描述为拥有十种独立模态词的 <strong>十模态演算 (Zehn-Modalitäten-Kalkül)</strong>。<em>Symbolic Logic</em> 附录二后来记载，C10 与 C12 可以推出 C11，并将这个方向归功于 Y. T. Shen（沈有鼎）。</p>
         </div>
 
-        <button id="theme2-accordion-4" class="accordion" type="button" aria-expanded="true" aria-controls="theme2-panel-4" data-i18n="acc_4">4. 附录二中的沈有鼎结果与现代重构</button>
+        <button id="theme2-accordion-4" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme2-panel-4" data-i18n="acc_4">4. 附录二中的沈有鼎结果与现代重构</button>
         <div id="theme2-panel-4" class="panel">
             <p data-i18n="p_4_1">沈有鼎于1929–1931年间在哈佛学习。<em>Symbolic Logic</em> 附录二明确把在相关 Lewis 基础上由 C10 与 C12 推出 C11 的方向归功于 Y. T. Shen；现有材料并不包含一份可直接认作沈有鼎逐字原稿的证明文本。</p>
             <p data-i18n="p_4_provenance"><strong>现代形式重构：</strong>下列推演依据历史演算与来源记录重建，用现代 $\Box$、$\Diamond$ 记号辅助阅读；它不是沈有鼎证明原稿的逐字转录。</p>
@@ -183,7 +185,7 @@
             <p data-i18n="p_4_scope"><strong>署名范围：</strong>附录二还记载 C11 分别推出 C10 与 C12，因此相应扩展在该基础上可互相导出；但没有证据时，不把这一反向可推导关系归功于沈有鼎。</p>
         </div>
 
-        <button id="theme2-accordion-5" class="accordion" type="button" aria-expanded="true" aria-controls="theme2-panel-5" data-i18n="acc_5">5. Wajsberg、Parry 与不同时间线</button>
+        <button id="theme2-accordion-5" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme2-panel-5" data-i18n="acc_5">5. Wajsberg、Parry 与不同时间线</button>
         <div id="theme2-panel-5" class="panel">
             <p data-i18n="p_5_1">附录二还记录了 Wajsberg 与 Parry 的相关工作；他们的贡献和时间线需要分别说明：</p>
             <ul style="margin-left: 20px; margin-bottom: 15px; line-height: 1.6;">
@@ -193,7 +195,7 @@
             <p data-i18n="p_5_2"><em>Symbolic Logic</em> 附录二把沈有鼎、Parry 与 Wajsberg 的材料置于同一来源记录中，但不能据此把不同结果合并成一项“共同工作”。就沈有鼎而言，附录明确署名的是 C10 + C12 → C11；C11 → C10 与 C11 → C12 也被记载，但没有归于沈有鼎。</p>
         </div>
 
-        <button id="theme2-accordion-6" class="accordion" type="button" aria-expanded="true" aria-controls="theme2-panel-6" data-i18n="acc_6">6. 数学意义与后续语义研究中的开放问题</button>
+        <button id="theme2-accordion-6" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme2-panel-6" data-i18n="acc_6">6. 数学意义与后续语义研究中的开放问题</button>
         <div id="theme2-panel-6" class="panel">
             <p data-i18n="p_6_1">这一结果的数学意义在于澄清了 Lewis 相关基础上 C10、C12 与 C11 的可推导关系，并纠正 Becker 把 C10 与 C12 的组合看成独立十模态演算的判断。</p>
 
@@ -209,7 +211,7 @@
                         <span id="topo-shape-label" style="color:white; font-weight:bold;" data-i18n="topo_shape_label">命题 p</span>
                     </div>
                 </div>
-                <div class="topo-controls" role="group" aria-label="拓扑记号控制">
+                <div id="topology-controls" class="topo-controls" role="group" aria-label="拓扑记号控制" hidden>
                     <button class="stepper-btn" type="button" style="background:#3498db;" data-topo-action="interior" data-i18n="topo_interior">$\Box$ 添加内部记号</button>
                     <button class="stepper-btn" type="button" style="background:#2c3e50;" data-topo-action="closure" data-i18n="topo_closure">$\Diamond$ 添加闭包记号</button>
                     <button class="stepper-btn" type="button" style="background:#95a5a6;" data-topo-action="reset" data-i18n="topo_reset">重置为 $p$</button>
