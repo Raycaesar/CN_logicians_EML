@@ -409,6 +409,11 @@ assert(css.includes('@media (max-width: 40rem)'));
 assert(css.includes('@media print'));
 assert(css.includes('.franklin-controls,'));
 assert(css.includes('display: none !important'));
+assert(css.includes('.franklin-print-summary'));
+assert(css.includes('.franklin-step[hidden]'));
+assert(css.includes('display: list-item !important'));
+assert(!explorerScript.includes('beforeprint'));
+assert(!explorerScript.includes('afterprint'));
 
 const knownSources = new Set(Object.keys(engine.SOURCE_DETAILS));
 for (const match of html.matchAll(/data-source-ids="([^"]+)"/g)) {
@@ -610,7 +615,71 @@ const fakeUi = makeControlTree();
 const controller = engine.createExplorer(fakeUi.root);
 assert.equal(controller.state.analysis.status, 'LF_ANTILOGISM');
 assert.equal(fakeUi.nodes['franklin-preview-body'].children.length, 3);
-assert.equal(fakeUi.nodes['franklin-step-list'].children.length, 1);
+assert.equal(fakeUi.nodes['franklin-step-list'].children.length, controller.state.stepCount());
+assert.equal(fakeUi.nodes['franklin-step-list'].children.filter((item) => !item.hidden).length, 1);
+
+function flattenedText(node) {
+    return [node.textContent, ...node.children.map(flattenedText)].join(' ');
+}
+
+function assertPrintState(ui, instance, expectedStatus, expectedVisibleSteps) {
+    const before = instance.serializeMathematics();
+    const allSteps = ui.nodes['franklin-step-list'].children;
+    assert.equal(allSteps.length, instance.state.analysis.steps.length);
+    assert.equal(allSteps.filter((item) => !item.hidden).length, expectedVisibleSteps);
+    const printNode = ui.root.querySelector('.franklin-print-summary');
+    assert(printNode, 'print-only final summary is absent');
+    const printText = flattenedText(printNode);
+    assert(printText.includes(expectedStatus), `print summary omits ${expectedStatus}`);
+    assert(!printText.includes(engine.TEXT.en.result_pending));
+    assert(!printText.includes(engine.TEXT.zh.result_pending));
+    const inputValues = instance.state.input.mode === 'argument'
+        ? [...instance.state.input.premises, instance.state.input.conclusion]
+        : instance.state.input.statements;
+    inputValues.forEach((value) => {
+        assert(printText.includes(engine.normalizedText(value)), 'print summary omits normalized input');
+    });
+    instance.state.analysis.steps.forEach((step, index) => {
+        const rendered = allSteps[index];
+        assert.equal(rendered.dataset.stepId, step.id);
+        if (step.sources.length) {
+            assert(rendered.querySelector('.franklin-source-line'), `${step.id}: print step lacks rule/source line`);
+        }
+    });
+    assert.equal(instance.serializeMathematics(), before, 'examining the stable print DOM changed screen state');
+    return printText;
+}
+
+let printStateCases = 0;
+for (const presetId of Object.keys(engine.PRESETS)) {
+    const ui = makeControlTree();
+    const instance = engine.createExplorer(ui.root);
+    instance.setLanguage('en');
+    ui.nodes['franklin-preset'].value = presetId;
+    ui.nodes['franklin-preset'].dispatch('change');
+    const count = instance.state.stepCount();
+    const initialPrint = assertPrintState(ui, instance, instance.state.analysis.status, 1);
+    printStateCases += 1;
+
+    const middleStep = Math.floor((count - 1) / 2);
+    for (let index = 0; index < middleStep; index += 1) {
+        ui.nodes['franklin-next'].dispatch('click');
+    }
+    assert.equal(
+        assertPrintState(ui, instance, instance.state.analysis.status, middleStep + 1),
+        initialPrint,
+        `${presetId}: print result changed with progressive screen step`
+    );
+    printStateCases += 1;
+
+    ui.nodes['franklin-show-all'].dispatch('click');
+    assert.equal(
+        assertPrintState(ui, instance, instance.state.analysis.status, count),
+        initialPrint,
+        `${presetId}: final-screen print differs from initial-screen print`
+    );
+    printStateCases += 1;
+}
 
 const controllerStateBeforeLanguage = controller.serializeMathematics();
 controller.setLanguage('en');
@@ -655,6 +724,28 @@ assert.equal(engine.normalizedText(controller.state.input.statements[0]), 'E(S,~
 assert.equal(controller.state.presetId, 'custom');
 fakeUi.nodes['franklin-analyze'].dispatch('click');
 assert(controller.state.analysis);
+const customPrint = assertPrintState(
+    fakeUi,
+    controller,
+    controller.state.analysis.status,
+    1
+);
+printStateCases += 1;
+const customMiddleStep = Math.floor((controller.state.stepCount() - 1) / 2);
+for (let index = 0; index < customMiddleStep; index += 1) {
+    fakeUi.nodes['franklin-next'].dispatch('click');
+}
+assert.equal(
+    assertPrintState(fakeUi, controller, controller.state.analysis.status, customMiddleStep + 1),
+    customPrint
+);
+printStateCases += 1;
+fakeUi.nodes['franklin-show-all'].dispatch('click');
+assert.equal(
+    assertPrintState(fakeUi, controller, controller.state.analysis.status, controller.state.stepCount()),
+    customPrint
+);
+printStateCases += 1;
 const fakeEditors = fakeUi.root.querySelectorAll('.franklin-statement-editor');
 fakeEditors[0].querySelector('[data-field="right-term"]').value = 'S';
 fakeEditors[0].dispatch('change');
@@ -662,6 +753,14 @@ fakeUi.nodes['franklin-analyze'].dispatch('click');
 assert.equal(controller.state.analysis.status, 'INPUT_ERROR');
 assert.notEqual(fakeUi.nodes['franklin-step-list'].children[0].children[0].textContent, 'step_input_error');
 assert(fakeUi.nodes['franklin-form-error'].textContent.length > 0);
+const invalidPrintText = assertPrintState(
+    fakeUi,
+    controller,
+    'INPUT_ERROR',
+    controller.state.stepCount()
+);
+assert(invalidPrintText.includes('REPEATED_BASE_TERM'));
+printStateCases += 1;
 
 function runPageFailureScenario(windowValue) {
     const languageControl = { hidden: true, disabled: false, setAttribute() {}, removeAttribute() {} };
@@ -808,4 +907,5 @@ console.log(compareOracle
     : 'Franklin independent oracle comparison: run with --oracle-stdin');
 console.log('Franklin negative tests: 8/8 passed');
 console.log(`Franklin invariants: 255-model domain; ${certifiedTemplates} canonical templates certified`);
+console.log(`Franklin print closure: ${printStateCases}/${printStateCases} stable initial/intermediate/final/error DOM cases passed`);
 console.log('Franklin UI contracts: bilingual state, keyboard-native controls, no-JS/missing-script, 320px CSS, print, and source traceability passed');

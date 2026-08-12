@@ -14,6 +14,7 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = "791301e5737b707893fc0f0356ee6ab7853febfe"
+CANDIDATE = "460af4c2f7080a6012b62d44f030560dc1e9ef0d"
 HTML_PATHS = [
     Path("index.html"),
     Path("research-1.html"),
@@ -253,6 +254,71 @@ def check_stage5_static_contracts() -> None:
     assert theme_one.index("js/franklin-explorer.js") < theme_one.index("js/research-1.js")
 
 
+def check_post_commit_reconciliation() -> None:
+    log_path = ROOT / "revision/05_stage5_interactive_logic_tools_implementation_log.md"
+    source = log_path.read_text(encoding="utf-8")
+    assert f"Direct pre-Stage-5 baseline: `{BASELINE}`" in source
+    assert f"Audited Stage 5 candidate: `{CANDIDATE}`" in source
+    assert f"Candidate parent: `{BASELINE}`" in source
+    assert "REAL-BROWSER CLOSURE EVIDENCE UNAVAILABLE IN THIS LOCAL ENVIRONMENT" in source
+    assert f"git diff --check {BASELINE} <REPAIRED_HEAD>" in source
+
+    parent = subprocess.check_output(
+        ["git", "show", "-s", "--format=%P", CANDIDATE],
+        cwd=ROOT,
+        text=True,
+    ).strip()
+    assert parent == BASELINE, "audited Stage 5 candidate parent mismatch"
+
+    inventory_start = source.index("### 43.2 Exact 29-path committed inventory")
+    inventory_end = source.index("Category totals are", inventory_start)
+    inventory = source[inventory_start:inventory_end]
+    documented_rows = re.findall(
+        r"^\| ([AM]) \| `([^`]+)` \| ([^|]+?) \|$",
+        inventory,
+        re.M,
+    )
+    documented = [(status, path) for status, path, _category in documented_rows]
+    actual = [
+        tuple(line.split("\t", 1))
+        for line in git_lines("diff", "--name-status", BASELINE, CANDIDATE)
+    ]
+    assert len(documented) == 29, f"documented Stage 5 inventory has {len(documented)} paths"
+    assert documented == actual, "documented Stage 5 inventory differs from Git"
+    category_counts: dict[str, int] = {}
+    for _status, _path, category in documented_rows:
+        normalized_category = category.strip()
+        category_counts[normalized_category] = category_counts.get(normalized_category, 0) + 1
+    assert category_counts == {
+        "Stage 4 closure": 12,
+        "Stage 5 formal specification": 1,
+        "Franklin implementation": 4,
+        "topology implementation": 4,
+        "Stage 5 tests/oracles": 6,
+        "logs/audits": 2,
+    }, f"unexpected Stage 5 inventory classifications: {category_counts}"
+
+    supplied_audit = (ROOT / "revision/05_stage3_closure_and_stage4_work_audit.md").read_text(
+        encoding="utf-8"
+    ).splitlines()
+    assert all(not supplied_audit[index].endswith((" ", "\t")) for index in range(2, 6)), (
+        "supplied audit metadata still has trailing whitespace"
+    )
+
+
+def check_stage5_engine_core_preservation() -> None:
+    boundaries = {
+        "js/franklin-explorer.js": "    function createExplorer(toolRoot) {",
+        "js/topology-explorer.js": "  class TopologyExplorerController {",
+    }
+    for relative, boundary in boundaries.items():
+        current = (ROOT / relative).read_text(encoding="utf-8")
+        candidate = git_bytes(CANDIDATE, relative).decode("utf-8")
+        assert current.split(boundary, 1)[0] == candidate.split(boundary, 1)[0], (
+            f"Stage 5 mathematical/state core changed: {relative}"
+        )
+
+
 def main() -> int:
     try:
         local_targets = check_html()
@@ -260,6 +326,8 @@ def main() -> int:
         css_tokens = check_css()
         tracked_count, sidecar_count = check_repository_hygiene()
         check_stage5_static_contracts()
+        check_post_commit_reconciliation()
+        check_stage5_engine_core_preservation()
     except (AssertionError, subprocess.CalledProcessError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
@@ -270,6 +338,8 @@ def main() -> int:
     print(f"PASS: CSS custom-property scan ({css_tokens} used tokens), 320px and print source contracts")
     print(f"PASS: repository hygiene across {tracked_count} tracked paths; {sidecar_count} sidecars")
     print("PASS: Stage 5 static no-JS, script-order, source-layer, and worked-example contracts")
+    print("PASS: Stage 5 candidate identity, direct parent, and exact 29-path log reconciliation")
+    print("PASS: Franklin/topology mathematical and state-engine cores match the audited candidate")
     return 0
 
 

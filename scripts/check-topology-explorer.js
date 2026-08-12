@@ -383,6 +383,7 @@ assert(themeTwoScript.indexOf('shared.initializeAccordions') < themeTwoScript.in
 assert(topologyCss.includes('@media (max-width: 30rem)'));
 assert(topologyCss.includes('overflow-x: auto'));
 assert(topologyCss.includes(':focus-visible'));
+assert(topologyCss.includes('[aria-invalid="true"]'));
 assert(topologyCss.includes('@media print'));
 assert(/\.topology-workspace,[\s\S]*display: none !important/.test(topologyCss));
 assert(!/width:\s*[4-9][0-9]{2,}px/.test(topologyCss), 'large fixed pixel width risks whole-page overflow');
@@ -533,6 +534,103 @@ controller.refs.formulaInput.dispatch('input');
 controller.refs.allValuationsButton.dispatch('click');
 assert.equal(controller.state.principle.status, S.ALL_VALUATIONS_TRUE_IN_CURRENT_TOPOLOGY);
 
+const ariaDocument = new MiniDocument();
+const ariaRoot = ariaDocument.createElement('section');
+const ariaController = engine.createExplorer(ariaRoot, { language: 'en', presetId: 'SIERPINSKI-2' });
+const ariaTargets = {
+  points: ariaController.refs.pointsFieldset,
+  topology: ariaController.refs.opensFieldset,
+  valuation: ariaController.refs.valuationFieldset,
+  selected: ariaController.refs.selectedPoint,
+  formula: ariaController.refs.formulaInput
+};
+const describedByTokens = (control) => new Set(
+  (control.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean)
+);
+const validAriaModel = engine.getPreset('SIERPINSKI-2');
+delete validAriaModel.formula;
+const validAriaValidation = engine.validateTopology(validAriaModel);
+assert.equal(validAriaValidation.ok, true);
+
+function assertOnlyErrorTarget(expectedName) {
+  for (const [name, control] of Object.entries(ariaTargets)) {
+    assert.equal(
+      control.getAttribute('aria-invalid'),
+      name === expectedName ? 'true' : null,
+      `${name}: wrong aria-invalid state for ${expectedName} error`
+    );
+    assert.equal(
+      describedByTokens(control).has('topology-error'),
+      name === expectedName,
+      `${name}: wrong topology-error association for ${expectedName} error`
+    );
+  }
+}
+
+function clearAriaErrorState() {
+  ariaController.state.validation = validAriaValidation;
+  ariaController.state.evaluation = null;
+  ariaController.state.principle = null;
+  ariaController.renderStatusAndOutput();
+  assertOnlyErrorTarget(null);
+  const formulaDescriptions = describedByTokens(ariaTargets.formula);
+  assert(formulaDescriptions.has('topology-grammar'));
+  assert(formulaDescriptions.has('topology-parse-preview'));
+}
+
+function assertModelErrorAssociation(result, expectedCode, expectedName) {
+  assert.equal(result.ok, false);
+  assert.equal(result.error.code, expectedCode);
+  const errorBefore = JSON.stringify(result.error);
+  ariaController.state.validation = result;
+  ariaController.state.evaluation = null;
+  ariaController.state.principle = null;
+  ariaController.renderStatusAndOutput();
+  assert.equal(ariaController.refs.error.hidden, false);
+  assert(ariaController.refs.error.textContent.includes(expectedCode));
+  assertOnlyErrorTarget(expectedName);
+  assert.equal(JSON.stringify(result.error), errorBefore, `${expectedCode}: error code/witness changed during rendering`);
+  clearAriaErrorState();
+}
+
+const ariaCases = [
+  [engine.validateTopology(model([], [[]])), 'EMPTY_POINT_SET', 'points'],
+  [engine.validateTopology(model(['a', 'b', 'c', 'd', 'e', 'f'], [[]])), 'POINT_SET_TOO_LARGE', 'points'],
+  [engine.validateTopology(model(['a'], [['a']])), 'MISSING_EMPTY_SET', 'topology'],
+  [engine.validateTopology(model(['a', 'b'], [[], ['a']])), 'MISSING_WHOLE_SET', 'topology'],
+  [engine.validateTopology(unionInvalid), 'NOT_CLOSED_UNDER_UNIONS', 'topology'],
+  [engine.validateTopology(intersectionInvalid), 'NOT_CLOSED_UNDER_INTERSECTIONS', 'topology'],
+  [engine.validateTopology({ ...validAriaModel, valuation: null }), 'VALUATION_NOT_OBJECT', 'valuation'],
+  [engine.validateTopology({
+    ...validAriaModel,
+    valuation: { ...validAriaModel.valuation, p: ['c'] }
+  }), 'VALUATION_POINT_OUTSIDE_X:c', 'valuation'],
+  [engine.validateTopology({ ...validAriaModel, selectedPoint: 'c' }), 'SELECTED_POINT_OUTSIDE_X:c', 'selected']
+];
+ariaCases.forEach(([result, code, target]) => assertModelErrorAssociation(result, code, target));
+
+const noSelectedPoint = engine.copyModel(validAriaModel);
+noSelectedPoint.selectedPoint = null;
+const missingPointResult = engine.evaluateFormula(noSelectedPoint, 'p');
+ariaController.state.validation = engine.validateTopology(noSelectedPoint);
+ariaController.state.evaluation = missingPointResult;
+ariaController.state.principle = null;
+ariaController.renderStatusAndOutput();
+assert.equal(missingPointResult.error.code, 'MISSING_SELECTED_POINT');
+assertOnlyErrorTarget('selected');
+clearAriaErrorState();
+
+const formulaErrorResult = engine.evaluateFormula(validAriaModel, '□(p∨');
+ariaController.state.validation = validAriaValidation;
+ariaController.state.evaluation = formulaErrorResult;
+ariaController.state.principle = null;
+ariaController.renderStatusAndOutput();
+assert.equal(formulaErrorResult.status, S.FORMULA_ERROR);
+assertOnlyErrorTarget('formula');
+assert(describedByTokens(ariaTargets.formula).has('topology-grammar'));
+assert(describedByTokens(ariaTargets.formula).has('topology-parse-preview'));
+clearAriaErrorState();
+
 function readOracleFromStdin() {
   if (process.stdin.isTTY) {
     return null;
@@ -557,3 +655,4 @@ if (oracle) {
 console.log('PASS: 25/25 Stage 5A topology formal vectors');
 console.log(`PASS: ${exhaustiveCases} exhaustive preset subset-pair invariant cases`);
 console.log('PASS: parser aliases, bounds, malformed input, and structural negative cases');
+console.log(`PASS: ${ariaCases.length + 1}/${ariaCases.length + 1} structured model-error ARIA cases plus formula-error association and correction clearing`);

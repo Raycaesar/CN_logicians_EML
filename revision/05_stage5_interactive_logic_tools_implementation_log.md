@@ -9,13 +9,13 @@ Stage 5 replaced two weak pedagogical widgets with bounded, mathematically execu
 
 This was not a new public-content-page stage. No route, framework, backend, build system, portrait, generic proof assistant, or client-side router was added.
 
-## 2. Starting branch and commit
+## 2. Starting branch and commit — implementation-time evidence
 
-- Starting and current branch: `controlled-modernization`
-- Starting and current `HEAD`: `791301e5737b707893fc0f0356ee6ab7853febfe`
+- Starting branch: `controlled-modernization`
+- Implementation-time starting `HEAD`: `791301e5737b707893fc0f0356ee6ab7853febfe`
 - Stage 4 candidate's direct preservation baseline: `bef939af10582d17dff5de234b1624d5aec08793`
 
-All Stage 4 closure and Stage 5 work remains in the working tree. No Git write operation was performed, and this log does not invent a repair commit.
+At the time this implementation account was written, all Stage 4 closure and Stage 5 work remained in the working tree. No Git write operation was performed by Codex. This paragraph is implementation-time evidence; the later committed candidate is reconciled in §43.
 
 ## 3. Stage 4 closure repairs
 
@@ -363,9 +363,9 @@ The proof stepper remains separate from the topology explorer.
 
 All 15 route/state requests and all 27 local CSS, JavaScript, and portrait asset requests returned HTTP 200 from a loopback static server.
 
-## 34. Commands actually run
+## 34. Commands actually run during implementation
 
-The following reproducible command forms were run from the repository root. `<TEMP_DIR>` denotes the transient system temporary directory used only for the loopback server log.
+The following reproducible command forms were run from the repository root during implementation. `<TEMP_DIR>` denotes the transient system temporary directory used only for the loopback server log. Closure-repair commands and results are recorded separately in §43.
 
 ```sh
 for file in script.js js/*.js scripts/*.js; do node --check "$file"; done
@@ -424,7 +424,7 @@ The path/cache `rg` commands are expected to return no match; their enclosing ch
 - CSS custom properties: all 40 used tokens resolve.
 - Portrait preservation: 10/10 hashes matched.
 - Developer-path, sidecar, tracked cache/PDF/scan/OCR/bytecode, framework/build dependency, and prohibited route scans passed.
-- `git diff --check -- .` passed for the full tracked working-tree diff; a separate trailing-whitespace scan passed for all untracked Stage 5 source/support files.
+- At implementation time, `git diff --check -- .` passed for the then-current tracked working-tree diff, and a separate trailing-whitespace scan passed for the then-untracked Stage 5 source/support files. That working-tree result did not establish the later committed baseline-to-candidate range result.
 
 ## 36. Browser checks performed
 
@@ -441,7 +441,9 @@ No screenshot, visual regression, or rendered print artifact is claimed.
 
 ## 37. Checks unavailable
 
-The environment had no `chromium`, `chromium-browser`, `google-chrome`, `google-chrome-stable`, `firefox`, `playwright`, `wkhtmltoimage`, or `weasyprint` executable. Consequently these checks were unavailable:
+`REAL-BROWSER CLOSURE EVIDENCE UNAVAILABLE IN THIS LOCAL ENVIRONMENT`
+
+The final closure environment was checked again and had no installed Chromium/Chrome/Firefox executable, Playwright/Puppeteer/Selenium module or browser driver, or existing rendered-print tool. No dependency was installed. Consequently these checks were unavailable:
 
 - visual measurement at actual 320/375/768 CSS-pixel viewports;
 - real-browser tab traversal and computed-style inspection;
@@ -473,12 +475,122 @@ There is no semantic deviation from the approved formal languages, transformatio
 - Tang's theorem 36 remains restricted as recorded in the source specification, and the Baylis missing-converse limitation remains visible.
 - The finite topology explorer is not Tang's Euclidean-circle model and supplies no evidence of completeness or causal transmission to McKinsey or Tarski.
 
-## 41. Remaining issues
+## 41. Remaining issues after local closure repair
 
-No known mathematical, parser, state, route, source-traceability, bilingual, no-JavaScript, proof-preservation, or repository-hygiene defect remains within the Stage 5 scope.
+The five bounded findings from the post-commit Work Max audit are reconciled in §43. No mathematical, parser, state, route, source-traceability, bilingual, no-JavaScript, proof-preservation, or repository-hygiene defect remains within the Stage 5 scope after those repairs.
 
-The remaining items are declared limitations rather than implementation blockers: the historical access boundaries in §40 and the unavailable graphical browser/screen-reader/print measurements in §37. A Work Max audit can independently perform those environmental checks.
+The remaining items are declared limitations rather than mathematical or implementation blockers: the historical access boundaries in §40 and the unavailable real-browser, screen-reader, and rendered-print measurements recorded in §37 and §43. A later environment with an installed browser can supply that evidence without changing the engines.
 
-## 42. Final Work Max readiness verdict
+## 42. Implementation-time Work Max readiness verdict — historical evidence
 
 `READY FOR WORK MAX STAGE 5 AUDIT WITH DECLARED LIMITATIONS`
+
+## 43. Post-commit reconciliation and final local closure
+
+This section records post-commit facts that were not available when §§1–42 were written. Those earlier sections remain implementation-time evidence except where they now explicitly refer here.
+
+### 43.1 Candidate identity
+
+- Direct pre-Stage-5 baseline: `791301e5737b707893fc0f0356ee6ab7853febfe`
+- Audited Stage 5 candidate: `460af4c2f7080a6012b62d44f030560dc1e9ef0d`
+- Candidate parent: `791301e5737b707893fc0f0356ee6ab7853febfe`
+- Candidate branch: `controlled-modernization`
+
+Read-only Git inspection confirms that the audited candidate is the direct child of the stated baseline. The earlier account describes only the pre-commit implementation state; the audited candidate is now committed. This closure pass does not name or invent the SHA of a future repair commit.
+
+### 43.2 Exact 29-path committed inventory
+
+The following table reproduces `git diff --name-status 791301e5737b707893fc0f0356ee6ab7853febfe 460af4c2f7080a6012b62d44f030560dc1e9ef0d` in Git's emitted path order.
+
+| Status | Path | Classification |
+|---|---|---|
+| A | `css/franklin-explorer.css` | Franklin implementation |
+| M | `css/research.css` | Stage 4 closure |
+| A | `css/topology-explorer.css` | topology implementation |
+| A | `js/franklin-explorer.js` | Franklin implementation |
+| M | `js/research-1.js` | Franklin implementation |
+| M | `js/research-2.js` | topology implementation |
+| M | `js/scholar-page.js` | Stage 4 closure |
+| A | `js/topology-explorer.js` | topology implementation |
+| M | `research-1.html` | Franklin implementation |
+| M | `research-2.html` | topology implementation |
+| M | `research-3.html` | Stage 4 closure |
+| M | `research-4.html` | Stage 4 closure |
+| M | `revision/01_stage1_p1_repairs_implementation_log.md` | Stage 4 closure |
+| M | `revision/02_stage2_shared_architecture_implementation_log.md` | Stage 4 closure |
+| M | `revision/03_stage3_visual_accessibility_implementation_log.md` | Stage 4 closure |
+| M | `revision/04_stage4_tang_jin_research_pages_implementation_log.md` | Stage 4 closure |
+| M | `revision/04_stage4_tang_jin_source_claim_spec.md` | Stage 4 closure |
+| A | `revision/05_stage3_closure_and_stage4_work_audit.md` | logs/audits |
+| A | `revision/05_stage5_interactive_logic_tools_implementation_log.md` | logs/audits |
+| A | `revision/05a_stage5_interactive_tools_formal_spec.md` | Stage 5 formal specification |
+| M | `scholar.html` | Stage 4 closure |
+| A | `scripts/check-franklin-explorer.js` | Stage 5 tests/oracles |
+| A | `scripts/check-franklin-oracle.py` | Stage 5 tests/oracles |
+| A | `scripts/check-scholar-fallback.js` | Stage 4 closure |
+| A | `scripts/check-stage4.py` | Stage 4 closure |
+| A | `scripts/check-stage5-site.py` | Stage 5 tests/oracles |
+| A | `scripts/check-theme2-integration.js` | Stage 5 tests/oracles |
+| A | `scripts/check-topology-explorer.js` | Stage 5 tests/oracles |
+| A | `scripts/topology_oracle.py` | Stage 5 tests/oracles |
+
+Category totals are 12 Stage 4 closure paths, one Stage 5 formal specification, four Franklin implementation paths, four topology implementation paths, six Stage 5 test/oracle paths, and two log/audit paths: 29 paths in total.
+
+### 43.3 Whitespace and diff-check chronology
+
+Three different checks must not be conflated:
+
+1. During implementation, `git diff --check -- .` checked the then-current working-tree delta and passed. It did not check the later committed range.
+2. During post-commit audit, `git diff --check 791301e5737b707893fc0f0356ee6ab7853febfe 460af4c2f7080a6012b62d44f030560dc1e9ef0d` correctly reported four trailing-whitespace defects in metadata lines 3–6 of `revision/05_stage3_closure_and_stage4_work_audit.md`.
+3. This closure removed only those four trailing spaces. `git diff --check` for candidate-to-working-tree repairs and `git diff --check 791301e5737b707893fc0f0356ee6ab7853febfe` for the baseline-to-repaired-working-tree content both pass. The immutable baseline-to-candidate range remains historical evidence of the original four defects.
+
+After the user commits this closure, the intended final range command is:
+
+```sh
+git diff --check 791301e5737b707893fc0f0356ee6ab7853febfe <REPAIRED_HEAD>
+```
+
+`<REPAIRED_HEAD>` is deliberately not replaced with a fabricated future SHA.
+
+### 43.4 Five-finding closure record
+
+- `S5-AUD-01` — closed locally: candidate identity, direct parent, implementation-time distinction, and the exact 29-path committed inventory are reconciled above.
+- `S5-AUD-02` — closed locally: only the four identified trailing spaces were removed, and implementation-time, committed-range, and repaired-working-tree checks are now distinguished.
+- `S5-AUD-03` — closed locally: all already-computed licensed Franklin steps remain in stable DOM after analysis; unreached steps remain hidden on screen and are revealed by print CSS. A separate print-only summary always contains the current input, historical and normalized forms, semantic scope, and actual final diagnosis. The screen pending prompt and navigation are hidden in print. No print event mutates state.
+- `S5-AUD-04` — closed locally: the existing topology error code and `field` identify the responsible carrier, topology, valuation, selected-point, or formula control. Only that target receives `aria-invalid="true"` and the `topology-error` description token; correction clears stale state while preserving ordinary formula help descriptions and the global alert.
+- `S5-AUD-05` — declared local evidence limitation: `REAL-BROWSER CLOSURE EVIDENCE UNAVAILABLE IN THIS LOCAL ENVIRONMENT`. No installed browser, browser automation module/driver, or rendered-print tool was available, and no dependency was added. Source/controller, oracle, failure-path, responsive/print-contract, and loopback HTTP checks were rerun, but no graphical viewport, real Tab traversal, accessibility-tree, screenshot, or rendered PDF evidence is claimed.
+
+The Franklin repair changes only progressive/print representation. The topology repair changes only programmatic error association. Neither mathematical engine, historical claim, formula, proof, source attribution, public prose, preset, valuation semantics, route, portrait, or KaTeX version changed.
+
+### 43.5 Closure commands and results
+
+The following existing suites were rerun on the repaired working tree:
+
+```sh
+for file in script.js js/*.js scripts/*.js; do node --check "$file"; done
+python3 -m py_compile scripts/check-franklin-oracle.py scripts/check-stage4.py scripts/check-stage5-site.py scripts/topology_oracle.py
+python3 -B scripts/check-stage4.py
+node scripts/check-scholar-fallback.js
+python3 -B scripts/check-franklin-oracle.py
+python3 -B scripts/check-franklin-oracle.py --json | node scripts/check-franklin-explorer.js --oracle-stdin
+python3 -B scripts/topology_oracle.py all-vectors
+python3 -B scripts/topology_oracle.py all-vectors --json | node scripts/check-topology-explorer.js --oracle-stdin
+node scripts/check-theme2-integration.js
+python3 -B scripts/check-stage5-site.py
+git diff --check
+git diff --check 791301e5737b707893fc0f0356ee6ab7853febfe
+```
+
+Results:
+
+- Stage 4 checker and scholar fallback checker passed.
+- Franklin: 18/18 formal vectors, 8/8 negative tests, 255-model audit, 24 canonical templates, and 18/18 independent-oracle agreement passed.
+- Franklin print closure: 25/25 stable DOM cases passed—every one of the seven presets and a representative valid custom case at initial, intermediate, and final screen steps, plus an invalid/error state. Each successful print state retains all licensed steps and source lines, and no pending/advance prompt enters print. State serialization remains unchanged.
+- Topology: 25/25 formal vectors, all four presets, 112/112 exhaustive invariant cases, parser/model error tests, and 25/25 independent-oracle agreement passed.
+- Topology accessibility closure: 10/10 model-error cases passed for empty and oversized carriers, missing empty/whole sets, union/intersection witnesses, invalid and outside-point valuations, and missing/outside selected points. Formula-error association and correction clearing also passed.
+- Theme II integration passed all five proof steps, Previous, Next, Reset, Show all, bilingual state preservation, first-reveal KaTeX behavior, and seven dependency/initialization failure paths.
+- Stage 5 site checks passed for seven HTML documents, 130 local links, metadata, ARIA references, CSS tokens, no-JavaScript/static contracts, protected Shen proof ranges, all ten portrait hashes, KaTeX 0.16.8, and repository hygiene.
+- A loopback static server returned HTTP 200 for 15/15 route states and 27/27 local assets; a deliberately missing path returned 404.
+- The first concurrent topology-oracle pipe encountered a transient local `EAGAIN`; the same comparison was immediately rerun sequentially and passed 25/25. The initial site-hygiene rerun found one ignored `Zone.Identifier` sidecar attached to the supplied latest audit; that metadata sidecar was removed, and the complete site suite then passed with zero sidecars. The supplied `revision/06_stage4_closure_and_stage5_work_audit.md` itself remains untracked and unchanged.
+
+The final local state is ready for a Work Max Stage 5 closure re-audit with the declared real-browser evidence limitation. No Git write operation was performed by Codex during this repair.

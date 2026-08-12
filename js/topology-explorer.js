@@ -1378,7 +1378,7 @@
       r.formulaInput.maxLength = 512;
       r.formulaInput.spellcheck = false;
       r.formulaInput.autocomplete = 'off';
-      r.formulaInput.setAttribute('aria-describedby', 'topology-grammar topology-parse-preview topology-error');
+      r.formulaInput.setAttribute('aria-describedby', 'topology-grammar topology-parse-preview');
       ({ label: r.formulaLabel, text: r.formulaLabelText } = appendLabeledControl(
         d, formulaSection, '', r.formulaInput
       ));
@@ -1778,15 +1778,99 @@
       return text;
     }
 
+    setDescriptionToken(control, token, enabled) {
+      const current = (control.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter(Boolean);
+      const tokens = new Set(current);
+      if (enabled) {
+        tokens.add(token);
+      } else {
+        tokens.delete(token);
+      }
+      if (tokens.size) {
+        control.setAttribute('aria-describedby', [...tokens].join(' '));
+      } else {
+        control.removeAttribute('aria-describedby');
+      }
+    }
+
+    clearErrorAssociations() {
+      const r = this.refs;
+      [r.pointsFieldset, r.opensFieldset, r.valuationFieldset, r.selectedPoint, r.formulaInput]
+        .forEach((control) => {
+          control.removeAttribute('aria-invalid');
+          this.setDescriptionToken(control, r.error.id, false);
+        });
+    }
+
+    modelErrorTarget(error) {
+      const r = this.refs;
+      const code = String(error && error.code ? error.code : '').split(':')[0];
+      const field = String(error && error.field ? error.field : '');
+      if (field.startsWith('topology.')) {
+        return r.opensFieldset;
+      }
+      if (field.startsWith('valuation.')) {
+        return r.valuationFieldset;
+      }
+      if (field === 'selectedPoint') {
+        return r.selectedPoint;
+      }
+
+      const pointCodes = new Set([
+        'MODEL_NOT_OBJECT', 'POINT_SET_NOT_ARRAY', 'EMPTY_POINT_SET',
+        'POINT_SET_TOO_LARGE', 'UNSAFE_POINT_IDENTIFIER', 'DUPLICATE_POINT_IDENTIFIER'
+      ]);
+      const topologyCodes = new Set([
+        'TOPOLOGY_NOT_ARRAY', 'SUBSET_POINT_OUTSIDE_X', 'DUPLICATE_OPEN_SET',
+        'MISSING_EMPTY_SET', 'MISSING_WHOLE_SET', 'NOT_CLOSED_UNDER_UNIONS',
+        'NOT_CLOSED_UNDER_INTERSECTIONS', 'OPEN_SET_OUTSIDE_X'
+      ]);
+      const valuationCodes = new Set([
+        'VALUATION_NOT_OBJECT', 'MISSING_VALUATION', 'VALUATION_POINT_OUTSIDE_X',
+        'VALUATION_OUTSIDE_X'
+      ]);
+      const selectedPointCodes = new Set([
+        'MISSING_SELECTED_POINT', 'SELECTED_POINT_OUTSIDE_X'
+      ]);
+      if (pointCodes.has(code)) return r.pointsFieldset;
+      if (topologyCodes.has(code)) return r.opensFieldset;
+      if (valuationCodes.has(code)) return r.valuationFieldset;
+      if (selectedPointCodes.has(code)) return r.selectedPoint;
+      if (code === 'SUBSET_NOT_ARRAY' || code === 'DUPLICATE_SUBSET_MEMBER') {
+        return field.startsWith('valuation.') ? r.valuationFieldset : r.opensFieldset;
+      }
+      return null;
+    }
+
+    applyErrorAssociation(error, source) {
+      this.clearErrorAssociations();
+      if (!error) {
+        return;
+      }
+      const target = source === 'formula' ? this.refs.formulaInput : this.modelErrorTarget(error);
+      if (!target) {
+        return;
+      }
+      target.setAttribute('aria-invalid', 'true');
+      this.setDescriptionToken(target, this.refs.error.id, true);
+    }
+
     renderStatusAndOutput() {
       const r = this.refs;
       const t = this.t();
       r.status.textContent = t[this.state.messageKey] || '';
-      const activeError = (this.state.evaluation && !this.state.evaluation.ok && this.state.evaluation.error)
-        || (this.state.principle && !this.state.principle.ok && this.state.principle.error)
-        || (this.state.validation && !this.state.validation.ok && this.state.validation.error);
+      const errorResultValue = (this.state.evaluation && !this.state.evaluation.ok && this.state.evaluation)
+        || (this.state.principle && !this.state.principle.ok && this.state.principle)
+        || (this.state.validation && !this.state.validation.ok && this.state.validation);
+      const activeError = errorResultValue ? errorResultValue.error : null;
+      const errorSource = errorResultValue && errorResultValue.status === STATUS.FORMULA_ERROR
+        ? 'formula'
+        : 'model';
       r.error.textContent = activeError ? this.formatError(activeError) : '';
       r.error.hidden = !activeError;
+      this.applyErrorAssociation(activeError, errorSource);
       r.outputBody.replaceChildren();
       this.renderValidationOutput(r.outputBody);
       if (this.state.evaluation) {

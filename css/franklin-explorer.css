@@ -1,7 +1,12 @@
 .franklin-explorer[hidden],
 .franklin-target-control[hidden],
-.franklin-error[hidden] {
+.franklin-error[hidden],
+.franklin-step[hidden] {
     display: none !important;
+}
+
+.franklin-print-summary {
+    display: none;
 }
 
 .franklin-static {
@@ -425,8 +430,17 @@
 @media print {
     .franklin-controls,
     .franklin-step-navigation,
-    .franklin-visually-hidden {
+    .franklin-visually-hidden,
+    .franklin-result {
         display: none !important;
+    }
+
+    .franklin-print-summary {
+        display: block !important;
+    }
+
+    .franklin-step[hidden] {
+        display: list-item !important;
     }
 
     .franklin-static,
@@ -434,7 +448,7 @@
     .franklin-source-card,
     .franklin-limitation,
     .franklin-step,
-    .franklin-result {
+    .franklin-print-summary {
         color: #000000 !important;
         background: #ffffff !important;
         border-color: #777777 !important;
@@ -445,8 +459,19 @@
     .franklin-step,
     .franklin-source-card,
     .franklin-limitation,
-    .franklin-result {
+    .franklin-print-summary {
         break-inside: avoid-page;
+    }
+
+    .franklin-print-definition-list {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 2mm 4mm;
+    }
+
+    .franklin-print-definition-list dd {
+        margin: 0;
+        overflow-wrap: anywhere;
     }
 
     .franklin-table-wrap {
@@ -459,7 +484,7 @@
     }
 
     .franklin-table-wrap thead th,
-    #franklin-result-code {
+    .franklin-print-result-code {
         color: #000000 !important;
         background: #ffffff !important;
         border: 1px solid #777777 !important;

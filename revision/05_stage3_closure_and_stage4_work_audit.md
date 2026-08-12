@@ -1,9 +1,9 @@
 # Work Max read-only audit: Stage 3 closure and Stage 4 Tang/Jin research pages
 
-Audit date: 2026-07-27  
-Repository: [Raycaesar/CN_logicians_EML](https://github.com/Raycaesar/CN_logicians_EML)  
-Candidate branch: `controlled-modernization`  
-Direct preservation baseline: `bef939af10582d17dff5de234b1624d5aec08793`  
+Audit date: 2026-07-27
+Repository: [Raycaesar/CN_logicians_EML](https://github.com/Raycaesar/CN_logicians_EML)
+Candidate branch: `controlled-modernization`
+Direct preservation baseline: `bef939af10582d17dff5de234b1624d5aec08793`
 Candidate audited: `791301e5737b707893fc0f0356ee6ab7853febfe`
 
 ## 1. Executive verdict

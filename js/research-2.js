@@ -19,12 +19,7 @@ const proofStepperState = {
     showAllButton: null
 };
 
-function updateTopologyMnemonicLabel(language) {
-    document.getElementById('topo-shape').setAttribute(
-        'aria-label',
-        language === 'zh' ? '命题 p 的示意图' : 'Schematic image for proposition p'
-    );
-}
+
 
 function formatProofText(template, values) {
     return Object.keys(values).reduce(
@@ -256,14 +251,12 @@ const translations = {
         acc_6: "6. 数学意义与后续语义研究中的开放问题",
         p_6_1: "这一结果的数学意义在于澄清了 Lewis 相关基础上 C10、C12 与 C11 的可推导关系，并纠正 Becker 把 C10 与 C12 的组合看成独立十模态演算的判断。",
         p_6_2: "现有来源记录没有证明该句法结果直接造成后来的 S4/S5 语义层级，也没有证明它使数学家避免了某种拓扑构造。沈有鼎的结果是否以及如何影响后续语义研究，仍是需要传播文献支持的历史问题。",
-        p_6_3: "历史上，汤璪真在1938年给出 Lewis 严格蕴涵演算的一种代数/几何或拓扑解释，McKinsey–Tarski 在1944年给出后续处理。把现代模态记号 $\\Box$ 读作内部、$\\Diamond$ 读作闭包，是本页帮助理解后续语义的现代说明；下图只是记号助记，不是历史模型，也不执行真实的拓扑运算。",
+        p_6_3: "历史上，汤璪真在1938年给出 Lewis 严格蕴涵演算的一种代数/几何或拓扑解释，McKinsey–Tarski 在1944年给出后续处理。把现代模态记号 $\\Box$ 读作内部、$\\Diamond$ 读作闭包，是本页帮助理解后续语义的现代说明。",
 
         slides_title: "📊 AWPL 学术报告",
         slides_desc: "本版块研究的基础内容已在 AWPL 上进行了汇报。您可以查看或下载当时的演示幻灯片：",
         slides_link: "🔗 <strong>幻灯片链接：</strong> <a href='https://slides-6xr.pages.dev/Shen_yuting_awpl' target='_blank' rel='noopener noreferrer' style='color: #c0392b; font-weight: bold;'>Shen Yuting in Early Modal Logic (Slides)</a>",
-        topo_title: "内部与闭包记号的示意助记图",
-        topo_disclaimer: "此图仅用于辅助记忆内部与闭包的记号；它不计算拓扑内部或闭包。",
-        topo_shape_label: "命题 p",
+        
         topology_layer_tang: "汤璪真 1938 / TANG 1938",
         topology_tang_title: "历史层：汤璪真的欧氏平面构造",
         topology_tang_setting: "汤璪真从带单位元的布尔环公设 A–E 出发，加入一元运算 x∞，其公设为 x∞x=x∞ 与 (xy)∞=x∞y∞。在主要几何实现中，1 是欧氏平面，布尔元素是点集，乘法是交，补集相对于 1；点属于 x∞ 当且仅当以该点为圆心的某个欧氏圆全在 x 内。因此 x∞ 对应内部，(1−x)∞ 是外部，1−x∞−(1−x)∞ 是边界，1−(1−x)∞ 是闭包。可能性定义为 ◇x=1−(1−x)∞；严格蕴涵可现代规范化为 x≺y=¬◇(x¬y)=(x⊃y)∞。这些解释属于这项特定历史构造。",
@@ -330,14 +323,12 @@ const translations = {
         acc_6: "6. Mathematical Significance and Open Questions about Later Semantics",
         p_6_1: "The mathematical significance of the result is that it clarifies the derivability relations among C10, C12, and C11 over the relevant Lewis base and corrects Becker's treatment of C10 and C12 as an independent ten-modality calculus.",
         p_6_2: "The current source record does not show that this syntactic result directly caused the later S4/S5 semantic hierarchy or spared mathematicians from constructing a particular topology. Whether and how Shen's result influenced later semantic research remains a historical question requiring evidence of transmission.",
-        p_6_3: "Historically, Tang Tsao-Chen supplied an algebraic/geometric or topological interpretation of Lewis's strict-implication calculus in 1938, followed by the McKinsey–Tarski treatment in 1944. Reading modern $\\Box$ as interior and $\\Diamond$ as closure is a modern explanatory gloss used here; the diagram below is only a notation mnemonic, not a historical model or a genuine topological operation.",
+        p_6_3: "Historically, Tang Tsao-Chen supplied an algebraic/geometric or topological interpretation of Lewis's strict-implication calculus in 1938, followed by the McKinsey–Tarski treatment in 1944. Reading modern $\\Box$ as interior and $\\Diamond$ as closure is a modern explanatory gloss used here.",
 
         slides_title: "📊 AWPL Presentation",
         slides_desc: "The foundations of this research were presented at AWPL. View the slides below:",
         slides_link: "🔗 <strong>Slides Link:</strong> <a href='https://slides-6xr.pages.dev/Shen_yuting_awpl' target='_blank' rel='noopener noreferrer' style='color: #c0392b; font-weight: bold;'>Shen Yuting in Early Modal Logic (Slides)</a>",
-        topo_title: "Schematic mnemonic for interior and closure notation",
-        topo_disclaimer: "This image is a mnemonic for interior and closure notation only; it does not compute a topological interior or closure.",
-        topo_shape_label: "Proposition p",
+        
         topology_layer_tang: "TANG 1938",
         topology_tang_title: "Historical layer: Tang's Euclidean-plane construction",
         topology_tang_setting: "Tang began with Boolean-ring postulates A–E and a unit, then added a unary x∞ governed by x∞x=x∞ and (xy)∞=x∞y∞. In the principal geometric realization, 1 is the Euclidean plane, Boolean elements are point sets, multiplication is intersection, and complement is relative to 1; a point belongs to x∞ exactly when a Euclidean circle centered there lies wholly in x. Thus x∞ is interior, (1−x)∞ exterior, 1−x∞−(1−x)∞ frontier, and 1−(1−x)∞ closure. Possibility is defined by ◇x=1−(1−x)∞, and strict implication can be modernly normalized as x≺y=¬◇(x¬y)=(x⊃y)∞. These readings belong to that particular historical construction.",
@@ -382,9 +373,10 @@ function initializeResearchTwoPage() {
     const shared = global.CNLogic;
     const topologyModule = global.TopologyExplorer;
 
-    const hasRequiredTopologyRoots = topologyRoot
-        && document.getElementById('topo-shape')
-        && document.getElementById('math-fallback');
+    const hasRequiredTopologyRoots = Boolean(
+    topologyRoot
+    && document.getElementById('math-fallback')
+);
 
     if (
         !body
@@ -429,7 +421,6 @@ function initializeResearchTwoPage() {
                 currentLang = language;
                 document.getElementById('math-fallback').textContent = translations[language].math_fallback;
                 updateProofStepperLabels(language);
-                updateTopologyMnemonicLabel(language);
                 topologyExplorer.setLanguage(language);
                 if (mathReady) {
                     changed.forEach((root) => sharedRuntime.renderMath(root));

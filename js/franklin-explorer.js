@@ -1252,6 +1252,9 @@
             throw new Error('Franklin explorer invariant check failed.');
         }
 
+        const printSummary = createElement(documentRef, 'section', 'franklin-print-summary');
+        explorerRoot.appendChild(printSummary);
+
         const state = new ExplorerState('source-triad');
         let language = 'zh';
 
@@ -1447,9 +1450,14 @@
             if (!state.analysis) {
                 return;
             }
-            state.analysis.steps.slice(0, state.currentStep + 1).forEach((step, index) => {
+            state.analysis.steps.forEach((step, index) => {
                 const item = createElement(documentRef, 'li', 'franklin-step');
                 item.dataset.stepId = step.id;
+                item.dataset.screenState = index <= state.currentStep ? 'reached' : 'unreached';
+                item.hidden = index > state.currentStep;
+                if (item.hidden) {
+                    item.setAttribute('aria-hidden', 'true');
+                }
                 item.appendChild(createElement(
                     documentRef,
                     'h4',
@@ -1504,15 +1512,100 @@
             });
         }
 
+        function inputErrorText() {
+            const errors = state.analysis && state.analysis.status === 'INPUT_ERROR'
+                ? state.analysis.errors
+                : [];
+            return errors.some((item) => item.code === 'REPEATED_BASE_TERM')
+                ? t('error_repeated')
+                : t('error_generic');
+        }
+
+        function resultDetailText() {
+            if (!state.analysis) {
+                return '';
+            }
+            if (state.analysis.status === 'COUNTERMODEL_FOUND') {
+                return `${t('semantic_label')}: ${t('countermodel')}: CM{${state.analysis.audit.countermodel.join(', ')}}`;
+            }
+            if (state.analysis.status === 'NOT_LF_ANTILOGISM' && state.analysis.audit.model) {
+                return `${t('semantic_label')}: ${t('joint_model')}: CM{${state.analysis.audit.model.join(', ')}}`;
+            }
+            if (state.analysis.derivation && state.analysis.derivation.ok) {
+                const retained = state.analysis.derivation.retained.map(normalizedText).join(', ');
+                return `${t('modern_normalization_label')}: ${retained} ⇒ ${normalizedText(state.analysis.derivation.conclusion)} (${RULES.R9}; A-P1, A-P2)`;
+            }
+            return '';
+        }
+
+        function appendPrintDefinition(list, term, description) {
+            list.appendChild(createElement(documentRef, 'dt', '', term));
+            list.appendChild(createElement(documentRef, 'dd', '', description));
+        }
+
+        function renderPrintSummary() {
+            printSummary.replaceChildren();
+            if (!state.analysis) {
+                return;
+            }
+            printSummary.appendChild(createElement(documentRef, 'h3', '', t('result_title')));
+            const definitions = createElement(documentRef, 'dl', 'franklin-print-definition-list');
+            const statements = inputStatements(state.input);
+            appendPrintDefinition(
+                definitions,
+                t('input_title'),
+                statements.map((item, index) => `${roleLabel(index)}: ${sourcePhrase(item, language)}`).join('; ')
+            );
+            appendPrintDefinition(
+                definitions,
+                t('historical_label'),
+                statements.map(historicalText).join('; ')
+            );
+            appendPrintDefinition(
+                definitions,
+                t('modern_normalization_label'),
+                statements.map((item) => `${normalizedText(item)} (${setNormalization(item)})`).join('; ')
+            );
+            appendPrintDefinition(
+                definitions,
+                t('semantic_label'),
+                state.analysis.status === 'INPUT_ERROR' ? t('layer_input_error') : t('layer_diagnosis')
+            );
+            printSummary.appendChild(definitions);
+
+            const code = createElement(documentRef, 'strong', 'franklin-print-result-code', state.analysis.status);
+            const codeLine = createElement(documentRef, 'p');
+            codeLine.appendChild(code);
+            printSummary.appendChild(codeLine);
+            printSummary.appendChild(createElement(
+                documentRef,
+                'p',
+                'franklin-print-result-text',
+                t(`status_${state.analysis.status}`)
+            ));
+            const detail = resultDetailText();
+            if (detail) {
+                printSummary.appendChild(createElement(documentRef, 'p', 'franklin-result-detail', detail));
+            } else if (state.analysis.status === 'INPUT_ERROR') {
+                const codes = state.analysis.errors.map((item) => (
+                    item.path ? `${item.code} (${item.path})` : item.code
+                )).join('; ');
+                printSummary.appendChild(createElement(
+                    documentRef,
+                    'p',
+                    'franklin-result-detail',
+                    `${inputErrorText()} ${codes}`
+                ));
+            }
+        }
+
         function renderErrors() {
             const error = nodes['franklin-form-error'];
             const analysisErrors = state.analysis && state.analysis.status === 'INPUT_ERROR'
                 ? state.analysis.errors
                 : [];
             error.hidden = analysisErrors.length === 0;
-            error.textContent = analysisErrors.some((item) => item.code === 'REPEATED_BASE_TERM')
-                ? t('error_repeated')
-                : t('error_generic');
+            error.textContent = inputErrorText();
             editors.forEach((editor, index) => {
                 const invalid = analysisErrors.some((item) => item.path.startsWith(`statements[${index}]`));
                 editor.querySelectorAll('select, input').forEach((control) => {
@@ -1537,14 +1630,7 @@
             }
             code.textContent = state.analysis.status;
             text.textContent = t(`status_${state.analysis.status}`);
-            if (state.analysis.status === 'COUNTERMODEL_FOUND') {
-                detail.textContent = `${t('semantic_label')}: ${t('countermodel')}: CM{${state.analysis.audit.countermodel.join(', ')}}`;
-            } else if (state.analysis.status === 'NOT_LF_ANTILOGISM' && state.analysis.audit.model) {
-                detail.textContent = `${t('semantic_label')}: ${t('joint_model')}: CM{${state.analysis.audit.model.join(', ')}}`;
-            } else if (state.analysis.derivation && state.analysis.derivation.ok) {
-                const retained = state.analysis.derivation.retained.map(normalizedText).join(', ');
-                detail.textContent = `${t('modern_normalization_label')}: ${retained} ⇒ ${normalizedText(state.analysis.derivation.conclusion)} (${RULES.R9}; A-P1, A-P2)`;
-            }
+            detail.textContent = resultDetailText();
         }
 
         function renderNavigation() {
@@ -1560,6 +1646,7 @@
             renderSteps();
             renderErrors();
             renderResult();
+            renderPrintSummary();
             renderNavigation();
         }
 
