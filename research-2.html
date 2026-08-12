@@ -13,6 +13,7 @@
     <meta property="og:site_name" content="Early Chinese Logicians &amp; Modal Logic">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/research.css">
+    <link rel="stylesheet" href="css/topology-explorer.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
     <link rel="stylesheet" href="css/print.css" media="print">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -203,7 +204,7 @@
             <p data-i18n="p_6_3">历史上，汤璪真在1938年给出 Lewis 严格蕴涵演算的一种代数/几何或拓扑解释，McKinsey–Tarski 在1944年给出后续处理。把现代模态记号 $\Box$ 读作内部、$\Diamond$ 读作闭包，是本页帮助理解后续语义的现代说明；下图只是记号助记，不是历史模型，也不执行真实的拓扑运算。</p>
      
             
-            <div class="topo-container">
+            <div class="topo-container topology-mnemonic">
                 <h2 data-i18n="topo_title">内部与闭包记号的示意助记图</h2>
                 <p id="topo-disclaimer" data-i18n="topo_disclaimer">此图仅用于辅助记忆内部与闭包的记号；它不计算拓扑内部或闭包。</p>
                 <div style="display:flex; justify-content:center; align-items:center; height:180px; margin-top:20px;">
@@ -211,13 +212,41 @@
                         <span id="topo-shape-label" style="color:white; font-weight:bold;" data-i18n="topo_shape_label">命题 p</span>
                     </div>
                 </div>
-                <div id="topology-controls" class="topo-controls" role="group" aria-label="拓扑记号控制" hidden>
-                    <button class="stepper-btn" type="button" style="background:#3498db;" data-topo-action="interior" data-i18n="topo_interior">$\Box$ 添加内部记号</button>
-                    <button class="stepper-btn" type="button" style="background:#2c3e50;" data-topo-action="closure" data-i18n="topo_closure">$\Diamond$ 添加闭包记号</button>
-                    <button class="stepper-btn" type="button" style="background:#95a5a6;" data-topo-action="reset" data-i18n="topo_reset">重置为 $p$</button>
-                </div>
-                <p id="topo-log" class="math-scroll" tabindex="0" role="status" aria-live="polite" style="margin-top:15px; font-weight:bold; color:#8e44ad;">示意状态：$p$。图形只用于记忆记号，不计算拓扑内部或闭包。</p>
             </div>
+
+            <section class="topology-context-card topology-context-card--historical" aria-labelledby="tang-topology-layer-title" data-source-ids="B-P1 B-S1" data-source-locations="Tang 1938, pp. 737–744; Baylis 1939, p. 27">
+                <p class="topology-layer-label" data-i18n="topology_layer_tang">汤璪真 1938 / TANG 1938</p>
+                <h3 id="tang-topology-layer-title" data-i18n="topology_tang_title">历史层：汤璪真的欧氏平面构造</h3>
+                <p data-i18n="topology_tang_setting">汤璪真从带单位元的布尔环公设 A–E 出发，加入一元运算 x∞，其公设为 x∞x=x∞ 与 (xy)∞=x∞y∞。在主要几何实现中，1 是欧氏平面，布尔元素是点集，乘法是交，补集相对于 1；点属于 x∞ 当且仅当以该点为圆心的某个欧氏圆全在 x 内。因此 x∞ 对应内部，(1−x)∞ 是外部，1−x∞−(1−x)∞ 是边界，1−(1−x)∞ 是闭包。可能性定义为 ◇x=1−(1−x)∞；严格蕴涵可现代规范化为 x≺y=¬◇(x¬y)=(x⊃y)∞。这些解释属于这项特定历史构造。</p>
+                <p data-i18n="topology_tang_limit">汤璪真的定理 36 只涉及所表示理论 T 中的严格蕴涵及其解释中的可断言性。这一层不把他的构造改写成任意有限拓扑空间，也不把该受限方向说成完备性结果。Baylis 的同期评论指出：汤璪真没有证明 Lewis 公设反向推出全部 A–F2 代数公设。</p>
+                <p class="topology-source-links"><a href="#ref-tang-1938">Tang 1938</a><span aria-hidden="true"> · </span><a href="#ref-baylis-1939">Baylis 1939</a></p>
+            </section>
+
+            <section class="topology-context-card topology-context-card--modern" aria-labelledby="modern-topology-layer-title" data-source-ids="B-S2 B-S3" data-source-locations="Goldblatt 2006, pp. 10–13; Bezhanishvili et al. 2019, p. 558">
+                <p class="topology-layer-label" data-i18n="topology_layer_modern">现代有限模型 / MODERN FINITE MODEL</p>
+                <h3 id="modern-topology-layer-title" data-i18n="topology_modern_title">现代层：有限拓扑模型 M = (X, τ, V)</h3>
+                <p data-i18n="topology_modern_definition">X 是非空有限点集，τ 是包含 ∅ 与 X、并且对任意并与有限交封闭的开集族，V 把原子 p、q、r 映到 X 的子集。现代记号中，[[□φ]] = Int([[φ]])，[[◇φ]] = Cl([[φ]])。</p>
+                <div class="topology-worked-example">
+                    <p class="topology-layer-label" data-i18n="topology_layer_notation">现代记号 / MODERN NOTATION</p>
+                    <h4 data-i18n="topology_static_example_title">无 JavaScript 也可核查的 Sierpiński 型示例</h4>
+                    <p data-i18n="topology_static_example">取 X={a,b}、τ={∅,{b},{a,b}}、V(p)={b}，并选定点 b。于是 Int(V(p))={b}、Cl(V(p))={a,b}；所以 [[□p]]={b}（在 b 为真但不在整个模型处处为真），而 [[◇p]]={a,b}（在当前模型每一点都为真）。</p>
+                </div>
+                <noscript>
+                    <p class="topology-noscript-note">
+                        <span lang="zh-Hans">有限模型编辑器需要 JavaScript；上面的模型定义、汤璪真历史限定和完整算例仍可阅读。</span>
+                        <span aria-hidden="true"> / </span>
+                        <span lang="en">The finite-model editor requires JavaScript; the model definition, Tang qualification, and complete worked example above remain readable.</span>
+                    </p>
+                </noscript>
+            </section>
+
+            <section id="topology-explorer" hidden aria-labelledby="topology-explorer-title" data-source-ids="B-S2 B-S3" data-source-locations="Goldblatt 2006, pp. 10–13; Bezhanishvili et al. 2019, p. 558"></section>
+
+            <section class="topology-context-card topology-context-card--later" aria-labelledby="later-topology-context-title" data-source-ids="B-P2 B-P3 B-S2 B-S3" data-source-locations="McKinsey 1941; McKinsey–Tarski 1944; Goldblatt 2006, pp. 10–13; Bezhanishvili et al. 2019, p. 558">
+                <p class="topology-layer-label" data-i18n="topology_layer_later">后续定理/语义背景 / LATER THEOREM/CONTEXT</p>
+                <h3 id="later-topology-context-title" data-i18n="topology_later_title">历史比较边界</h3>
+                <p data-i18n="topology_later_limit">McKinsey、Tarski 及后来的拓扑模态逻辑成果属于后续背景。有限模型中的一次计算只说明选定点、当前模型或明确枚举的当前有限拓扑；它不是汤璪真完备性证明，也不是所有拓扑空间上的模态有效性证明。</p>
+            </section>
         </div>
             
             
@@ -264,6 +293,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="js/topology-explorer.js"></script>
     <script src="js/research-2.js"></script>
 </body>
 </html>

@@ -1,23 +1,70 @@
-STATUS: DRAFT — USER APPROVAL REQUIRED
+STATUS: SUPERSEDED — USER AUTHORIZED DIRECT WEB-RESEARCH IMPLEMENTATION
 
 # Stage 4 Tang Tsao-Chen / Tang Zaozhen and Jin Yuelin bilingual source-and-claim specification
 
-## 1. Purpose and authority
+## Supersession governance note (Stage 4 closure reconciliation)
 
-This document governs a possible later implementation of the Tang Tsao-Chen / Tang Zaozhen and Jin Yuelin research pages. It is a Stage 4A specification, not public-page copy and not approval to implement either page.
+This document records an earlier proposed Stage 4A workflow. The user subsequently instructed Codex to conduct direct public-source web research and to implement the Tang and Jin pages. The final research dossiers—`revision/04a_tang_tsao_chen_research_dossier.md` and `revision/04b_jin_yuelin_logic_research_dossier.md`—therefore became the substantive evidential authority for the implemented public pages.
+
+This supersession records that workflow change; it does not fabricate a retroactive approval of the abandoned Stage 4A process, create new evidence, or convert an unresolved historical row into an approval. Sections 1–27 retain the earlier proposal and its pre-implementation status values as implementation-time evidence only. The reconciliation register below states the current disposition of every historical `HOLD-EVIDENCE` and `HOLD-PERMISSION` row.
+
+## 1. Historical Stage 4A purpose and authority
+
+This section records the earlier proposed implementation workflow for the Tang Tsao-Chen / Tang Zaozhen and Jin Yuelin research pages. At that time it was a Stage 4A specification, not public-page copy and not approval to implement either page.
 
 本文件用于约束后续可能实施的汤璪真与金岳霖研究页面。它是 Stage 4A 规格，不是完整公共页面文稿，也不构成页面实施许可。
 
-Authority is limited, in descending order, to:
+The earlier proposal limited authority, in descending order, to:
 
 1. user-supplied Stage 4 local research inputs;
 2. current repository content;
 3. sources explicitly designated by those inputs or by the approved repository audits;
 4. approved findings already recorded in repository audits.
 
-No independent web research was performed. A publicly inspectable source designation below records only what the repository or its audits report; Stage 4A did not reverify availability, metadata, or access conditions on the web.
+No independent web research was performed during the earlier Stage 4A specification exercise. A publicly inspectable source designation below records only what the repository or its audits reported at that time; Stage 4A did not reverify availability, metadata, or access conditions on the web.
 
-Every proposed claim has exactly one primary evidence class and one publication-permission class. `PUBLIC-CITABLE` or `PUBLIC-PARAPHRASE-ONLY` means that the individual item is potentially publishable in that form; it does not override this document's overall approval gate. No claim may be implemented while the first line remains in draft status.
+Every proposed claim in the historical ledger has exactly one primary evidence class and one publication-permission class. `PUBLIC-CITABLE` or `PUBLIC-PARAPHRASE-ONLY` meant that the individual item was potentially publishable in that form; it did not override the former approval gate. These historical values do not govern the later user-authorized implementation.
+
+## 1A. Reconciliation of historical hold rows
+
+`SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` means that a final dossier independently resolved the public claim and supplied its evidential authority. `OMITTED / NOT IMPLEMENTED` means that the earlier proposed claim did not appear on the Stage 4 research pages. `UNRESOLVED / NOT IMPLEMENTED` retains an open research question without treating it as approved or public. Where a dossier records only a limitation or withholding boundary, that boundary may be listed without converting the old affirmative claim into a resolution. No status in this register is a retroactive row-level approval of the abandoned Stage 4A workflow.
+
+| Historical Stage 4A row | Current disposition | Final dossier claim ID(s) | Reconciliation note |
+|---|---|---|---|
+| `T-001` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-01` | Final authority note identifies the traditional form. |
+| `T-002` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-01` | Final authority note identifies the simplified form. |
+| `T-004` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-01` | Final dossier distinguishes normalized pinyin from the historical byline. |
+| `T-005` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-01` | Final dossier supplies the documented date range with its authority record. |
+| `T-008` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-08`, `T-09`, `T-11` | The added operation, Euclidean construction, and modern interior comparison were independently checked. |
+| `T-009` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-11` | The modern interior/closure comparison is explicitly labeled as such. |
+| `T-010` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-14`, `T-15` | The final dossier gives the exact numbered principles and rule correspondences. |
+| `T-011` | `OMITTED / NOT IMPLEMENTED` | — | The proposed C10 crosswalk did not appear as a public claim. |
+| `T-012` | `OMITTED / NOT IMPLEMENTED` | — | The proposed C11/C12 invalidity table did not appear as a public claim. |
+| `T-013` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-17` | The final dossier records Baylis's narrow missing-converse limitation. |
+| `T-016` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-20`, `T-21` | Final public wording uses the independently documented algebraic/geometric/topological classification and the 2019 coauthored historical occurrence, not the earlier incomplete 2025-source row. |
+| `T-017` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-22` | The final chronology uses complete 1938/1941/1944 records. |
+| `T-018` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `T-22` | The final dossier preserves the same-year Tarski limitation and unresolved within-year order. |
+| `T-021` | `OMITTED / NOT IMPLEMENTED` | — | The earlier source-specific 2025 “early contributors” formulation was not published; the distinct 2019 coauthored occurrence is handled under `T-21`. |
+| `J-001` | `OMITTED / NOT IMPLEMENTED` | — | Jin's date range did not appear on the public research page. |
+| `J-002` | `OMITTED / NOT IMPLEMENTED` | — | The generic occupational description did not appear as a research-page claim. |
+| `J-003` | `OMITTED / NOT IMPLEMENTED` | — | The proposed founding-history claim did not appear on the public research page. |
+| `J-004` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `J-17` | Final institutional evidence supports the bounded teaching claim. |
+| `J-005` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `J-16`, `J-17` | Final wording treats Jin as one documented institutional and curricular node. |
+| `J-007` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `J-01` | The 1935 Tsinghua lecture edition and its bounded passage were page-image verified. |
+| `J-009` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `J-04` | The Ladd-Franklin occurrence was independently verified in both editions. |
+| `J-010` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `J-05` | The Shen occurrence was independently verified in both editions. |
+| `J-011` | `UNRESOLVED / NOT IMPLEMENTED` | — | No exact Jin/Lewis passage was established for public use. |
+| `J-012` | `UNRESOLVED / NOT IMPLEMENTED` | — | No specific Jin/Russell textual engagement was established for public use. |
+| `J-013` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `J-12` | The later text and published translation are used only as a bounded later-text comparison. |
+| `J-014` | `SUPERSEDED / RESOLVED-BY-SUBSEQUENT-RESEARCH` | `J-12` | Final citations distinguish the 2017 and 2018 published translation installments. |
+| `J-016` | `UNRESOLVED / NOT IMPLEMENTED` | `J-19` | The affirmative normativity thesis remains unresolved; the final page publishes only the dossier's evidence boundary. |
+| `J-017` | `UNRESOLVED / NOT IMPLEMENTED` | `J-18` | The precise implication reading remains unresolved; the final page only attributes a broader truth-theory interpretation to Chen. |
+| `J-018` | `UNRESOLVED / NOT IMPLEMENTED` | — | Anti-psychologism remains an open question; the final boundary is stated under `J-19` without an affirmative public claim. |
+| `J-019` | `UNRESOLVED / NOT IMPLEMENTED` | `J-20` | “Constructivist” remains an open question; the final page preserves the dossier's withholding boundary without making the historical claim. |
+| `J-020` | `UNRESOLVED / NOT IMPLEMENTED` | — | The bibliographic leads were not used as evidence for a public claim. |
+| `J-022` | `UNRESOLVED / NOT IMPLEMENTED` | — | The original publication history remains unresolved and is not represented as a final public claim. |
+
+**Historical-reading rule:** Sections 2–27 preserve the earlier Stage 4A record. Any later occurrence there of `HOLD`, `UNRESOLVED`, approval, or future implementation language describes that abandoned proposal only; the current disposition of historical holds is the register above.
 
 ## 2. Input inventory
 
@@ -79,9 +126,9 @@ The question does not presuppose exact completeness, a unique system identificat
 
 ## 6. Tang claim ledger
 
-Implementation status values in this ledger are `ELIGIBLE-AFTER-APPROVAL`, `HOLD-EVIDENCE`, or `HOLD-PERMISSION`. None authorizes implementation while the specification remains a draft.
+Historical Stage 4A status values in this ledger are `ELIGIBLE-AFTER-APPROVAL`, `HOLD-EVIDENCE`, or `HOLD-PERMISSION`. They record the earlier proposal and do not describe the current status of later user-authorized implementation; see Section 1A.
 
-| Claim ID | Proposed claim / 拟议主张 | Evidence class | Publication-permission class | Exact source ID | Source location/page/date when available | Publicly inspectable? | Chinese wording constraint | English wording constraint | Qualification | Counterevidence or limitation | Citation requirement | Implementation status |
+| Claim ID | Proposed claim / 拟议主张 | Evidence class | Publication-permission class | Exact source ID | Source location/page/date when available | Publicly inspectable? | Chinese wording constraint | English wording constraint | Qualification | Counterevidence or limitation | Citation requirement | Historical Stage 4A status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `T-001` | ZH: 繁体姓名权威形式为“湯璪真”。<br>EN: The traditional Chinese authority form is `湯璪真`. | `SECONDARY-PUBLISHED` | `PUBLIC-CITABLE` | `REPO-AUDIT-BASE` | §10.1, “Tang's name and dates”; 2026-07-26 | Yes, repository audit | 必须写作“湯璪真”；不得写作“湯藻真” | Retain the Chinese characters; do not romanize in place of the authority form | The audit approves the form, but the underlying authority citation is not recorded here | No conflicting approved form; exact authority source is missing | Cite a supplied authority record, not the repository audit, on the public page | `HOLD-EVIDENCE` |
 | `T-002` | ZH: 简体姓名权威形式为“汤璪真”。<br>EN: The simplified Chinese authority form is `汤璪真`. | `SECONDARY-PUBLISHED` | `PUBLIC-CITABLE` | `REPO-AUDIT-BASE` | §10.1, “Tang's name and dates”; 2026-07-26 | Yes, repository audit | 必须写作“汤璪真”；不得写作“汤藻真” | Identify it as the simplified form, not a different name | Same authority-source gap as `T-001` | No conflicting approved form; exact authority source is missing | Same authority citation as `T-001` may support both forms if it displays both | `HOLD-EVIDENCE` |
@@ -228,7 +275,7 @@ The question does not presuppose a single-person causal account of logic's trans
 
 ## 15. Jin claim ledger
 
-| Claim ID | Proposed claim / 拟议主张 | Evidence class | Publication-permission class | Exact source ID | Source location/page/date when available | Publicly inspectable? | Chinese wording constraint | English wording constraint | Qualification | Counterevidence or limitation | Citation requirement | Implementation status |
+| Claim ID | Proposed claim / 拟议主张 | Evidence class | Publication-permission class | Exact source ID | Source location/page/date when available | Publicly inspectable? | Chinese wording constraint | English wording constraint | Qualification | Counterevidence or limitation | Citation requirement | Historical Stage 4A status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `J-001` | ZH: 金岳霖的生卒年为1895–1984。<br>EN: Jin Yuelin's dates are 1895–1984. | `SECONDARY-PUBLISHED` | `PUBLIC-CITABLE` | `REPO-SCHOLAR-JIN`; `REPO-AUDIT-BASE` | Current record; audit §10.1; exact authority source unresolved | Repository records yes | 只陈述日期，不增加未经来源支持的生平细节 | State dates without unsourced biography | Current public baseline is consistent | Exact citable biographical authority is absent | Supply a biographical authority citation | `HOLD-EVIDENCE` |
 | `J-002` | ZH: 金岳霖可称为哲学家、逻辑学家。<br>EN: Jin may be described as a philosopher and logician. | `SECONDARY-PUBLISHED` | `PUBLIC-CITABLE` | `REPO-SCHOLAR-JIN` | Current authority record; exact published authority unresolved | Yes, repository record | 使用职业／研究角色，不用宣传性称号 | Use occupational/intellectual roles, not promotional epithets | Broad role label only | Exact authority source is missing | Cite a supplied biography or institutional authority record | `HOLD-EVIDENCE` |
@@ -404,11 +451,13 @@ Text tables using independently authored labels are preferred over reproducing h
 - Quotations or translations whose edition, page, wording, attribution, or permission is unresolved.
 - The contents or verbatim filenames of any earlier audit-described restricted research corpus.
 
-## 26. Implementation constraints
+## 26. Superseded Stage 4A implementation constraints (historical record)
 
-1. The first line must be changed by the user to exactly `STATUS: APPROVED FOR IMPLEMENTATION` before either implementation prompt may proceed.
-2. Approval of the document does not silently convert a row marked `HOLD-EVIDENCE`, `HOLD-PERMISSION`, or permission `UNRESOLVED` into publishable material. The user must update the row itself or provide an explicit row-level decision.
-3. The approved specification becomes the sole substantive authority for the later Tang and Jin pages.
+The following numbered conditions reproduce the earlier proposed workflow. They are retained to preserve its evidence boundary, but they no longer govern the implemented pages: the later direct-research instruction superseded the former gate without converting its unresolved rows into approvals. Section 1A is the controlling reconciliation for those rows.
+
+1. The earlier proposal required the user to change the first line to exactly `STATUS: APPROVED FOR IMPLEMENTATION` before either implementation prompt could proceed.
+2. The earlier proposal stated that its approval would not silently convert a row marked `HOLD-EVIDENCE`, `HOLD-PERMISSION`, or permission `UNRESOLVED` into publishable material.
+3. The earlier proposal would have made the approved specification the sole substantive authority for later Tang and Jin pages.
 4. No public page, navigation link, homepage link, metadata, JavaScript, visual, Resources page, Timeline, Network, or Stage 4 implementation log is created in Stage 4A.
 5. Later implementation must map every public substantive sentence to one or more approved claim IDs and every citation to a completed source ID.
 6. `INTERNAL-ONLY` claims must never be copied into HTML, JavaScript, comments, metadata, alt text, test fixtures, or logs.
@@ -420,7 +469,9 @@ Text tables using independently authored labels are preferred over reproducing h
 12. The existing static HTML/CSS/vanilla-JavaScript architecture, no-JavaScript behavior, print rules, language persistence, focus system, and responsive conventions remain binding.
 13. The P2 closure items identified by the latest Work Stage 3 audit should be confirmed closed before Stage 4 implementation is treated as merge-ready; this specification does not repair or reopen them.
 
-## 27. User-approval checklist
+## 27. Superseded Stage 4A user-approval checklist (historical record)
+
+This checklist is retained as an account of the abandoned proposal, not as a current claim that the listed approvals occurred. The final dossiers and Section 1A record what was independently resolved, omitted, or left unresolved in the later workflow.
 
 The user should complete all applicable items before changing the status marker:
 
@@ -428,7 +479,7 @@ The user should complete all applicable items before changing the status marker:
 - [ ] Confirm the Tang and Jin authority forms, dates, and citable authority sources.
 - [ ] Approve, reject, or keep on hold every `T-001`–`T-022` row.
 - [ ] Approve, reject, or keep on hold every `J-001`–`J-022` row.
-- [ ] Resolve every claim intended for implementation that is currently `HOLD-EVIDENCE` or `HOLD-PERMISSION`.
+- [ ] Resolve every claim then intended for implementation that was marked `HOLD-EVIDENCE` or `HOLD-PERMISSION`.
 - [ ] Resolve every intended permission currently marked `UNRESOLVED`.
 - [ ] Supply exact Tang 1938 notation, definitions, result locations, and Lewis crosswalk.
 - [ ] Confirm that no exact-completeness claim for S2 is approved unless express evidence and permission are added to a claim row.

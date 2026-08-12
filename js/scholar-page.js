@@ -4,6 +4,7 @@
     const fallback = document.getElementById('scholar-fallback');
     const profileContent = document.getElementById('profile-content');
     const routeMessage = document.getElementById('route-message');
+    const languageControl = document.getElementById('lang-toggle');
     const requiredRoots = [
         fallback,
         profileContent,
@@ -28,10 +29,20 @@
         document.getElementById('sec_logic_content'),
         document.getElementById('sec_pub_title'),
         document.getElementById('pub_list'),
-        document.getElementById('lang-toggle')
+        languageControl
     ];
 
+    function concealLanguageControl() {
+        if (!languageControl) {
+            return;
+        }
+        languageControl.hidden = true;
+        languageControl.disabled = true;
+        languageControl.setAttribute('aria-disabled', 'true');
+    }
+
     function showFallback() {
+        concealLanguageControl();
         if (profileContent) {
             profileContent.hidden = true;
         }
@@ -46,6 +57,7 @@
     if (requiredRoots.some((root) => !root)
         || !window.CNLogic
         || typeof window.CNLogic.initializeLanguage !== 'function'
+        || typeof window.CNLogic.revealEnhancement !== 'function'
         || !window.CNLogicScholars
         || typeof window.CNLogicScholars !== 'object') {
         showFallback();
@@ -299,6 +311,11 @@
         });
 
         if (!initialRouteRendered) {
+            showFallback();
+            return;
+        }
+
+        if (!CNLogic.revealEnhancement(languageControl)) {
             showFallback();
             return;
         }

@@ -358,35 +358,26 @@ All 23 local CSS, JavaScript, and portrait assets returned HTTP 200.
 
 ## 33. Tests and exact commands
 
-The following validation commands were actually run from the repository root:
+The following categories of validation were run from the repository root during implementation time. The temporary checker filenames used then were not retained as repository infrastructure. The repository-relative commands below are the reproducible Stage 4 closure equivalents; they were run during the post-commit reconciliation recorded in Section 42.
 
 ```sh
 git branch --show-current
 git rev-parse HEAD
 
-for js_file in $(rg --files -g '*.js' | sort); do
-    node --check "$js_file" || exit 1
+for file in script.js js/*.js; do
+    node --check "$file"
 done
 
-node /tmp/stage2_translation_check.js .
-node /tmp/stage4c_behavior_check.js .
-python3 /tmp/stage3_closure_check.py .
-node /tmp/stage2_css_check.js .
-node /tmp/stage3_css_accessibility_check.js .
-node /tmp/stage2_trusted_link_check.js .
-node /tmp/stage4c_preservation_check.js . /tmp/cnlogic-stage4c-baseline.XNtYCj
-node /tmp/stage4_claim_mapping_check.js .
+python3 scripts/check-stage4.py
+node scripts/check-scholar-fallback.js
 
 find . -path './.git' -prune -o -name '*:Zone.Identifier' -print
 git ls-files _research_cache _private_research
 git check-ignore -v _research_cache/ _private_research/
-rg -n '_research_cache|_private_research|/home/|file://|INTERNAL-ONLY|Zone\.Identifier' research-3.html research-4.html
+rg -n '_research_cache|_private_research|file://|INTERNAL-ONLY|Zone\.Identifier' research-3.html research-4.html
 rg -n 'Resources|Timeline|Network|resources\.html|timeline\.html|network\.html' index.html research-1.html research-2.html research-3.html research-4.html CLF.html
 git diff --numstat -- portraits
-git status --short
-git diff --name-status
-git diff --stat
-git diff --check
+git diff --check bef939af10582d17dff5de234b1624d5aec08793 791301e5737b707893fc0f0356ee6ab7853febfe
 ```
 
 Route delivery was checked with a temporary `python3 -m http.server` on loopback and `curl --noproxy "*"`, covering the 15 route/state URLs in §32. A second loop requested `style.css`, `script.js`, and every file reported by `rg --files css js portraits`.
@@ -469,3 +460,61 @@ Theme IV is a new, narrowly sourced page about Jin's textual occurrence and its 
 `READY FOR WORK MAX STAGE 4 AUDIT WITH DECLARED LIMITATIONS`
 
 The declared limitations are incomplete whole-book edition collation, the unlocated 1936/1961 parallel passages, and unavailable graphical browser/print/screen-reader measurements. They do not conceal a detected route, source-boundary, claim-mapping, bilingual, accessibility-source, formula-preservation, or repository-scope failure.
+
+## 42. Post-commit reconciliation: audited Stage 4 candidate
+
+This section reconciles the historical implementation-time account above to the committed candidate audited by Work Max. It does not identify or predict a later repair commit. Sections 1–41 remain implementation-time evidence and must not be read as a complete committed-path inventory.
+
+- Direct preservation baseline: `bef939af10582d17dff5de234b1624d5aec08793`
+- Audited candidate: `791301e5737b707893fc0f0356ee6ab7853febfe`
+- Reproducible inventory command:
+
+```sh
+git diff --name-status bef939af10582d17dff5de234b1624d5aec08793 791301e5737b707893fc0f0356ee6ab7853febfe
+```
+
+### Exact committed 24-path inventory
+
+| Status | Path | Classification |
+|---|---|---|
+| M | `.gitignore` | governance/support document — Stage 4 research-cache boundary |
+| M | `CLF.html` | Stage 3 closure source — program gating |
+| M | `css/print.css` | Stage 4 implementation source — printable research surfaces |
+| M | `css/research.css` | Stage 4 implementation source — research-page presentation |
+| M | `index.html` | Stage 3 closure source; Stage 4 implementation source — Theme III/IV links |
+| M | `js/clf.js` | Stage 3 closure source — initialization guard |
+| M | `js/home.js` | Stage 3 closure source — initialization guard |
+| M | `js/research-1.js` | Stage 3 closure source; Stage 4 implementation source — navigation strings |
+| M | `js/research-2.js` | Stage 3 closure source; Stage 4 implementation source — navigation strings |
+| A | `js/research-3.js` | Stage 4 implementation source — Tang bilingual/page initialization |
+| A | `js/research-4.js` | Stage 4 implementation source — Jin bilingual/page initialization |
+| M | `research-1.html` | Stage 3 closure source; Stage 4 implementation source — mechanical navigation |
+| M | `research-2.html` | Stage 3 closure source; Stage 4 implementation source — mechanical navigation |
+| A | `research-3.html` | Stage 4 implementation source — Tang Theme III page |
+| A | `research-4.html` | Stage 4 implementation source — Jin Theme IV page |
+| M | `revision/02_stage2_shared_architecture_implementation_log.md` | implementation log — Stage 3 closure reconciliation |
+| M | `revision/03_stage3_visual_accessibility_implementation_log.md` | implementation log — Stage 3 closure reconciliation |
+| A | `revision/04_stage2_closure_and_stage3_work_audit.md` | supplied Work audit |
+| A | `revision/04_stage4_tang_jin_research_pages_implementation_log.md` | implementation log — Stage 4 account |
+| A | `revision/04_stage4_tang_jin_source_claim_spec.md` | governance/support document — earlier Stage 4A specification |
+| A | `revision/04a_tang_tsao_chen_research_dossier.md` | Stage 4 research source — Tang dossier |
+| A | `revision/04b_jin_yuelin_logic_research_dossier.md` | Stage 4 research source — Jin dossier |
+| M | `script.js` | Stage 3 closure source — progressive-enhancement runtime |
+| M | `style.css` | Stage 3 closure source — enhancement-gating styles |
+
+The inventory above is intentionally a committed-range record. It distinguishes Stage 3 closure work, Stage 4 research and implementation work, supplied audit evidence, governance/support material, and implementation logs without attributing a later closure repair to the audited candidate.
+
+### Reproducible closure checks
+
+The temporary implementation-time checker locations formerly shown in Section 33 have been replaced by two bounded repository scripts:
+
+```sh
+for file in script.js js/*.js; do
+    node --check "$file"
+done
+
+python3 scripts/check-stage4.py
+node scripts/check-scholar-fallback.js
+```
+
+`scripts/check-stage4.py` verifies the superseded direct-research status and reconciles every historical hold row, enumerates explicitly marked substantive Tang/Jin blocks, validates only `T-01`–`T-24` and `J-01`–`J-20`, reports unknown or missing IDs, checks Tang/Jin dictionary parity and unresolved `data-i18n` keys, and compares their visible text and TeX sequence to the audited candidate. `scripts/check-scholar-fallback.js` verifies the static five-link directory; valid, missing, unknown, and encoded-unknown route states; shared-language activation and persistence; and the absence of a focusable inert scholar language control when the shared runtime, scholar data, or scholar renderer is unavailable.

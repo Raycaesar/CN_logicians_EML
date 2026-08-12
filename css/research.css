@@ -394,14 +394,14 @@
     padding-inline-start: var(--space-4);
     color: var(--primary-color);
     border-left: 2px solid var(--color-border);
-    font-family: var(--font-serif);
+    font-family: var(--font-reading);
     font-size: clamp(1.1rem, 2.5vw, 1.35rem);
 }
 
 .passage-label,
 .site-translation {
     margin: 0;
-    color: var(--color-text-muted);
+    color: var(--color-muted);
     font-size: 0.95rem;
 }
 
@@ -410,7 +410,7 @@
 }
 
 .jin-forms-table td:nth-child(2) {
-    font-family: var(--font-serif);
+    font-family: var(--font-reading);
 }
 
 .research-2-page [style*="color:#27ae60"],

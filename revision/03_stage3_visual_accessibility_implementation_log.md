@@ -12,7 +12,7 @@ Stage 3 did not revise historical or logical claims, change the research section
 - Starting `HEAD`: `3a9c35f1e207f56cf18bf2f58e5cbb374a69a57f`.
 - Stage 1 parent of that candidate: `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`.
 - Stage 3 began on the current working tree after the bounded Stage 2 closure repairs had been applied but not staged or committed.
-- The pre-Stage-3 working-tree HTML, CSS, JavaScript, audit inputs, and protected hashes were copied to `/tmp/cnlogic-stage3-baseline` for local comparison.
+- The pre-Stage-3 working-tree HTML, CSS, JavaScript, audit inputs, and protected hashes were copied to `<TEMP_DIR>/cnlogic-stage3-baseline` for local comparison.
 - No future commit identifier was recorded or inferred at implementation time; the later audited candidate is reconciled in Section 30 without fabricating a subsequent repair-commit identifier.
 - No Git write operation was performed.
 
@@ -319,8 +319,10 @@ All 21 local CSS, JavaScript, and portrait assets returned HTTP 200 from the loc
 
 ## 22. Tests and commands actually run
 
+The `<TEMP_DIR>` helper names below identify short-lived implementation-time aids. They are retained as historical provenance, not as fresh-clone commands or dependencies of the current Stage 4 closure; the reusable current checks are the repository scripts described in `revision/04_stage4_tang_jin_research_pages_implementation_log.md` §42.
+
 - Required document/source inspection with `sed`, `rg`, `find`, `wc`, `file`, `git status`, `git diff --name-status`, `git diff --stat`, `git rev-parse`, `sha256sum`, and `git show`-based prior evidence where applicable.
-- Pre-Stage-3 baseline copy under `/tmp/cnlogic-stage3-baseline`.
+- Pre-Stage-3 baseline copy under `<TEMP_DIR>/cnlogic-stage3-baseline`.
 - JavaScript syntax used the explicit per-file loop:
 
   ```sh
@@ -328,14 +330,14 @@ All 21 local CSS, JavaScript, and portrait assets returned HTTP 200 from the loc
       node --check "$file"
   done
   ```
-- Existing CSS delimiter/source check: `node /tmp/stage2_css_check.js /home/raycaesar/code/CN_logicians_EML`.
-- Existing HTML/local-reference check: `python3 /tmp/stage2_structural_check.py /home/raycaesar/code/CN_logicians_EML`.
-- Trusted translated links: `node /tmp/stage2_trusted_link_check.js /home/raycaesar/code/CN_logicians_EML`.
-- Duplicate keys, translation parity, unresolved `data-i18n`, scholar schema: `node /tmp/stage2_translation_check.js /home/raycaesar/code/CN_logicians_EML`.
-- Stage 3 semantics/metadata/local assets/formula-focus check: `python3 /tmp/stage3_closure_check.py /home/raycaesar/code/CN_logicians_EML`.
-- Stage 3 tokens/contrast/responsive/focus/print/forced-colors source check: `node /tmp/stage3_css_accessibility_check.js /home/raycaesar/code/CN_logicians_EML`.
-- Program/route/failure simulation: `node /tmp/stage2_behavior_check.js /home/raycaesar/code/CN_logicians_EML`, extended locally for Stage 3 closure cases.
-- Content, formula, audit, program, README, and portrait preservation: `node /tmp/stage3_preservation_check.js /home/raycaesar/code/CN_logicians_EML /tmp/cnlogic-stage3-baseline`.
+- Existing CSS delimiter/source check: `node <TEMP_DIR>/stage2_css_check.js <REPO_ROOT>`.
+- Existing HTML/local-reference check: `python3 <TEMP_DIR>/stage2_structural_check.py <REPO_ROOT>`.
+- Trusted translated links: `node <TEMP_DIR>/stage2_trusted_link_check.js <REPO_ROOT>`.
+- Duplicate keys, translation parity, unresolved `data-i18n`, scholar schema: `node <TEMP_DIR>/stage2_translation_check.js <REPO_ROOT>`.
+- Stage 3 semantics/metadata/local assets/formula-focus check: `python3 <TEMP_DIR>/stage3_closure_check.py <REPO_ROOT>`.
+- Stage 3 tokens/contrast/responsive/focus/print/forced-colors source check: `node <TEMP_DIR>/stage3_css_accessibility_check.js <REPO_ROOT>`.
+- Program/route/failure simulation: `node <TEMP_DIR>/stage2_behavior_check.js <REPO_ROOT>`, extended locally for Stage 3 closure cases.
+- Content, formula, audit, program, README, and portrait preservation: `node <TEMP_DIR>/stage3_preservation_check.js <REPO_ROOT> <TEMP_DIR>/cnlogic-stage3-baseline`.
 - Local route delivery: `python3 -m http.server` plus `curl` for 13 route forms.
 - Local asset delivery: static server plus `curl` for every file under `css/`, `js/`, and `portraits/`.
 - Sidecar checks: filesystem `find`, index-only `git ls-files | rg`, and `git check-ignore --no-index`.

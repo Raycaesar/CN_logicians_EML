@@ -4,7 +4,7 @@
 let sharedRuntime = null;
 let currentLang = 'zh';
 let mathReady = false;
-const topologyState = { expression: 'p', visual: '' };
+let topologyExplorer = null;
 const proofStepperState = {
     initialized: false,
     currentStep: 1,
@@ -19,45 +19,7 @@ const proofStepperState = {
     showAllButton: null
 };
 
-function topologyStatus() {
-    const expression = topologyState.expression;
-    return currentLang === 'zh'
-        ? `示意状态：$${expression}$。图形只用于记忆记号，不计算拓扑内部或闭包。`
-        : `Schematic notation: $${expression}$. The shape is a mnemonic only; it does not compute a topological interior or closure.`;
-}
-
-function updateTopologyState() {
-    const shape = document.getElementById('topo-shape');
-    const log = document.getElementById('topo-log');
-    if (!shape || !log || !sharedRuntime) {
-        return;
-    }
-
-    shape.className = topologyState.visual
-        ? `topo-shape topo-${topologyState.visual}`
-        : 'topo-shape';
-    sharedRuntime.replaceTrustedHTML(log, topologyStatus());
-    if (mathReady) {
-        sharedRuntime.renderMath(log);
-    }
-}
-
-function applyTopologyNotation(kind) {
-    const operator = kind === 'interior' ? '\\Box' : '\\Diamond';
-    topologyState.expression = `${operator}(${topologyState.expression})`;
-    topologyState.visual = kind;
-    updateTopologyState();
-}
-
-function resetTopologyMnemonic() {
-    topologyState.expression = 'p';
-    topologyState.visual = '';
-    updateTopologyState();
-}
-
-function updateTopologyLabels(language) {
-    const controls = document.querySelector('.topo-controls');
-    controls.setAttribute('aria-label', language === 'zh' ? '拓扑记号控制' : 'Topological notation controls');
+function updateTopologyMnemonicLabel(language) {
     document.getElementById('topo-shape').setAttribute(
         'aria-label',
         language === 'zh' ? '命题 p 的示意图' : 'Schematic image for proposition p'
@@ -302,9 +264,19 @@ const translations = {
         topo_title: "内部与闭包记号的示意助记图",
         topo_disclaimer: "此图仅用于辅助记忆内部与闭包的记号；它不计算拓扑内部或闭包。",
         topo_shape_label: "命题 p",
-        topo_interior: "$\\Box$ 添加内部记号",
-        topo_closure: "$\\Diamond$ 添加闭包记号",
-        topo_reset: "重置为 $p$",
+        topology_layer_tang: "汤璪真 1938 / TANG 1938",
+        topology_tang_title: "历史层：汤璪真的欧氏平面构造",
+        topology_tang_setting: "汤璪真从带单位元的布尔环公设 A–E 出发，加入一元运算 x∞，其公设为 x∞x=x∞ 与 (xy)∞=x∞y∞。在主要几何实现中，1 是欧氏平面，布尔元素是点集，乘法是交，补集相对于 1；点属于 x∞ 当且仅当以该点为圆心的某个欧氏圆全在 x 内。因此 x∞ 对应内部，(1−x)∞ 是外部，1−x∞−(1−x)∞ 是边界，1−(1−x)∞ 是闭包。可能性定义为 ◇x=1−(1−x)∞；严格蕴涵可现代规范化为 x≺y=¬◇(x¬y)=(x⊃y)∞。这些解释属于这项特定历史构造。",
+        topology_tang_limit: "汤璪真的定理 36 只涉及所表示理论 T 中的严格蕴涵及其解释中的可断言性。这一层不把他的构造改写成任意有限拓扑空间，也不把该受限方向说成完备性结果。Baylis 的同期评论指出：汤璪真没有证明 Lewis 公设反向推出全部 A–F2 代数公设。",
+        topology_layer_modern: "现代有限模型 / MODERN FINITE MODEL",
+        topology_modern_title: "现代层：有限拓扑模型 M = (X, τ, V)",
+        topology_modern_definition: "X 是非空有限点集，τ 是包含 ∅ 与 X、并且对任意并与有限交封闭的开集族，V 把原子 p、q、r 映到 X 的子集。现代记号中，[[□φ]] = Int([[φ]])，[[◇φ]] = Cl([[φ]])。",
+        topology_layer_notation: "现代记号 / MODERN NOTATION",
+        topology_static_example_title: "无 JavaScript 也可核查的 Sierpiński 型示例",
+        topology_static_example: "取 X={a,b}、τ={∅,{b},{a,b}}、V(p)={b}，并选定点 b。于是 Int(V(p))={b}、Cl(V(p))={a,b}；所以 [[□p]]={b}（在 b 为真但不在整个模型处处为真），而 [[◇p]]={a,b}（在当前模型每一点都为真）。",
+        topology_layer_later: "后续定理/语义背景 / LATER THEOREM/CONTEXT",
+        topology_later_title: "历史比较边界",
+        topology_later_limit: "McKinsey、Tarski 及后来的拓扑模态逻辑成果属于后续背景。有限模型中的一次计算只说明选定点、当前模型或明确枚举的当前有限拓扑；它不是汤璪真完备性证明，也不是所有拓扑空间上的模态有效性证明。",
         math_fallback: "数学排版未能加载；下方保留原始 TeX 记号以便阅读。",
         acc_7: "7. 参考文献 (References)"
     },
@@ -366,9 +338,19 @@ const translations = {
         topo_title: "Schematic mnemonic for interior and closure notation",
         topo_disclaimer: "This image is a mnemonic for interior and closure notation only; it does not compute a topological interior or closure.",
         topo_shape_label: "Proposition p",
-        topo_interior: "$\\Box$ add interior notation",
-        topo_closure: "$\\Diamond$ add closure notation",
-        topo_reset: "Reset to $p$",
+        topology_layer_tang: "TANG 1938",
+        topology_tang_title: "Historical layer: Tang's Euclidean-plane construction",
+        topology_tang_setting: "Tang began with Boolean-ring postulates A–E and a unit, then added a unary x∞ governed by x∞x=x∞ and (xy)∞=x∞y∞. In the principal geometric realization, 1 is the Euclidean plane, Boolean elements are point sets, multiplication is intersection, and complement is relative to 1; a point belongs to x∞ exactly when a Euclidean circle centered there lies wholly in x. Thus x∞ is interior, (1−x)∞ exterior, 1−x∞−(1−x)∞ frontier, and 1−(1−x)∞ closure. Possibility is defined by ◇x=1−(1−x)∞, and strict implication can be modernly normalized as x≺y=¬◇(x¬y)=(x⊃y)∞. These readings belong to that particular historical construction.",
+        topology_tang_limit: "Tang's theorem 36 is restricted to strict implications in the represented theory T and assertibility in his interpretation. This layer does not recast his construction as an arbitrary finite topological space or call that restricted direction a completeness result. Baylis's contemporary review notes that Tang did not show the converse derivation of the full A–F2 algebraic postulates from the Lewis postulates.",
+        topology_layer_modern: "MODERN FINITE MODEL",
+        topology_modern_title: "Modern layer: finite topological model M = (X, τ, V)",
+        topology_modern_definition: "X is a nonempty finite point set; τ is a family of open sets containing ∅ and X and closed under arbitrary unions and finite intersections; V maps atoms p, q, and r to subsets of X. In modern notation, [[□φ]] = Int([[φ]]) and [[◇φ]] = Cl([[φ]]).",
+        topology_layer_notation: "MODERN NOTATION",
+        topology_static_example_title: "A Sierpiński-type example checkable without JavaScript",
+        topology_static_example: "Let X={a,b}, τ={∅,{b},{a,b}}, V(p)={b}, and select b. Then Int(V(p))={b} and Cl(V(p))={a,b}; hence [[□p]]={b} (true at b but not throughout the model), while [[◇p]]={a,b} (true at every point in the current model).",
+        topology_layer_later: "LATER THEOREM/CONTEXT",
+        topology_later_title: "Boundary for historical comparison",
+        topology_later_limit: "Results by McKinsey, Tarski, and later topological modal logic belong to subsequent context. One finite-model calculation establishes only a selected-point result, a current-model result, or an explicitly enumerated result in the current finite topology; it is neither a Tang completeness proof nor a proof of modal validity over all topological spaces.",
         math_fallback: "Mathematical typesetting is unavailable; the original TeX notation remains readable below.",
         acc_7: "7. References"
     }
@@ -396,19 +378,13 @@ function initializeResearchTwoPage() {
     const body = document.body;
     const content = document.getElementById('theme2-content');
     const languageControl = document.getElementById('lang-toggle');
-    const topologyControls = document.getElementById('topology-controls');
-    const topologyButtons = Array.from(document.querySelectorAll('[data-topo-action]'));
-    const requiredTopologyActions = ['interior', 'closure', 'reset'];
+    const topologyRoot = document.getElementById('topology-explorer');
     const shared = global.CNLogic;
+    const topologyModule = global.TopologyExplorer;
 
-    const hasRequiredTopologyRoots = topologyControls
+    const hasRequiredTopologyRoots = topologyRoot
         && document.getElementById('topo-shape')
-        && document.getElementById('topo-log')
-        && document.getElementById('math-fallback')
-        && topologyButtons.length === requiredTopologyActions.length
-        && requiredTopologyActions.every((action) => topologyButtons.some(
-            (button) => button.dataset.topoAction === action
-        ));
+        && document.getElementById('math-fallback');
 
     if (
         !body
@@ -416,6 +392,8 @@ function initializeResearchTwoPage() {
         || !content
         || !languageControl
         || !hasRequiredTopologyRoots
+        || !topologyModule
+        || typeof topologyModule.createExplorer !== 'function'
         || !shared
         || typeof shared.initializeAccordions !== 'function'
         || typeof shared.initializeLanguage !== 'function'
@@ -429,6 +407,11 @@ function initializeResearchTwoPage() {
     sharedRuntime = shared;
 
     try {
+        topologyExplorer = topologyModule.createExplorer(topologyRoot, {
+            language: currentLang,
+            presetId: 'SIERPINSKI-2'
+        });
+
         shared.initializeLanguage({
             translations,
             htmlKeys: [
@@ -436,7 +419,7 @@ function initializeResearchTwoPage() {
                 'p_3_1', 'p_3_axioms', 'p_3_3', 'p_4_1', 'p_4_provenance',
                 'p_4_2_intro', 'p_4_scope',
                 'p_5_wajsberg', 'p_5_parry', 'p_5_2', 'p_6_1', 'p_6_2', 'p_6_3',
-                'slides_link', 'topo_interior', 'topo_closure', 'topo_reset'
+                'slides_link'
             ],
             titles: {
                 zh: '沈有鼎与 C10/C12/C11 | 研究详情',
@@ -446,35 +429,28 @@ function initializeResearchTwoPage() {
                 currentLang = language;
                 document.getElementById('math-fallback').textContent = translations[language].math_fallback;
                 updateProofStepperLabels(language);
-                updateTopologyLabels(language);
-                updateTopologyState();
+                updateTopologyMnemonicLabel(language);
+                topologyExplorer.setLanguage(language);
                 if (mathReady) {
                     changed.forEach((root) => sharedRuntime.renderMath(root));
                 }
             }
         });
 
-        topologyButtons.forEach((button) => {
-            button.addEventListener('click', () => {
-                const action = button.dataset.topoAction;
-                if (action === 'reset') {
-                    resetTopologyMnemonic();
-                } else {
-                    applyTopologyNotation(action);
-                }
-            });
-        });
+        const proofReady = initializeProofStepper();
+        const accordionsReady = shared.initializeAccordions(content, { idPrefix: 'theme2' });
+        if (!proofReady || !accordionsReady) {
+            showProofStepperFallback();
+            return;
+        }
 
-        initializeProofStepper();
-
-        if (!shared.revealEnhancement(topologyControls)
+        if (!shared.revealEnhancement(topologyRoot)
             || !shared.revealEnhancement(languageControl)) {
             showProofStepperFallback();
             return;
         }
 
         scheduleInitialMathRendering();
-        shared.initializeAccordions(content, { idPrefix: 'theme2' });
     } catch (error) {
         showProofStepperFallback(error);
     }

@@ -1,36 +1,6 @@
-// Existing scholarly strings remain static, reviewed source content.
+// Theme I shell: reviewed prose translations plus bounded explorer initialization.
 (function (global) {
     'use strict';
-
-const symbolData = {
-    zh: {
-        exclusion: { title: "排除号：(a ∨̄ b)", modern: "类代数关系：a 与 b 相互排除，在所取论域中没有共同成员", desc: "上划楔号是 Ladd-Franklin 的排除号。它陈述类之间的关系；任何现代命题或模态类比都只是有限助记，不能代替形式翻译。" },
-        overlap: { title: "不完全排除号：(a ∨ b)", modern: "类代数关系：排除不完全，因而在类解释中有重叠", desc: "普通或不完整的楔号是排除号的矛盾式，表达“不完全排除”。它不是普通经典命题逻辑中的析取号。" },
-        universe: { title: "论域与零类：∞ 和 0", modern: "∞ 表示所取论域；0 表示零类或空类", desc: "二者在这一历史体系中首先具有类代数含义。把它们类比为现代布尔代数的顶与底，进而联想到真与假，只能作为有限的现代类比，不能概括其完整历史含义。" },
-        antilogism: { title: "反三段论（现代说明）", modern: "把有效三段论改写为不一致三元组或相应的类代数形式", desc: "这里给出的是保守的现代说明，不是某一历史公式的精确转录。沈有乾1927年的论文阐释了 Ladd-Franklin 的命题形式、变换及其向反三段论框架的归约。" }
-    },
-    en: {
-        exclusion: { title: "Exclusion sign: (a ∨̄ b)", modern: "Class-algebraic relation: a and b exclude one another and have no common member in the chosen universe", desc: "The overlined wedge is Ladd-Franklin's exclusion sign. It states a relation between classes; any modern propositional or modal analogy is only a limited mnemonic, not a formal translation." },
-        overlap: { title: "Incomplete exclusion sign: (a ∨ b)", modern: "Class-algebraic relation: exclusion is incomplete, so the classes overlap", desc: "The plain or incomplete wedge is the contradictory of the exclusion sign and expresses incomplete exclusion. It is not ordinary classical propositional disjunction." },
-        universe: { title: "Universe and zero class: ∞ and 0", modern: "∞ denotes the chosen universe of discourse; 0 denotes the zero or empty class", desc: "These signs primarily have a class-algebraic meaning in the historical system. Comparing them to the top and bottom of a modern Boolean algebra, and then to truth and falsity, is only a limited modern analogy, not their complete historical meaning." },
-        antilogism: { title: "Antilogism (modern explanation)", modern: "A valid syllogism is transformed into an inconsistent triad or corresponding class-algebraic form", desc: "This is a conservative modern explanation, not an exact transcription of a historical formula. Eugene Shen's 1927 paper explains Ladd-Franklin's proposition forms, transformations, and their reduction to the antilogism framework." }
-    }
-};
-
-let currentLang = 'zh';
-let currentSymbol = 'exclusion';
-
-function showSymbol(symbolKey) {
-    currentSymbol = symbolKey;
-    document.querySelectorAll('.symbol-btn').forEach((button) => {
-        const isSelected = button.dataset.symbol === symbolKey;
-        button.classList.toggle('selected', isSelected);
-        button.setAttribute('aria-pressed', String(isSelected));
-    });
-    document.getElementById('detail-title').textContent = symbolData[currentLang][symbolKey].title;
-    document.getElementById('detail-modern').textContent = symbolData[currentLang][symbolKey].modern;
-    document.getElementById('detail-desc').textContent = symbolData[currentLang][symbolKey].desc;
-}
 
 const translations = {
     zh: {
@@ -46,9 +16,7 @@ const translations = {
         p_3_2: "时间顺序是：沈有乾的论文发表于1927年；Ladd-Franklin 的<a href='#ref-lf-1928' class='ref-link'>优先权说明</a>发表于1928年，并对 W. E. Johnson 涉及“Antilogism”一词的未注明使用提出指称；Ladd-Franklin 后来引用了沈有乾。因此，沈有乾不可能是在回应尚未发生的1928年优先权争议。",
         acc_4: "4. C.I. Lewis 对 CLF 的评价与体系演变",
         p_4_1: "本项目将比较 C.I. Lewis 的<a href='#ref-lewis-1918' class='ref-link'>著作</a>对 Ladd-Franklin 的引用与两套体系的不同形式背景。现阶段不能据此断言一条从反三段论直接通向严格蕴涵或系统 D 的线性演化路径；这种关系需要文献证据和明确的形式比较。",
-        acc_5: "5. 参考资料",
-        symbol_exclusion: "(a ∨̄ b) [排除]", symbol_overlap: "(a ∨ b) [不完全排除/重叠]", symbol_universe: "∞ 与 0 [论域/零类]", symbol_antilogism: "反三段论",
-        symbol_modern_label: "类代数解释:", symbol_desc_label: "学术解析:", footer_text: "© 2026 早期中国逻辑学家与模态逻辑项目。"
+        acc_5: "5. 参考资料", footer_text: "© 2026 早期中国逻辑学家与模态逻辑项目。"
     },
     en: {
         nav_home: "Home", nav_about: "About", nav_research: "Research Plan", nav_theme_3: "Theme III", nav_theme_4: "Theme IV", nav_team: "Team", nav_publications: "Publications", nav_forum: "Forum",
@@ -63,9 +31,7 @@ const translations = {
         p_3_2: "The chronology is: Shen's paper appeared in 1927; Ladd-Franklin's <a href='#ref-lf-1928' class='ref-link'>priority note</a> appeared in 1928 and alleged W. E. Johnson's unacknowledged use of the term “Antilogism”; Ladd-Franklin later cited Shen. Shen therefore was not responding to the later 1928 priority dispute.",
         acc_4: "4. C.I. Lewis's Evaluation of CLF and System Evolution",
         p_4_1: "The project will compare C.I. Lewis's references to Ladd-Franklin in <a href='#ref-lewis-1918' class='ref-link'>A Survey of Symbolic Logic</a> with the different formal settings of the two systems. The current evidence does not establish a linear development from the antilogism directly to strict implication or System D; that relation requires documentary evidence and explicit formal comparison.",
-        acc_5: "5. References",
-        symbol_exclusion: "(a ∨̄ b) [Exclusion]", symbol_overlap: "(a ∨ b) [Incomplete exclusion/overlap]", symbol_universe: "∞ & 0 [Universe/zero class]", symbol_antilogism: "Antilogism",
-        symbol_modern_label: "Class-algebraic reading:", symbol_desc_label: "Scholarly note:", footer_text: "© 2026 Project on Early Chinese Logicians & Modal Logic."
+        acc_5: "5. References", footer_text: "© 2026 Project on Early Chinese Logicians & Modal Logic."
     }
 };
 
@@ -73,42 +39,30 @@ function initializeResearchOnePage() {
     const body = document.body;
     const content = document.getElementById('theme1-content');
     const languageControl = document.getElementById('lang-toggle');
-    const symbolControls = document.getElementById('symbol-buttons');
-    const detailTitle = document.getElementById('detail-title');
-    const detailModern = document.getElementById('detail-modern');
-    const detailDescription = document.getElementById('detail-desc');
-    const symbolButtons = Array.from(document.querySelectorAll('.symbol-btn'));
+    const explorerRoot = document.getElementById('franklin-explorer');
+    const toolRoot = document.getElementById('franklin-tool');
     const shared = global.CNLogic;
-    const hasSymbols = symbolButtons.length === 4
-        && symbolButtons.every((button) => (
-            button.dataset.symbol
-            && symbolData.zh[button.dataset.symbol]
-            && symbolData.en[button.dataset.symbol]
-        ));
+    const franklin = global.FranklinExplorer;
 
     if (
         !body
         || !body.classList.contains('research-1-page')
         || !content
         || !languageControl
-        || !symbolControls
-        || !detailTitle
-        || !detailModern
-        || !detailDescription
-        || !hasSymbols
+        || !explorerRoot
+        || !toolRoot
         || !shared
+        || !franklin
         || typeof shared.initializeAccordions !== 'function'
         || typeof shared.initializeLanguage !== 'function'
         || typeof shared.revealEnhancement !== 'function'
+        || typeof franklin.createExplorer !== 'function'
     ) {
         return;
     }
 
     try {
-        symbolButtons.forEach((button) => {
-            button.addEventListener('click', () => showSymbol(button.dataset.symbol));
-        });
-
+        const explorer = franklin.createExplorer(toolRoot);
         shared.initializeLanguage({
             translations,
             htmlKeys: ['p_1_1', 'p_1_2', 'p_3_1', 'p_3_2', 'p_4_1'],
@@ -117,23 +71,20 @@ function initializeResearchOnePage() {
                 en: 'Eugene Shen and Ladd-Franklin | Research Detail'
             },
             onLanguageChange(language) {
-                currentLang = language;
-                symbolControls.setAttribute(
-                    'aria-label',
-                    language === 'zh' ? '逻辑符号' : 'Logical symbols'
-                );
-                showSymbol(currentSymbol);
+                explorer.setLanguage(language);
             }
         });
 
-        if (!shared.revealEnhancement(symbolControls)
-            || !shared.revealEnhancement(languageControl)) {
+        if (!shared.initializeAccordions(content)) {
             return;
         }
 
-        shared.initializeAccordions(content, { idPrefix: 'theme1' });
+        if (!shared.revealEnhancement(explorerRoot)
+            || !shared.revealEnhancement(languageControl)) {
+            return;
+        }
     } catch (error) {
-        // Static panels and the initial explanatory detail remain readable on failure.
+        // The static tool explanation and open research panels remain readable.
     }
 }
 

@@ -13,6 +13,7 @@
     <meta property="og:site_name" content="Early Chinese Logicians &amp; Modal Logic">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/research.css">
+    <link rel="stylesheet" href="css/franklin-explorer.css">
     <link rel="stylesheet" href="css/print.css" media="print">
 </head>
 <body class="research-page research-1-page">
@@ -52,19 +53,230 @@
         <div id="theme1-panel-2" class="panel">
             <p data-i18n="p_2_1">以下面板给出保守的类代数解释。原体系是关系性的类代数，不应把面板中的有限现代类比当作完整的命题逻辑翻译。</p>
             
-            <div class="widget-container">
-                <div class="symbol-list" id="symbol-buttons" role="group" aria-label="逻辑符号" hidden>
-                    <button class="symbol-btn selected" type="button" data-symbol="exclusion" aria-pressed="true" data-i18n="symbol_exclusion">(a ∨̄ b) [排除]</button>
-                    <button class="symbol-btn" type="button" data-symbol="overlap" aria-pressed="false" data-i18n="symbol_overlap">(a ∨ b) [不完全排除/重叠]</button>
-                    <button class="symbol-btn" type="button" data-symbol="universe" aria-pressed="false" data-i18n="symbol_universe">∞ &amp; 0 [论域/零]</button>
-                    <button class="symbol-btn" type="button" data-symbol="antilogism" aria-pressed="false" data-i18n="symbol_antilogism">反三段论</button>
-                </div>
-                <div class="symbol-detail" aria-live="polite">
-                    <h2 class="detail-title" id="detail-title">排除号：(a ∨̄ b)</h2>
-                    <p><strong data-i18n="symbol_modern_label">类代数解释:</strong> <span id="detail-modern">a 与 b 相互排除，在所取论域中没有共同成员</span></p>
-                    <br>
-                    <p><strong data-i18n="symbol_desc_label">学术解析:</strong> <span id="detail-desc">上划楔号是 Ladd-Franklin 的排除号。它陈述类之间的关系；任何现代命题或模态类比都只是有限助记，不能代替形式翻译。</span></p>
-                </div>
+            <div id="franklin-tool">
+                <section class="widget-container franklin-static" aria-labelledby="franklin-static-title">
+                    <h2 id="franklin-static-title" data-franklin-i18n="static_title">Ladd-Franklin 技法：排除关系与不一致三元组</h2>
+                    <p data-franklin-i18n="static_purpose">本工具处理类项之间的排除与不完全排除，并检验三个类项是否符合 Ladd-Franklin 的不一致三元组形式。交互核验需要 JavaScript；下列说明始终可读。</p>
+
+                    <section class="franklin-source-card" data-source-ids="A-P1" aria-labelledby="franklin-signs-title">
+                        <p class="franklin-layer-label" data-franklin-i18n="original_label">原始文献读法</p>
+                        <h3 id="franklin-signs-title" data-franklin-i18n="signs_title">两个关系号</h3>
+                        <dl class="franklin-sign-list">
+                            <div>
+                                <dt><span data-franklin-spoken="exclusion" aria-label="A 上划楔号 B，排除关系">A ∨̅ B</span></dt>
+                                <dd data-franklin-i18n="excl_explanation">上划楔号表示排除：两个类没有共同成员。</dd>
+                            </div>
+                            <div>
+                                <dt><span data-franklin-spoken="overlap" aria-label="A 普通楔号 B，不完全排除或重叠关系">A ∨ B</span></dt>
+                                <dd data-franklin-i18n="overlap_explanation">普通楔号表示不完全排除或重叠：两个类有共同成员。它绝不是普通布尔析取“或”。</dd>
+                            </div>
+                        </dl>
+                        <p class="franklin-source-line">A-P1: Ladd 1883, pp. 25–26</p>
+                    </section>
+
+                    <section class="franklin-source-card" data-source-ids="A-P1" aria-labelledby="franklin-triad-title">
+                        <p class="franklin-layer-label" data-franklin-i18n="historical_label">历史转写</p>
+                        <h3 id="franklin-triad-title" data-franklin-i18n="triad_title">规范不一致三元组</h3>
+                        <p class="franklin-static-formula" data-franklin-spoken="triad" aria-label="S 上划楔号 P；M 上划楔号 P 的补集；S 普通楔号 M">S ∨̅ P；M ∨̅ P̅；S ∨ M</p>
+                        <p class="franklin-source-line">A-P1: Ladd 1883, pp. 39–41</p>
+                    </section>
+
+                    <section class="franklin-source-card" data-source-ids="A-P1 A-P2" aria-labelledby="franklin-derivation-title">
+                        <p class="franklin-layer-label" data-franklin-i18n="reconstruction_label">现代集合规范化 / 本站引导式重构</p>
+                        <h3 id="franklin-derivation-title" data-franklin-i18n="derivation_title">一个获许可的推导</h3>
+                        <p data-franklin-i18n="derivation_text">由 E(S,P) 与 E(M,~P) 可推出 E(S,M)：其矛盾式 O(S,M) 与两前提组成经确认的不一致三元组。这不是消去或约分。</p>
+                        <p class="franklin-source-line">LF-R5, LF-R8, LF-R9 — A-P1: Ladd 1883, pp. 40–41; A-P2: Ladd-Franklin 1912, pp. 647–649</p>
+                    </section>
+
+                    <aside class="franklin-limitation" data-source-ids="A-P1 A-P2 A-P3 A-P4" aria-labelledby="franklin-limitation-title">
+                        <h3 id="franklin-limitation-title" data-franklin-i18n="limitation_title">文献与范围限制</h3>
+                        <p data-franklin-i18n="limitation_text">本实现仅使用已核实的 1883 与 1912 规则。沈有乾 1927 年论文全文及 Ladd-Franklin 1928 年说明的未访问部分不提供任何程序规则；本工具也不是完整类代数、通用证明器或系统 D。</p>
+                    </aside>
+                </section>
+
+                <section id="franklin-explorer" class="franklin-explorer" aria-labelledby="franklin-explorer-title" hidden>
+                    <header class="franklin-explorer-header">
+                        <h2 id="franklin-explorer-title" data-franklin-i18n="explorer_title">Ladd-Franklin 技法工作台</h2>
+                        <p data-franklin-i18n="explorer_intro">选择例题或编辑三个关系式，再逐步查看规范化、论证转写、六项形式检验与独立的 255 模型核验。</p>
+                    </header>
+
+                    <div class="franklin-controls">
+                        <div class="franklin-control-grid">
+                            <label for="franklin-preset" data-franklin-i18n="preset_label">例题</label>
+                            <select id="franklin-preset">
+                                <option value="source-triad" data-franklin-i18n="preset_source">1883 规范三元组</option>
+                                <option value="barbara" data-franklin-i18n="preset_barbara">Barbara</option>
+                                <option value="baroco" data-franklin-i18n="preset_baroco">Baroco（原文 Baroko）</option>
+                                <option value="bocardo" data-franklin-i18n="preset_bocardo">Bocardo（原文 Bokardo）</option>
+                                <option value="invalid-middle" data-franklin-i18n="preset_invalid_middle">无效中项操作</option>
+                                <option value="existential-trap" data-franklin-i18n="preset_existential">存在预设陷阱</option>
+                                <option value="false-triad" data-franklin-i18n="preset_false_triad">貌似三元组但不成立</option>
+                                <option value="custom" data-franklin-i18n="preset_custom">自定义输入</option>
+                            </select>
+
+                            <label for="franklin-mode" data-franklin-i18n="mode_label">输入模式</label>
+                            <select id="franklin-mode">
+                                <option value="argument" data-franklin-i18n="mode_argument">两前提与结论</option>
+                                <option value="triad" data-franklin-i18n="mode_triad">三个关系式</option>
+                            </select>
+                        </div>
+
+                        <fieldset class="franklin-helper" data-source-ids="A-P1">
+                            <legend data-franklin-i18n="helper_title">八种文献支持形式生成器</legend>
+                            <p class="franklin-source-line">LF-R1 — A-P1: Ladd 1883, pp. 25–26</p>
+                            <div class="franklin-helper-grid">
+                                <label for="franklin-helper-form" data-franklin-i18n="helper_form">形式</label>
+                                <select id="franklin-helper-form">
+                                    <option value="NO_A_B" data-franklin-i18n="form_no">没有 A 是 B</option>
+                                    <option value="SOME_A_B" data-franklin-i18n="form_some">有些 A 是 B</option>
+                                    <option value="ALL_A_B" data-franklin-i18n="form_all">所有 A 都是 B</option>
+                                    <option value="SOME_A_NOT_B" data-franklin-i18n="form_some_not">有些 A 不是 B</option>
+                                    <option value="A_INCLUDES_ALL_B" data-franklin-i18n="form_includes">A 包含所有 B</option>
+                                    <option value="A_NOT_INCLUDE_ALL_B" data-franklin-i18n="form_not_includes">A 不包含所有 B</option>
+                                    <option value="NOTHING_BESIDES_A_B" data-franklin-i18n="form_nothing_besides">除 A、B 外别无他物</option>
+                                    <option value="SOMETHING_BESIDES_A_B" data-franklin-i18n="form_something_besides">除 A、B 外尚有他物</option>
+                                </select>
+
+                                <label for="franklin-helper-target" data-franklin-i18n="helper_target">写入位置</label>
+                                <select id="franklin-helper-target">
+                                    <option value="0">关系式 1</option>
+                                    <option value="1">关系式 2</option>
+                                    <option value="2">关系式 3</option>
+                                </select>
+
+                                <label for="franklin-helper-left" data-franklin-i18n="helper_left">A 项</label>
+                                <select id="franklin-helper-left">
+                                    <option value="S">S</option>
+                                    <option value="P">P</option>
+                                    <option value="M">M</option>
+                                </select>
+
+                                <label for="franklin-helper-right" data-franklin-i18n="helper_right">B 项</label>
+                                <select id="franklin-helper-right">
+                                    <option value="P">P</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                </select>
+
+                                <button id="franklin-helper-apply" class="franklin-button franklin-button-secondary" type="button" data-franklin-i18n="helper_apply">生成关系式</button>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="franklin-input-group" aria-describedby="franklin-form-error">
+                            <legend data-franklin-i18n="input_title">结构化输入</legend>
+                            <div class="franklin-editor-grid">
+                                <fieldset class="franklin-statement-editor" data-statement-index="0" aria-describedby="franklin-form-error">
+                                    <legend class="franklin-editor-legend">关系式 1</legend>
+                                    <label for="franklin-relation-0" data-franklin-i18n="relation_label">关系</label>
+                                    <select id="franklin-relation-0" data-field="relation">
+                                        <option value="EXCL" data-franklin-i18n="relation_excl">排除（上划楔号）</option>
+                                        <option value="OVERLAP" data-franklin-i18n="relation_overlap">不完全排除/重叠（普通楔号，非“或”）</option>
+                                    </select>
+                                    <div class="franklin-term-row">
+                                        <label for="franklin-left-term-0" data-franklin-i18n="left_term">左项</label>
+                                        <select id="franklin-left-term-0" data-field="left-term"><option>S</option><option>P</option><option>M</option></select>
+                                        <label class="franklin-check" for="franklin-left-negated-0"><input id="franklin-left-negated-0" data-field="left-negated" type="checkbox"> <span data-franklin-i18n="complement_left">左项取补集</span></label>
+                                    </div>
+                                    <div class="franklin-term-row">
+                                        <label for="franklin-right-term-0" data-franklin-i18n="right_term">右项</label>
+                                        <select id="franklin-right-term-0" data-field="right-term"><option>S</option><option>P</option><option>M</option></select>
+                                        <label class="franklin-check" for="franklin-right-negated-0"><input id="franklin-right-negated-0" data-field="right-negated" type="checkbox"> <span data-franklin-i18n="complement_right">右项取补集</span></label>
+                                    </div>
+                                </fieldset>
+
+                                <fieldset class="franklin-statement-editor" data-statement-index="1" aria-describedby="franklin-form-error">
+                                    <legend class="franklin-editor-legend">关系式 2</legend>
+                                    <label for="franklin-relation-1" data-franklin-i18n="relation_label">关系</label>
+                                    <select id="franklin-relation-1" data-field="relation">
+                                        <option value="EXCL" data-franklin-i18n="relation_excl">排除（上划楔号）</option>
+                                        <option value="OVERLAP" data-franklin-i18n="relation_overlap">不完全排除/重叠（普通楔号，非“或”）</option>
+                                    </select>
+                                    <div class="franklin-term-row">
+                                        <label for="franklin-left-term-1" data-franklin-i18n="left_term">左项</label>
+                                        <select id="franklin-left-term-1" data-field="left-term"><option>S</option><option>P</option><option>M</option></select>
+                                        <label class="franklin-check" for="franklin-left-negated-1"><input id="franklin-left-negated-1" data-field="left-negated" type="checkbox"> <span data-franklin-i18n="complement_left">左项取补集</span></label>
+                                    </div>
+                                    <div class="franklin-term-row">
+                                        <label for="franklin-right-term-1" data-franklin-i18n="right_term">右项</label>
+                                        <select id="franklin-right-term-1" data-field="right-term"><option>S</option><option>P</option><option>M</option></select>
+                                        <label class="franklin-check" for="franklin-right-negated-1"><input id="franklin-right-negated-1" data-field="right-negated" type="checkbox"> <span data-franklin-i18n="complement_right">右项取补集</span></label>
+                                    </div>
+                                </fieldset>
+
+                                <fieldset class="franklin-statement-editor" data-statement-index="2" aria-describedby="franklin-form-error">
+                                    <legend class="franklin-editor-legend">关系式 3</legend>
+                                    <label for="franklin-relation-2" data-franklin-i18n="relation_label">关系</label>
+                                    <select id="franklin-relation-2" data-field="relation">
+                                        <option value="EXCL" data-franklin-i18n="relation_excl">排除（上划楔号）</option>
+                                        <option value="OVERLAP" data-franklin-i18n="relation_overlap">不完全排除/重叠（普通楔号，非“或”）</option>
+                                    </select>
+                                    <div class="franklin-term-row">
+                                        <label for="franklin-left-term-2" data-franklin-i18n="left_term">左项</label>
+                                        <select id="franklin-left-term-2" data-field="left-term"><option>S</option><option>P</option><option>M</option></select>
+                                        <label class="franklin-check" for="franklin-left-negated-2"><input id="franklin-left-negated-2" data-field="left-negated" type="checkbox"> <span data-franklin-i18n="complement_left">左项取补集</span></label>
+                                    </div>
+                                    <div class="franklin-term-row">
+                                        <label for="franklin-right-term-2" data-franklin-i18n="right_term">右项</label>
+                                        <select id="franklin-right-term-2" data-field="right-term"><option>S</option><option>P</option><option>M</option></select>
+                                        <label class="franklin-check" for="franklin-right-negated-2"><input id="franklin-right-negated-2" data-field="right-negated" type="checkbox"> <span data-franklin-i18n="complement_right">右项取补集</span></label>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <p id="franklin-form-error" class="franklin-error" role="alert" hidden></p>
+                        </fieldset>
+
+                        <div id="franklin-target-wrap" class="franklin-target-control">
+                            <label for="franklin-target" data-franklin-i18n="target_label">三元组目标项</label>
+                            <select id="franklin-target">
+                                <option value="0" data-franklin-i18n="target_1">关系式 1</option>
+                                <option value="1" data-franklin-i18n="target_2">关系式 2</option>
+                                <option value="2" data-franklin-i18n="target_3">关系式 3</option>
+                            </select>
+                        </div>
+
+                        <div class="franklin-actions">
+                            <button id="franklin-analyze" class="franklin-button" type="button" data-franklin-i18n="analyze">开始逐步核验</button>
+                            <button id="franklin-reset" class="franklin-button franklin-button-secondary" type="button" data-franklin-i18n="reset">重置为 1883 规范三元组</button>
+                        </div>
+                    </div>
+
+                    <section class="franklin-preview" data-source-ids="A-P1 A-S1 A-S4" aria-labelledby="franklin-preview-title">
+                        <h3 id="franklin-preview-title" data-franklin-i18n="preview_title">四层规范化预览</h3>
+                        <div class="franklin-table-wrap" tabindex="0" role="region" aria-labelledby="franklin-preview-title">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col" data-franklin-i18n="role_header">角色</th>
+                                        <th scope="col" data-franklin-i18n="phrase_header">原始文献读法：文献支持语句</th>
+                                        <th scope="col" data-franklin-i18n="historical_header">历史转写</th>
+                                        <th scope="col" data-franklin-i18n="normalized_header">现代集合规范化：有符号规范式</th>
+                                        <th scope="col" data-franklin-i18n="set_header">现代集合条件</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="franklin-preview-body"></tbody>
+                            </table>
+                        </div>
+                        <p class="franklin-source-line">LF-R2, LF-R3 — A-P1: Ladd 1883, pp. 25–26; A-S1: Russinoff 1999; A-S4: Cook 2025</p>
+                    </section>
+
+                    <section class="franklin-process" aria-labelledby="franklin-steps-title">
+                        <h3 id="franklin-steps-title" data-franklin-i18n="steps_title">获许可步骤</h3>
+                        <ol id="franklin-step-list" class="franklin-step-list"></ol>
+                        <div class="franklin-step-navigation">
+                            <button id="franklin-previous" class="franklin-button franklin-button-secondary" type="button" data-franklin-i18n="previous">上一步</button>
+                            <button id="franklin-next" class="franklin-button" type="button" data-franklin-i18n="next">下一步</button>
+                            <button id="franklin-show-all" class="franklin-button franklin-button-secondary" type="button" data-franklin-i18n="show_all">显示全部步骤</button>
+                        </div>
+                    </section>
+
+                    <section class="franklin-result" aria-labelledby="franklin-result-title">
+                        <h3 id="franklin-result-title" data-franklin-i18n="result_title">最终诊断</h3>
+                        <p><strong id="franklin-result-code">—</strong></p>
+                        <p id="franklin-result-text"></p>
+                        <p id="franklin-result-detail" class="franklin-result-detail"></p>
+                    </section>
+                    <p id="franklin-status" class="franklin-visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+                </section>
             </div>
         </div>
 
@@ -103,6 +315,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="js/franklin-explorer.js"></script>
     <script src="js/research-1.js"></script>
 </body>
 </html>

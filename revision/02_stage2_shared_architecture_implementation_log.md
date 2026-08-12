@@ -223,6 +223,8 @@ Cross-page Chinese → English → Chinese persistence, `html.lang`, titles, acc
 
 The commands and results in this section through the implementation-time `git diff --check` entry describe the Stage 2 working tree while `HEAD` was `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`; they are not claims about a later committed branch range.
 
+The `<TEMP_DIR>` helper names below identify short-lived implementation-time aids. They are retained as historical provenance, not as fresh-clone commands or dependencies of the current Stage 4 closure; the reusable current checks are the repository scripts described in `revision/04_stage4_tang_jin_research_pages_implementation_log.md` §42.
+
 - Required-document/source inspection with `sed`, `rg`, `find`, `wc`, `git show`, and `sha256sum`.
 - JavaScript syntax used the explicit per-file loop:
 
@@ -231,12 +233,12 @@ The commands and results in this section through the implementation-time `git di
       node --check "$file"
   done
   ```
-- CSS delimiter/source validation: `node /tmp/stage2_css_check.js`.
-- HTML/local-reference validation: `python3 /tmp/stage2_structural_check.py`.
-- Translation/data validation: `node /tmp/stage2_translation_check.js`.
-- Static and trusted-string links: the structural checker plus `node /tmp/stage2_trusted_link_check.js`.
-- Content comparison: normalized visible-text `cmp` checks against `HEAD`, object extraction/canonical comparison, captured script SHA-256 checks, and `node /tmp/stage2_proof_hash.js`.
-- Behavior and route-state simulation: `node /tmp/stage2_behavior_check.js`.
+- CSS delimiter/source validation: `node <TEMP_DIR>/stage2_css_check.js`.
+- HTML/local-reference validation: `python3 <TEMP_DIR>/stage2_structural_check.py`.
+- Translation/data validation: `node <TEMP_DIR>/stage2_translation_check.js`.
+- Static and trusted-string links: the structural checker plus `node <TEMP_DIR>/stage2_trusted_link_check.js`.
+- Content comparison: normalized visible-text `cmp` checks against `HEAD`, object extraction/canonical comparison, captured script SHA-256 checks, and `node <TEMP_DIR>/stage2_proof_hash.js`.
+- Behavior and route-state simulation: `node <TEMP_DIR>/stage2_behavior_check.js`.
 - KaTeX source inspection with `rg`; normal renderer instrumentation, missing renderer, and throwing renderer were also exercised by the behavior harness.
 - Local delivery: `python3 -m http.server 8124`, a `curl` loop for the homepage, both research routes, CLF, all five scholar IDs, missing ID, and unknown ID, plus a separate encoded-unknown request.
 - Responsive/overflow source inspection with `rg` and unchanged `style.css` hash verification.

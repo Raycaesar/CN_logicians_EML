@@ -189,7 +189,7 @@ Material inspection and validation commands included:
 - Node translation-object scan for duplicate keys and Chinese/English key parity.
 - Node scholar-schema check for the exact five IDs, dense image/publication arrays, valid initial portrait source, and existing portrait paths.
 - Node proof extractor/count/hash check before and after Stage 1C.
-- `node /tmp/stage1_behavior_check.js` against the actual shared and page scripts using a lightweight DOM harness.
+- `node <TEMP_DIR>/stage1_behavior_check.js` against the actual shared and page scripts using a lightweight DOM harness.
 - Python standard-library `HTMLParser` structural check for tag integrity, duplicate IDs/attributes, button types, local assets, links/fragments, `_blank` relations, placeholder links, and inline handlers.
 - Python source-policy checks for reviewed scholarly markers/obsolete wording, accessibility contracts, internal/trusted-string links, and responsive/reduced-motion rules.
 - `file portraits/*/*`.
@@ -197,6 +197,8 @@ Material inspection and validation commands included:
 - `python3 -m http.server 8124 --bind 127.0.0.1`.
 - A `curl` route loop covering homepage, both research pages, `CLF.html`, all five scholar IDs, missing ID, and unknown ID.
 - Read-only Git commands: `git rev-parse HEAD`, `git log -1`, `git branch --show-current`, `git cat-file -t`, `git status --short`, `git diff --name-only`, `git diff --stat`, `git diff --numstat -- portraits`, and `git diff --check`. The implementation-time `git diff --check` used no ref or range arguments: it checked the unstaged working-tree diff against the index while local `HEAD` was `63baa257fc841332c7de158c989ccb6675ab4059`; it did not test a base-to-candidate range. The RA-01–RA-04 closure recheck likewise used `git diff --check` with no ref or range arguments, checking the unstaged closure diff against the index at candidate `HEAD` `8b505d46ae303fd34eb89a1104d7b1fa2d01a978`.
+
+The `<TEMP_DIR>` behavior-helper name above identifies an implementation-time aid that was not retained as repository infrastructure. It is historical evidence only, not a current fresh-clone command or a dependency of the Stage 4 closure checks.
 
 No package was installed.
 
