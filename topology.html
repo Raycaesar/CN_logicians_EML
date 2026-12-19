@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="From a diamond to closure algebra · Modal Logic History">从一个菱形到闭包代数 · 模态逻辑史</title>
+  <meta name="description" content="从沈有鼎的证明读到汤璪真和 McKinsey 的拓扑解释。 / Shen, Tang and McKinsey on the road to closure algebra.">
+  <meta property="og:title" content="从一个菱形到闭包代数 · 模态逻辑史">
+  <meta property="og:description" content="从沈有鼎的证明读到汤璪真和 McKinsey 的拓扑解释。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cn-logicians-eml.pages.dev/topology.html">
+  <link rel="canonical" href="https://cn-logicians-eml.pages.dev/topology.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/research.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="script.js"></script>
+  <script defer src="js/research-2.js"></script>
+  <script defer src="js/topology-explorer.js"></script>
+  <script defer src="js/topology.js"></script>
+</head>
+<body class="" id="top">
+  <a class="skip" href="#main-content"><span class="zh" lang="zh-Hans">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
+  <header class="mast"><div class="frame mast-inner">
+    <a class="wordmark" href="index.html"><img src="assets/mark.svg" alt="" width="38" height="38">
+      <span><span class="zh" lang="zh-Hans">模态逻辑史</span><span class="en" lang="en">Modal Logic History</span><small><span class="zh" lang="zh-Hans">MODAL LOGIC HISTORY</span><span class="en" lang="en">模态逻辑史</span></small></span>
+    </a>
+    <nav aria-label="主导航 / Navigation"><a href="index.html"><span class="zh" lang="zh-Hans">首页</span><span class="en" lang="en">Home</span></a><a href="scholar.html"><span class="zh" lang="zh-Hans">人物</span><span class="en" lang="en">People</span></a><a href="timeline.html"><span class="zh" lang="zh-Hans">年表</span><span class="en" lang="en">Timeline</span></a><a href="index.html#tools"><span class="zh" lang="zh-Hans">演示</span><span class="en" lang="en">Demos</span></a><a href="sources.html"><span class="zh" lang="zh-Hans">文献</span><span class="en" lang="en">Sources</span></a></nav>
+    <button id="lang-toggle" type="button" hidden><span class="zh" lang="zh-Hans">EN</span><span class="en" lang="en">中文</span></button>
+  </div></header>
+  <main class="frame" tabindex="-1" id="main-content">
+<header class="inside"><div class="kicker"><span class="zh" lang="zh-Hans">中国逻辑学家与早期模态逻辑</span>
+<span class="en" lang="en">Chinese Logicians and Early Modal Logic</span></div>
+<h1><span class="zh" lang="zh-Hans">从一个菱形到闭包代数</span>
+<span class="en" lang="en">From a diamond to closure algebra</span></h1><p>
+  <span class="zh" lang="zh-Hans">沈有鼎用一次替换去掉了重复的菱形。汤璪真的几何解释让同一个等式变得可见。</span>
+<span class="en" lang="en">Shen used replacement to remove a repeated diamond. Tang’s geometric interpretation makes the same identity visible.</span></p>
+</header><article class="single"><h2><span class="zh" lang="zh-Hans">同一个等式，两次出现</span>
+<span class="en" lang="en">One identity, two proofs</span></h2>
+<p>
+  <span class="zh" lang="zh-Hans">1941 年，McKinsey 研究 S2 与 S4 的判定问题。他用星号 * 表示矩阵中的可能运算。第 126 页定理 7 的第三步用到了我们在沈有鼎证明里读过的 C10·1。到下一页的定理 9，这个等式又直接给出闭包的幂等性。</span>
+<span class="en" lang="en">In 1941 McKinsey studied decision procedures for S2 and S4. He wrote * for possibility in a matrix. Step 3 of Theorem 7 on p. 126 uses C10·1, the identity we met in Shen’s proof. In Theorem 9 on the next page it gives idempotence directly.</span></p>
+<div class="table-wrap"><table><thead><tr><th scope="col"><span class="zh" lang="zh-Hans">依据</span>
+<span class="en" lang="en">Source</span></th><th scope="col"><span class="zh" lang="zh-Hans">公式</span>
+<span class="en" lang="en">Formula</span></th><th scope="col"><span class="zh" lang="zh-Hans">代数性质</span>
+<span class="en" lang="en">Algebraic law</span></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">18·4</th><td><span class="math">p ⥽ ◇p</span></td><td><span class="math">a ≤ *a</span></td></tr>
+<tr><th scope="row">19·82</th><td><span class="math">◇p ∨ ◇q = ◇(p ∨ q)</span></td><td><span class="math">*(a + b) = *a + *b</span></td></tr>
+<tr><th scope="row">Thm. 7</th><td><span class="math">p∼p = ◇(p∼p)</span></td><td><span class="math">*0 = 0</span></td></tr>
+<tr><th scope="row">C10·1</th><td><span class="math">◇◇p = ◇p</span></td><td><span class="math">**a = *a</span></td></tr>
+</tbody></table></div>
+<details id="mckinsey-proof"><summary><span class="zh" lang="zh-Hans">展开定理 7 的八步推导</span>
+<span class="en" lang="en">Expand the eight steps of Theorem 7</span></summary>
+<p>
+  <span class="zh" lang="zh-Hans">以下把矛盾式 p∼p 简记为 d，按 Lewis 的符号重排 McKinsey 的证明。</span>
+<span class="en" lang="en">Write d for the contradiction p∼p. We recast McKinsey’s argument in Lewis’s notation.</span></p>
+<div class="lab" id="theorem-7"><div class="lab-title"><div class="kicker"><span class="zh" lang="zh-Hans">动手试一试</span>
+<span class="en" lang="en">Try it</span></div>
+<h3><span class="zh" lang="zh-Hans">为什么空集的闭包还是空集？</span>
+<span class="en" lang="en">Why does the empty set stay empty?</span></h3>
+</div>
+<div id="proof-stepper-navigation" hidden>
+   <div class="row"><button type="button" id="proof-previous" ><span class="zh" lang="zh-Hans">上一步</span>
+<span class="en" lang="en">Back</span></button> <span id="proof-step-status" role="status" aria-live="polite"></span> <button type="button" id="proof-next" ><span class="zh" lang="zh-Hans">下一步</span>
+<span class="en" lang="en">Next</span></button></div>
+   <div class="track"><i></i></div>
+   </div>
+<ol id="proof-steps"><li id="proof-step-1"><h4 id="proof-step-1-title">01　<span class="zh" lang="zh-Hans">代入 19·75</span>
+<span class="en" lang="en">Instantiate 19·75</span></h4>
+<div class="display"><span class="math historic">∼◇∼∼◇d ⥽ (∼d ⥽ ∼◇d)</span><span class="math compact">∼◇∼∼◇d ⥽ (∼d ⥽ ∼◇d)</span></div>
+<p>
+  <span class="zh" lang="zh-Hans">将 19·75 的 p 取为 ∼◇d，q 取为 ∼d。</span>
+<span class="en" lang="en">Set p to ∼◇d and q to ∼d in 19·75.</span></p>
+</li>
+<li id="proof-step-2"><h4 id="proof-step-2-title">02　<span class="zh" lang="zh-Hans">消去双重否定</span>
+<span class="en" lang="en">Cancel double negation</span></h4>
+<div class="display"><span class="math historic">∼◇◇d ⥽ (∼d ⥽ ∼◇d)</span><span class="math compact">∼◇◇d ⥽ (∼d ⥽ ∼◇d)</span></div>
+<p>
+  <span class="zh" lang="zh-Hans">用 12·3 替换左边两个相邻的否定号。</span>
+<span class="en" lang="en">Use 12·3 on the two adjacent negations.</span></p>
+</li>
+<li id="proof-step-3"><h4 id="proof-step-3-title">03　<span class="zh" lang="zh-Hans">再遇 C10·1</span>
+<span class="en" lang="en">Use C10·1</span></h4>
+<div class="display"><span class="math historic">∼◇d ⥽ (∼d ⥽ ∼◇d)</span><span class="math compact">∼◇d ⥽ (∼d ⥽ ∼◇d)</span></div>
+<p>
+  <span class="zh" lang="zh-Hans">在否定号内用 ◇d 换掉 ◇◇d。</span>
+<span class="en" lang="en">Replace ◇◇d by ◇d under negation.</span></p>
+</li>
+<li id="proof-step-4"><h4 id="proof-step-4-title">04　<span class="zh" lang="zh-Hans">矛盾不可能</span>
+<span class="en" lang="en">Contradiction is impossible</span></h4>
+<div class="display"><span class="math historic">∼◇d</span><span class="math compact">∼◇d</span></div>
+<p>
+  <span class="zh" lang="zh-Hans">这是 18·8，记得 d 表示 p∼p。</span>
+<span class="en" lang="en">This is 18·8, with d standing for p∼p.</span></p>
+</li>
+<li id="proof-step-5"><h4 id="proof-step-5-title">05　<span class="zh" lang="zh-Hans">严格分离</span>
+<span class="en" lang="en">Detach</span></h4>
+<div class="display"><span class="math historic">∼d ⥽ ∼◇d</span><span class="math compact">∼d ⥽ ∼◇d</span></div>
+<p>
+  <span class="zh" lang="zh-Hans">由第三、四步得到后件。</span>
+<span class="en" lang="en">Use steps 3 and 4 to detach the consequent.</span></p>
+</li>
+<li id="proof-step-6"><h4 id="proof-step-6-title">06　<span class="zh" lang="zh-Hans">逆否换位</span>
+<span class="en" lang="en">Contrapose</span></h4>
+<div class="display"><span class="math historic">◇d ⥽ d</span><span class="math compact">◇d ⥽ d</span></div>
+<p>
+  <span class="zh" lang="zh-Hans">用 12·44 与双重否定。</span>
+<span class="en" lang="en">Use 12·44 and double negation.</span></p>
+</li>
+<li id="proof-step-7"><h4 id="proof-step-7-title">07　<span class="zh" lang="zh-Hans">补上反向</span>
+<span class="en" lang="en">Get the converse</span></h4>
+<div class="display"><span class="math historic">d ⥽ ◇d</span><span class="math compact">d ⥽ ◇d</span></div>
+<p>
+  <span class="zh" lang="zh-Hans">把 d 代入 18·4。</span>
+<span class="en" lang="en">Apply 18·4 to d.</span></p>
+</li>
+<li id="proof-step-8"><h4 id="proof-step-8-title">08　<span class="zh" lang="zh-Hans">合并两式</span>
+<span class="en" lang="en">Combine the directions</span></h4>
+<div class="display"><span class="math historic">d = ◇d</span><span class="math compact">d = ◇d</span></div>
+<p>
+  <span class="zh" lang="zh-Hans">两方向合起来得到严格等价。在代数中，这就是 *0 = 0。</span>
+<span class="en" lang="en">The two directions give strict equivalence, hence *0 = 0 in the algebra.</span></p>
+</li>
+</ol>
+<div class="row" id="step-actions" hidden><button type="button" id="proof-reset" ><span class="zh" lang="zh-Hans">从头开始</span>
+<span class="en" lang="en">Restart</span></button><button type="button" id="proof-show-all" aria-pressed="false"><span class="zh" lang="zh-Hans">显示全部</span>
+<span class="en" lang="en">Show all</span></button></div>
+</div>
+
+</details>
+<p>
+  <span class="zh" lang="zh-Hans">1944 年，McKinsey 与 Tarski 系统研究闭包代数。1948 年，他们以闭包代数刻画 S4，又以每个闭元都是开元的闭包代数刻画 S5。有限空间正好给出可以手算的例子。</span>
+<span class="en" lang="en">McKinsey and Tarski studied closure algebras systematically in 1944. In 1948 they characterized S4 by closure algebras and S5 by the ones in which every closed element is open. Finite spaces give examples small enough to calculate by hand.</span></p>
+<h2><span class="zh" lang="zh-Hans">在两个点上读一个公式</span>
+<span class="en" lang="en">Read a formula on two points</span></h2>
+<p>
+  <span class="zh" lang="zh-Hans">取 X = {a, b}，开集只有 ∅、{b} 和 X。令 p 只在 a 为真。{a} 已经是闭集，内部却是空集。于是 ◇p 在 a 为真，□◇p 在 a 为假。下面的程序用现代记号，□ 取内部，◇ 取闭包，→ 是真值蕴涵。</span>
+<span class="en" lang="en">Let X = {a, b} with open sets ∅, {b} and X. Let p hold just at a. The set {a} is closed but its interior is empty. At a, ◇p is true while □◇p is false. In this modern exercise □ takes interior, ◇ takes closure, and → is material implication.</span></p>
+<div class="lab" id="topology-explorer"><div class="lab-title"><div class="kicker"><span class="zh" lang="zh-Hans">动手试一试</span>
+<span class="en" lang="en">Try it</span></div>
+<h3><span class="zh" lang="zh-Hans">改一个点，真集怎样变化？</span>
+<span class="en" lang="en">Change one point and compare truth sets</span></h3>
+</div>
+<div class="enhance" hidden><label><span class="zh" lang="zh-Hans">空间</span>
+<span class="en" lang="en">Space</span><select id="example">
+    <option value="SIERPINSKI-2" data-zh="谢尔宾斯基空间 · 2 点" data-en="Sierpiński space · 2 points">谢尔宾斯基空间 · 2 点</option>
+    <option value="DISCRETE-2" data-zh="离散空间 · 2 点" data-en="Discrete · 2 points">离散空间 · 2 点</option>
+    <option value="INDISCRETE-2" data-zh="平凡拓扑 · 2 点" data-en="Indiscrete · 2 points">平凡拓扑 · 2 点</option>
+    <option value="NONTRIVIAL-3" data-zh="三点空间" data-en="Three points">三点空间</option></select></label><p class="math" id="opens"></p>
+<div class="chips" id="val-p"></div>
+<div class="choices"><button type="button" data-formula="□p → □□p">4　□p → □□p</button><button type="button" data-formula="p → □◇p">B　p → □◇p</button><button type="button" data-formula="◇p → □◇p">5　◇p → □◇p</button></div>
+<label for="formula"><span class="zh" lang="zh-Hans">公式</span>
+<span class="en" lang="en">Formula</span></label><input type="text" class="math" id="formula" value="◇p → □◇p" autocomplete="off" spellcheck="false" maxlength="320"><details id="edit-space"><summary><span class="zh" lang="zh-Hans">自选开集与赋值</span>
+<span class="en" lang="en">Edit open sets and valuations</span></summary>
+<label><span class="zh" lang="zh-Hans">点数</span>
+<span class="en" lang="en">Points</span><select id="size">
+    <option value="1" data-zh="1" data-en="1">1</option>
+    <option value="2" data-zh="2" data-en="2">2</option>
+    <option value="3" data-zh="3" data-en="3">3</option>
+    <option value="4" data-zh="4" data-en="4">4</option>
+    <option value="5" data-zh="5" data-en="5">5</option></select></label><fieldset><legend><span class="zh" lang="zh-Hans">勾选开集</span>
+<span class="en" lang="en">Select open sets</span></legend><div id="open-family" class="chips"></div>
+</fieldset>
+<div class="chips" id="val-q"></div>
+<div class="chips" id="val-r"></div>
+<p>
+  <span class="zh" lang="zh-Hans">输入 p、q、r 与括号。!、&amp;、|、-&gt;、[]、&lt;&gt; 分别表示 ¬、∧、∨、→、□、◇。</span>
+<span class="en" lang="en">Use p, q, r and parentheses. Enter !, &amp;, |, -&gt;, [] and &lt;&gt; for ¬, ∧, ∨, →, □ and ◇.</span></p>
+
+</details>
+<div class="row"><label><span class="zh" lang="zh-Hans">观察点</span>
+<span class="en" lang="en">Point</span><select id="point"></select></label><button type="button" id="start-over" ><span class="zh" lang="zh-Hans">重置</span>
+<span class="en" lang="en">Reset</span></button></div>
+<div class="result" id="eval" role="status"></div>
+<div id="subformulas"></div>
+<button type="button" id="check-all" ><span class="zh" lang="zh-Hans">检查这一空间的所有赋值</span>
+<span class="en" lang="en">Check every valuation on this space</span></button><p role="status" id="all-result"></p>
+</div>
+<p>
+  <span class="zh" lang="zh-Hans">把 p 的真集从 {a} 换为 {b}。现在 ◇p 的真集是 X，□◇p 也在整个空间为真。同一空间能出现两种结果，因为赋值变了。</span>
+<span class="en" lang="en">Change the truth set of p from {a} to {b}. Now ◇p holds throughout X and so does □◇p. The space is unchanged. Only the valuation differs.</span></p>
+</div>
+<a href="research-3.html#algebra" class="text-link"><span class="zh" lang="zh-Hans">比较汤璪真的两条公设</span>
+<span class="en" lang="en">Compare Tang’s two postulates</span> <span aria-hidden="true">→</span></a><h2><span class="zh" lang="zh-Hans">相关文献</span>
+<span class="en" lang="en">Sources</span></h2>
+<ul class="sources"><li id="ref-tang-1938"><time>1938</time><div>Tang Tsao-Chen · 汤璪真<br><a href="https://doi.org/10.1090/S0002-9904-1938-06860-7" target="_blank" rel="noopener noreferrer">Algebraic Postulates and a Geometric Interpretation for the Lewis Calculus of Strict Implication ↗</a><small>Bulletin of the American Mathematical Society 44, 737–744</small></div>
+</li>
+<li id="ref-mckinsey-1941"><time>1941</time><div>J. C. C. McKinsey<br><a href="https://doi.org/10.2307/2267105" target="_blank" rel="noopener noreferrer">A Solution of the Decision Problem for the Lewis Systems S2 and S4, with an Application to Topology ↗</a><small>Journal of Symbolic Logic 6, 117–134 · 126–129</small></div>
+</li>
+<li id="ref-mckinsey-1944"><time>1944</time><div>J. C. C. McKinsey &amp; Alfred Tarski<br><a href="https://doi.org/10.2307/1969080" target="_blank" rel="noopener noreferrer">The Algebra of Topology ↗</a><small>Annals of Mathematics 45, 141–191 · Thm. 5.10</small></div>
+</li>
+<li id="ref-mt48"><time>1948</time><div>J. C. C. McKinsey &amp; Alfred Tarski<br><a href="https://doi.org/10.2307/2268135" target="_blank" rel="noopener noreferrer">Some Theorems about the Sentential Calculi of Lewis and Heyting ↗</a><small>Journal of Symbolic Logic 13, 1–15 · Thms. 1.4, 3.7</small></div>
+</li>
+</ul><a href="sources.html" class="text-link"><span class="zh" lang="zh-Hans">查阅全部文献</span>
+<span class="en" lang="en">All sources</span> <span aria-hidden="true">→</span></a></article>
+  </main>
+  <footer><div class="frame end"><div><strong><span class="zh" lang="zh-Hans">中国逻辑学家与早期模态逻辑</span><span class="en" lang="en">Chinese Logicians and Early Modal Logic</span></strong>
+  <small><span class="zh" lang="zh-Hans">祝瑞 整理</span><span class="en" lang="en">Edited by Rui Zhu</span>　·　2026</small></div>
+  <div><a href="https://github.com/Raycaesar/CN_logicians_EML" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://github.com/Raycaesar/CN_logicians_EML/discussions/1" target="_blank" rel="noopener noreferrer"><a href="https://ray-logic-lab.pages.dev/"
+   target="_blank"
+   rel="noopener noreferrer">
+  <span class="zh" lang="zh-Hans">个人主页</span>
+  <span class="en" lang="en">Personal Website</span> ↗
+</a><span class="zh" lang="zh-Hans">讨论与勘误</span><span class="en" lang="en">Discussion</span> ↗</a> <a href="#top"><span class="zh" lang="zh-Hans">页首</span><span class="en" lang="en">Top</span> ↑</a></div></div></footer>
+</body>
+</html>

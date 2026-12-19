@@ -1,98 +1,180 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hans">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>早期中国逻辑学家与模态逻辑 | Early Chinese Logicians &amp; Modal Logic</title>
-    <meta name="description" content="本项目考察20世纪上半叶中国逻辑学家与现代模态逻辑形成期的关系，并区分有文献记录的历史事实、现代形式重构、解释性论题与仍待研究的问题。 / This project examines Chinese logicians in relation to the formative period of modern modal logic, distinguishing documented historical facts, modern formal reconstructions, interpretive theses, and open research questions.">
-    <link rel="canonical" href="https://raycaesar.github.io/CN_logicians_EML/">
-    <meta property="og:title" content="早期中国逻辑学家与模态逻辑 | Early Chinese Logicians &amp; Modal Logic">
-    <meta property="og:description" content="本项目考察20世纪上半叶中国逻辑学家与现代模态逻辑形成期的关系。 / This project examines Chinese logicians in relation to the formative period of modern modal logic.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://raycaesar.github.io/CN_logicians_EML/">
-    <meta property="og:site_name" content="Early Chinese Logicians &amp; Modal Logic">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="css/print.css" media="print">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Chinese Logicians and Early Modal Logic">中国逻辑学家与早期模态逻辑</title>
+  <meta name="description" content="从沈有乾、沈有鼎、金岳霖和汤璪真的论文与讲义读早期模态逻辑史。 / Early modal logic through the work of Eugene Shen, Shen Yuting, Jin Yuelin and Tang Tsao-Chen.">
+  <meta property="og:title" content="中国逻辑学家与早期模态逻辑">
+  <meta property="og:description" content="从沈有乾、沈有鼎、金岳霖和汤璪真的论文与讲义读早期模态逻辑史。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cn-logicians-eml.pages.dev/">
+  <link rel="canonical" href="https://cn-logicians-eml.pages.dev/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/research.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="script.js"></script>
+
 </head>
-<body class="home-page">
-    <a class="skip-link" href="#main-content"><span lang="zh-Hans">跳到主要内容</span><span aria-hidden="true"> / </span><span lang="en">Skip to main content</span></a>
+<body class="home" id="top">
+  <a class="skip" href="#main-content"><span class="zh" lang="zh-Hans">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
+  <header class="mast"><div class="frame mast-inner">
+    <a class="wordmark" href="index.html"><img src="assets/mark.svg" alt="" width="38" height="38">
+      <span><span class="zh" lang="zh-Hans">模态逻辑史</span><span class="en" lang="en">Modal Logic History</span><small><span class="zh" lang="zh-Hans">MODAL LOGIC HISTORY</span><span class="en" lang="en">模态逻辑史</span></small></span>
+    </a>
+    <nav aria-label="主导航 / Navigation"><a href="index.html" aria-current="page"><span class="zh" lang="zh-Hans">首页</span><span class="en" lang="en">Home</span></a><a href="scholar.html"><span class="zh" lang="zh-Hans">人物</span><span class="en" lang="en">People</span></a><a href="timeline.html"><span class="zh" lang="zh-Hans">年表</span><span class="en" lang="en">Timeline</span></a><a href="index.html#tools"><span class="zh" lang="zh-Hans">演示</span><span class="en" lang="en">Demos</span></a><a href="sources.html"><span class="zh" lang="zh-Hans">文献</span><span class="en" lang="en">Sources</span></a></nav>
+    <button id="lang-toggle" type="button" hidden><span class="zh" lang="zh-Hans">EN</span><span class="en" lang="en">中文</span></button>
+  </div></header>
+  <main class="frame" tabindex="-1" id="main-content">
+<section class="hero" id="about">
+      <div class="hero-title">
+        <div class="kicker">1927 <i></i> 1938 <b> / </b> <span class="zh" lang="zh-Hans">四位学者</span>
+<span class="en" lang="en">Four scholars</span></div>
+        <h1><span class="zh" lang="zh-Hans">中国逻辑学家<br>与早期模态逻辑</span>
+<span class="en" lang="en">Chinese Logicians<br>and Early Modal Logic</span></h1>
+        <p>
+  <span class="zh" lang="zh-Hans">《符号逻辑》里的一条脚注，记下了沈有鼎的证明。六年后，汤璪真在一张平面上给出了“可能”的几何解释。</span>
+<span class="en" lang="en">A footnote in <i>Symbolic Logic</i> records Shen Yuting’s proof. Six years later, Tang Tsao-Chen gave possibility a geometric interpretation on the plane.</span></p>
 
-    <nav aria-label="Primary navigation / 主导航">
-        <div class="nav-container">
-            <a class="logo" href="index.html" aria-current="page">ModLogHistory</a>
-            <ul class="nav-links">
-                <li><a href="#about" data-i18n="nav_about">项目简介</a></li>
-                <li><a href="#research" data-i18n="nav_research">研究计划</a></li>
-                <li><a href="#team" data-i18n="nav_team">相关作者与研究者</a></li>
-                <li><a href="#publications" data-i18n="nav_publications">成果与资料</a></li>
-                <li><a href="https://github.com/Raycaesar/CN_logicians_EML/discussions/1" target="_blank" rel="noopener noreferrer" data-i18n="nav_forum">讨论区</a></li>
-            </ul>
-            <button id="lang-toggle" type="button" hidden aria-disabled="true">EN</button>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <h1 data-i18n="hero_title">中国学者在现代模态逻辑形成期的贡献</h1>
-        <p data-i18n="hero_subtitle">沈有乾、沈有鼎、汤璪真与金岳霖的跨国学术联系与逻辑学研究</p>
-    </header>
-
-    <main id="main-content" tabindex="-1">
-        <section id="about" class="content-section">
-            <h2 data-i18n="about_title">关于本项目</h2>
-            <p data-i18n="about_content">本项目考察20世纪上半叶中国逻辑学家与现代模态逻辑形成期的关系，并区分有文献记录的历史事实、现代形式重构、解释性论题与仍待研究的问题。</p>
-        </section>
-
-        <section id="research" class="content-section">
-            <h2 data-i18n="research_title">四大研究版块</h2>
-            <div class="grid-container">
-
-                <div class="card">
-    <h3 data-i18n="theme_1_title">1. <a href="scholar.html?id=shen-youqian">沈有乾</a> 对 <a href="scholar.html?id=ladd-franklin">Ladd-Franklin</a> 逻辑的1927年阐释</h3>
-    <p data-i18n="research_1">考察沈有乾1927年对 Ladd-Franklin 记号、命题形式、变换及反三段论归约的阐释；其与现代模态系统的关系仅作为待检验的重构问题。</p> <a href="research-1.html" class="read-more-btn" data-i18n="link_button_1">了解详细研究计划 →</a>
+        <div class="actions"><a href="research-2.html" class="primary"><span class="zh" lang="zh-Hans">从这条脚注读起</span>
+<span class="en" lang="en">Read the footnote</span> <span aria-hidden="true">→</span></a> <a href="timeline.html" class="text-link"><span class="zh" lang="zh-Hans">沿年表阅读</span>
+<span class="en" lang="en">Explore the timeline</span> <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="frieze"><a href="research-1.html" class="tile p1">
+          <div class="crop"><img width="414" height="521" src="portraits/shen-youqian/eugene1.jpg" alt="沈有乾 · Eugene Shen" loading="eager"></div>
+          <div class="tile-label"><span><span class="zh" lang="zh-Hans">沈有乾</span>
+<span class="en" lang="en">Eugene Shen</span></span><small>1927</small></div>
+        </a>
+<a href="research-2.html" class="tile p2">
+          <div class="crop"><img width="309" height="409" src="portraits/shen-yuting/shen2.png" alt="沈有鼎 · Shen Yuting" loading="eager"></div>
+          <div class="tile-label"><span><span class="zh" lang="zh-Hans">沈有鼎</span>
+<span class="en" lang="en">Shen Yuting</span></span><small>1932</small></div>
+        </a>
+<a href="research-4.html" class="tile p4">
+          <div class="crop"><img width="298" height="418" src="portraits/jin-yuelin/jin1.jpg" alt="金岳霖 · Jin Yuelin" loading="eager"></div>
+          <div class="tile-label"><span><span class="zh" lang="zh-Hans">金岳霖</span>
+<span class="en" lang="en">Jin Yuelin</span></span><small>1934</small></div>
+        </a>
+<a href="research-3.html" class="tile p3">
+          <div class="crop"><img width="568" height="720" src="portraits/tang-zaozhen/tang1.jpg" alt="汤璪真 · Tang Tsao-Chen" loading="eager"></div>
+          <div class="tile-label"><span><span class="zh" lang="zh-Hans">汤璪真</span>
+<span class="en" lang="en">Tang Tsao-Chen</span></span><small>1938</small></div>
+        </a>
 </div>
-
-
-<div class="card">
-    <h3 data-i18n="theme_2_title">2. <a href="scholar.html?id=shen-yuting">沈有鼎</a> 与 C10、C12、C11 的可推导关系</h3>
-    <p data-i18n="research_2">在 Lewis 系统 B 的范围内考察 C10 与 C12 推出 C11 的结果，并区分附录二对正向与反向可推导关系的不同署名。</p><a href="research-2.html" class="read-more-btn" data-i18n="link_button_1">了解详细研究计划 →</a>
+    </section>
+    <section class="band" id="research">
+      <div class="section-head"><h2><span class="zh" lang="zh-Hans">四篇专题</span>
+<span class="en" lang="en">Four essays</span></h2>
+<a href="scholar.html" class="text-link"><span class="zh" lang="zh-Hans">人物小传</span>
+<span class="en" lang="en">Biographies</span> <span aria-hidden="true">→</span></a></div>
+      <div class="essays"><a class="essay" href="research-2.html">
+        <time>1932</time><span class="by"><span class="zh" lang="zh-Hans">沈有鼎</span>
+<span class="en" lang="en">Shen Yuting</span></span>
+        <div><h3><span class="zh" lang="zh-Hans">一条脚注里的证明</span>
+<span class="en" lang="en">A proof in a footnote</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">沈有鼎证明，贝克尔用来构造十种模态的两条公设，已经足以把它们归成六种。</span>
+<span class="en" lang="en">Shen showed that the two postulates behind Becker’s ten modalities already reduce them to six.</span></p>
 </div>
-
-<div class="card">
-    <h3 data-i18n="theme_3_title">3. <a href="scholar.html?id=tang-zaozhen">汤璪真</a>（Tang Zaozhen；历史署名 Tang Tsao-Chen）的1938年解释</h3>
-    <p data-i18n="research_3">区分汤璪真1936年的严格蕴涵悖论研究与1938年的布尔代数/拓扑解释；现有材料不足以证明该解释恰好对 S2 完备。</p>
-    <a href="research-3.html" class="read-more-btn" data-i18n="link_button_1">了解详细研究计划 →</a>
+        <span aria-hidden="true" class="arr">↗</span>
+      </a>
+<a class="essay" href="research-3.html">
+        <time>1938</time><span class="by"><span class="zh" lang="zh-Hans">汤璪真</span>
+<span class="en" lang="en">Tang Tsao-Chen</span></span>
+        <div><h3><span class="zh" lang="zh-Hans">在平面上看见“可能”</span>
+<span class="en" lang="en">The geometry of possibility</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">汤璪真把命题看成点集。取一次闭包，得到“可能”。再取一次，会有什么变化？</span>
+<span class="en" lang="en">Tang read propositions as sets of points. Taking the closure gives possibility. What happens if we take it twice?</span></p>
 </div>
-
-<div class="card">
-    <h3 data-i18n="theme_4_title">4. <a href="scholar.html?id=jin-yuelin">金岳霖</a> 作为学术传播节点</h3>
-    <p data-i18n="research_4">依据现有文献考察金岳霖的制度性与知识传播作用；关于逻辑规范性、实在论和反心理主义的进一步判断标为解释性论题或研究问题。</p>
-    <a href="research-4.html" class="read-more-btn" data-i18n="link_button_1">了解详细研究计划 →</a>
+        <span aria-hidden="true" class="arr">↗</span>
+      </a>
+<a class="essay" href="research-4.html">
+        <time>1934</time><span class="by"><span class="zh" lang="zh-Hans">金岳霖</span>
+<span class="en" lang="en">Jin Yuelin</span></span>
+        <div><h3><span class="zh" lang="zh-Hans">两种逻辑系统能否互译？</span>
+<span class="en" lang="en">Can logical systems be translated?</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">金岳霖追问，比较两套系统时，是要逐个对照符号，还是要看它们表达的必然性？</span>
+<span class="en" lang="en">Jin asked whether translation depends on matching symbols or on the necessity that they express.</span></p>
 </div>
-            </div>
-        </section>
-
-        <!--section id="team" class="content-section">
-            <h2 data-i18n="team_title">相关作者与研究者</h2>
-            <ul class="team-list">
-                <li data-i18n="team_zhu">祝瑞 — 本站所列已接收论文与 AWPL 报告的作者。</li>
-                <li data-i18n="team_liu">刘新文 — 本站引用的金岳霖研究及《论“所以”》英译与讨论的作者之一。</li>
-            </ul>
-        </section-->
-
-        <section id="publications" class="content-section">
-            <h2 data-i18n="pub_title">学术成果与文献资料</h2>
-            <p data-i18n="pub_desc">公开发表的文章与开放获取的文献将在此更新。</p>
-            <ul>
-                <li>Zhu, R.: <i>Shen Yuting in Early Modal Logic: The Axiom Interdependence of S5</i> <span data-i18n="pub_status_accepted">[AWPL 已接收]</span></li>
-            </ul>
-        </section>
-    </main>
-
-    <footer>
-        <p data-i18n="footer_text">&copy; 2026 Project on Early Chinese Logicians &amp; Modal Logic. Hosted on GitHub Pages.</p>
-    </footer>
-
-    <script src="script.js"></script>
-    <script src="js/home.js"></script>
+        <span aria-hidden="true" class="arr">↗</span>
+      </a>
+<a class="essay" href="research-1.html">
+        <time>1927</time><span class="by"><span class="zh" lang="zh-Hans">沈有乾</span>
+<span class="en" lang="en">Eugene Shen</span></span>
+        <div><h3><span class="zh" lang="zh-Hans">把三段论倒过来读</span>
+<span class="en" lang="en">Reading a syllogism backwards</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">沈有乾把结论换成它的矛盾命题，让两条前提和一个结论变成三句不能同时为真的话。</span>
+<span class="en" lang="en">Eugene Shen replaces the conclusion with its contradictory, turning a syllogism into three statements that cannot all be true.</span></p>
+</div>
+        <span aria-hidden="true" class="arr">↗</span>
+      </a>
+</div>
+</section>
+<section class="band" id="tools"><div class="section-head"><h2><span class="zh" lang="zh-Hans">互动演示</span>
+<span class="en" lang="en">Interactive demonstrations</span></h2>
+</div>
+<div class="tool-list"><a href="research-2.html#proof" class="demo-link"><div class="specimen"><span class="math">◇◇p = ◇p</span><span aria-hidden="true">↗</span></div>
+<h3><span class="zh" lang="zh-Hans">沈有鼎的五步证明</span>
+<span class="en" lang="en">Shen’s proof in five steps</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">沿着原书的代入与替换，推出 C11。</span>
+<span class="en" lang="en">Derive C11 by substitution and replacement.</span></p>
+</a><a href="research-3.html#plane" class="demo-link"><div class="specimen"><span class="math">A → Cl A</span><span aria-hidden="true">↗</span></div>
+<h3><span class="zh" lang="zh-Hans">汤璪真的平面</span>
+<span class="en" lang="en">Tang’s plane</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">比较开圆盘、圆周和单点的内部与闭包。</span>
+<span class="en" lang="en">Compare a disc, a circle and a single point.</span></p>
+</a><a href="research-4.html#implication" class="demo-link"><div class="specimen"><span class="math">⊃　⥽</span><span aria-hidden="true">↗</span></div>
+<h3><span class="zh" lang="zh-Hans">两种蕴涵</span>
+<span class="en" lang="en">Two implications</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">固定眼前的真假，改变另一种可能的情形。</span>
+<span class="en" lang="en">Hold the actual facts fixed and vary a second case.</span></p>
+</a><a href="research-1.html#franklin-explorer" class="demo-link"><div class="specimen"><span class="math">S <span class="over">∨</span> P</span><span aria-hidden="true">↗</span></div>
+<h3><span class="zh" lang="zh-Hans">反三段论</span>
+<span class="en" lang="en">The antilogism</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">从三句话任选两句，看看能推出什么。</span>
+<span class="en" lang="en">Choose any two statements and read off the conclusion.</span></p>
+</a><a href="lewis.html#matrix" class="demo-link"><div class="specimen"><span class="math">1　2　3　4</span><span aria-hidden="true">↗</span></div>
+<h3><span class="zh" lang="zh-Hans">Lewis 的四值矩阵</span>
+<span class="en" lang="en">Lewis’s four-valued matrices</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">复算附录二的五组矩阵，寻找公设的反例。</span>
+<span class="en" lang="en">Recalculate all five matrices in Appendix II.</span></p>
+</a><a href="topology.html#topology-explorer" class="demo-link"><div class="specimen"><span class="math">□◇p</span><span aria-hidden="true">↗</span></div>
+<h3><span class="zh" lang="zh-Hans">有限拓扑</span>
+<span class="en" lang="en">Finite topologies</span></h3>
+<p>
+  <span class="zh" lang="zh-Hans">更换开集与赋值，逐式计算公式的真集。</span>
+<span class="en" lang="en">Change open sets and valuations to trace a formula.</span></p>
+</a></div>
+</section>
+<section class="band" id="publications"><div class="section-head"><h2><span class="zh" lang="zh-Hans">原著与研究</span>
+<span class="en" lang="en">Texts and studies</span></h2>
+<a href="sources.html" class="text-link"><span class="zh" lang="zh-Hans">全部文献</span>
+<span class="en" lang="en">All sources</span> <span aria-hidden="true">→</span></a></div>
+<span id="team" class="anchor"></span><ul class="sources"><li id="ref-lewis-1932"><time><span id="ref-lewis-1959" class="anchor"></span>1932</time><div>C. I. Lewis &amp; C. H. Langford<br><a href="https://www.filosoficas.unam.mx/~morado/Cursos/17Modal/LewisAppendix.pdf" target="_blank" rel="noopener noreferrer">Symbolic Logic · Appendix II ↗</a><small>The Structure of the System of Strict Implication · Dover 1959, 492–502</small></div>
+</li>
+<li id="ref-tang-1938"><time>1938</time><div>Tang Tsao-Chen · 汤璪真<br><a href="https://doi.org/10.1090/S0002-9904-1938-06860-7" target="_blank" rel="noopener noreferrer">Algebraic Postulates and a Geometric Interpretation for the Lewis Calculus of Strict Implication ↗</a><small>Bulletin of the American Mathematical Society 44, 737–744</small></div>
+</li>
+<li id="ref-awpl"><time>2026</time><div>Rui Zhu · 祝瑞<br><a href="https://logic.swu.edu.cn/awpl2026/Accepted_Papers.htm" target="_blank" rel="noopener noreferrer">Shen Yuting in Early Modal Logic: The Axiom Interdependence of S5 ↗</a><small>AWPL 2026 · 重庆 · Chongqing · <a href="https://slides-6xr.pages.dev/Shen_yuting_awpl" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-Hans">报告幻灯片</span>
+<span class="en" lang="en">Talk slides</span> ↗</a></small></div>
+</li>
+</ul></section>
+  </main>
+  <footer><div class="frame end"><div><strong><span class="zh" lang="zh-Hans">中国逻辑学家与早期模态逻辑</span><span class="en" lang="en">Chinese Logicians and Early Modal Logic</span></strong>
+  <small><span class="zh" lang="zh-Hans">祝瑞 整理</span><span class="en" lang="en">Edited by Rui Zhu</span>　·　2026</small></div>
+  <div><a href="https://github.com/Raycaesar/CN_logicians_EML" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://github.com/Raycaesar/CN_logicians_EML/discussions/1" target="_blank" rel="noopener noreferrer"><a href="https://ray-logic-lab.pages.dev/"
+   target="_blank"
+   rel="noopener noreferrer">
+  <span class="zh" lang="zh-Hans">个人主页</span>
+  <span class="en" lang="en">Personal Website</span> ↗
+</a><span class="zh" lang="zh-Hans">讨论与勘误</span><span class="en" lang="en">Discussion</span> ↗</a> <a href="#top"><span class="zh" lang="zh-Hans">页首</span><span class="en" lang="en">Top</span> ↑</a></div></div></footer>
 </body>
 </html>

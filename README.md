@@ -1,45 +1,29 @@
-# 早期中国逻辑学家与模态逻辑 (Early Chinese Logicians & Modal Logic)
+# 中国逻辑学家与早期模态逻辑
 
-[English](#english) | [中文](#chinese)
+[网站首页](https://cn-logicians-eml.pages.dev/) · [人物小传](scholar.html) · [年表](timeline.html) · [文献选读](sources.html)
 
----
+1932 年，Lewis 与 Langford 在《符号逻辑》附录二的脚注里，把第（14）项的证明归于沈有鼎。六年后，汤璪真在欧氏平面上给出了可能性与必然性的几何解释。本站从两项工作讲起，也介绍金岳霖对逻辑系统的比较，以及沈有乾对反三段论的阐释。
 
-<h2 id="chinese">中文简介</h2>
+| 专题 | 互动内容 |
+| --- | --- |
+| [沈有鼎](research-2.html) | 逐步推出 C11，观察十种模态怎样归为六种 |
+| [汤璪真](research-3.html) | 切换平面点集，比较两点与三点上的运算 |
+| [金岳霖](research-4.html) | 改变两个情形的赋值，比较真值蕴涵和严格蕴涵 |
+| [沈有乾](research-1.html) | 改变结论的位置，检验反三段论或寻找反例 |
+| [Lewis 的记号和矩阵](lewis.html) | 按《符号逻辑》附录二第 493–494 页的五组表复算公设 |
+| [有限拓扑](topology.html) | 改变开集与赋值，计算公式的真集 |
 
-本项目考察20世纪上半叶中国逻辑学家与现代模态逻辑形成期的关系，并区分有文献记录的历史事实、现代形式重构、解释性论题与开放问题。本仓库托管该静态网站的源代码。
+## 阅读与部署
 
-### 🌟 核心研究版块
-1. **沈有乾与 Ladd-Franklin**：考察1927年论文对记号、命题形式、变换与反三段论归约的阐释；与现代模态系统的关系是待检验的重构问题。
-2. **沈有鼎与 C10/C12/C11**：在 Lewis 的相关基础、尤其系统 B 中，C10 与 C12 推出 C11；附录二把这一方向归功于沈有鼎，并另行记录未署名于沈的反向可推导关系。
-3. **湯璪真 / 汤璪真（Tang Zaozhen；历史署名 Tang Tsao-Chen）**：区分1936年的严格蕴涵悖论研究与1938年的早期代数/几何或拓扑解释；现有材料不证明它恰好对 S2 完备。
-4. **金岳霖**：依据文献讨论其制度性与知识传播作用；关于逻辑规范性、实在论、反心理主义或建构主义的进一步判断保留为解释性论题或开放问题。
+打开 `index.html` 即可阅读。右上角可切换中英文。分享英文页面可在地址中加 `?lang=en`，例如 [Shen Yuting](https://cn-logicians-eml.pages.dev/research-2.html?lang=en)。原文和书目链接访问外部网站。
 
-### 🛠️ 技术栈与部署
-本网站采用纯前端技术（HTML5, CSS3, 原生 JavaScript）构建，无复杂编译依赖，旨在保证学术资料的长期可访问性与易维护性。
-* 网站托管于 [GitHub Pages](https://raycaesar.github.io/CN_logicians_EML/)。
-* 采用了轻量级的纯前端中英双语切换方案。
+将本目录内容放在静态站点根目录。保留 `assets/`、`css/`、`js/` 和 `portraits/` 的相对路径。无需安装依赖或执行构建命令。正文、引文与主要公式保存在 HTML 里，互动演示使用原生 JavaScript。
 
-### 📄 使用与授权状态
-* 本仓库目前没有 `LICENSE` 文件，也没有经审定的代码、文本或图像授权声明。
-* 在正式补充许可证与图像权利记录之前，请勿仅因材料可公开访问而推定其再利用许可。
+## Chinese Logicians and Early Modal Logic
 
----
+This bilingual site follows Shen Yuting’s proof of a dependence between Becker’s postulates, Tang Tsao-Chen’s geometric interpretation, Jin Yuelin’s comparison of logical systems and Eugene Shen’s exposition of the antilogism. Each essay pairs a historical source with an interactive example.
 
-<h2 id="english">English Introduction</h2>
+Open `index.html` or serve the directory as a static website. The essays, portraits, mathematical signs and demonstration code are local. Press **EN** to switch languages. The bibliography links to primary texts and publication records.
 
-This project examines Chinese logicians in relation to the formative period of modern modal logic, distinguishing documented historical facts, modern formal reconstructions, interpretive theses, and open questions. This repository contains the source for the static website.
+[讨论与勘误 · Discussion and corrections](https://github.com/Raycaesar/CN_logicians_EML/discussions/1)
 
-### 🌟 Core Research Themes
-1. **Eugene Shen & Ladd-Franklin**: Examining the 1927 paper's exposition of notation, proposition forms, transformations, and reduction to the antilogism; links to modern modal systems remain a reconstruction question.
-2. **Shen Yuting & C10/C12/C11**: Over the relevant Lewis base, especially System B, C10 and C12 derive C11. Appendix II credits Shen with that direction and separately records reverse derivability without attributing it to him.
-3. **Tang Zaozhen (湯璪真 / 汤璪真; historical byline Tang Tsao-Chen)**: Distinguishing the 1936 strict-implication paradox paper from the early algebraic/geometric or topological interpretation of 1938; the reviewed evidence does not establish exact completeness for S2.
-4. **Jin Yuelin**: Describing his documented institutional and intellectual role in transmission while retaining claims about logical normativity, realism, anti-psychologism, or constructivism as interpretive theses or open questions.
-
-### 🛠️ Tech Stack & Deployment
-The website is built with pure front-end technologies (HTML5, CSS3, Vanilla JavaScript) without complex dependencies, ensuring long-term accessibility and easy maintenance of academic resources.
-* Hosted on [GitHub Pages](https://raycaesar.github.io/CN_logicians_EML/).
-* Features a lightweight, front-end bilingual (EN/ZH) switching mechanism.
-
-### 📄 Use and Licensing Status
-* This repository currently has no `LICENSE` file and no reviewed licensing statement for its code, text, or images.
-* Until licenses and image-rights records are added, do not infer permission to reuse material solely because it is publicly accessible.

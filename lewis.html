@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Lewis’s notation and matrices · Modal Logic History">Lewis 记号与矩阵 · 模态逻辑史</title>
+  <meta name="description" content="严格蕴涵、S1 至 S5 与附录二的矩阵。 / Strict implication, S1–S5 and the matrices in Appendix II.">
+  <meta property="og:title" content="Lewis 记号与矩阵 · 模态逻辑史">
+  <meta property="og:description" content="严格蕴涵、S1 至 S5 与附录二的矩阵。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cn-logicians-eml.pages.dev/lewis.html">
+  <link rel="canonical" href="https://cn-logicians-eml.pages.dev/lewis.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/research.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="script.js"></script>
+  <script defer src="js/lewis.js"></script>
+</head>
+<body class="" id="top">
+  <a class="skip" href="#main-content"><span class="zh" lang="zh-Hans">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
+  <header class="mast"><div class="frame mast-inner">
+    <a class="wordmark" href="index.html"><img src="assets/mark.svg" alt="" width="38" height="38">
+      <span><span class="zh" lang="zh-Hans">模态逻辑史</span><span class="en" lang="en">Modal Logic History</span><small><span class="zh" lang="zh-Hans">MODAL LOGIC HISTORY</span><span class="en" lang="en">模态逻辑史</span></small></span>
+    </a>
+    <nav aria-label="主导航 / Navigation"><a href="index.html"><span class="zh" lang="zh-Hans">首页</span><span class="en" lang="en">Home</span></a><a href="scholar.html"><span class="zh" lang="zh-Hans">人物</span><span class="en" lang="en">People</span></a><a href="timeline.html"><span class="zh" lang="zh-Hans">年表</span><span class="en" lang="en">Timeline</span></a><a href="index.html#tools"><span class="zh" lang="zh-Hans">演示</span><span class="en" lang="en">Demos</span></a><a href="sources.html"><span class="zh" lang="zh-Hans">文献</span><span class="en" lang="en">Sources</span></a></nav>
+    <button id="lang-toggle" type="button" hidden><span class="zh" lang="zh-Hans">EN</span><span class="en" lang="en">中文</span></button>
+  </div></header>
+  <main class="frame" tabindex="-1" id="main-content">
+<header class="inside"><div class="kicker"><span class="zh" lang="zh-Hans">中国逻辑学家与早期模态逻辑</span>
+<span class="en" lang="en">Chinese Logicians and Early Modal Logic</span></div>
+<h1><span class="zh" lang="zh-Hans">怎样读 Lewis 的公式</span>
+<span class="en" lang="en">Reading Lewis’s formulas</span></h1><p>
+  <span class="zh" lang="zh-Hans">从严格蕴涵的记号读到五组四值矩阵。页码据《符号逻辑》1959 年 Dover 第二版附录二。</span>
+<span class="en" lang="en">A guide to strict implication and five four-valued matrices. Page numbers refer to Appendix II of the 1959 Dover edition of Symbolic Logic.</span></p>
+</header><article class="single"><h2><span class="zh" lang="zh-Hans">三个起点</span>
+<span class="en" lang="en">Three primitives</span></h2>
+<p>
+  <span class="zh" lang="zh-Hans">Lewis 把否定、合取和可能性作为起点。把 p 和 q 并排写作 pq，表示二者都真。把否定号 ∼ 放在可能号 ◇ 之前，就得到“不可能”。</span>
+<span class="en" lang="en">Lewis begins with negation, conjunction and possibility. Juxtaposition pq means that both hold. Placing ∼ before ◇ gives impossibility.</span></p>
+<div class="table-wrap"><table><thead><tr><th scope="col"><span class="zh" lang="zh-Hans">记号</span>
+<span class="en" lang="en">Sign</span></th><th scope="col"><span class="zh" lang="zh-Hans">展开</span>
+<span class="en" lang="en">Expansion</span></th><th scope="col"><span class="zh" lang="zh-Hans">读法</span>
+<span class="en" lang="en">Reading</span></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><span class="math">p ⊃ q</span></th><td><span class="math">∼(p∼q)</span></td><td><span class="zh" lang="zh-Hans">真值蕴涵</span>
+<span class="en" lang="en">Material implication</span></td></tr>
+<tr><th scope="row"><span class="math">p ⥽ q</span></th><td><span class="math">∼◇(p∼q)</span></td><td><span class="zh" lang="zh-Hans">严格蕴涵</span>
+<span class="en" lang="en">Strict implication</span></td></tr>
+<tr><th scope="row"><span class="math">p = q</span></th><td><span class="math">(p ⥽ q)(q ⥽ p)</span></td><td><span class="zh" lang="zh-Hans">严格等价</span>
+<span class="en" lang="en">Strict equivalence</span></td></tr>
+<tr><th scope="row"><span class="math">p ∨ q</span></th><td><span class="math">∼(∼p∼q)</span></td><td><span class="zh" lang="zh-Hans">析取</span>
+<span class="en" lang="en">Disjunction</span></td></tr>
+<tr><th scope="row"><span class="math">∼◇∼p</span></th><td><span class="math">∼(◇(∼p))</span></td><td><span class="zh" lang="zh-Hans">必然，今写 □p</span>
+<span class="en" lang="en">Necessity, now □p</span></td></tr>
+</tbody></table></div>
+<p>
+  <span class="zh" lang="zh-Hans">符号之间的点也可以充当括号。例见第 493 页 B6。先认出中心的一对冒号，再读左右两边。上排照原书，下排用括号标出范围。</span>
+<span class="en" lang="en">Dots can also mark scope. Look at B6 on p. 493. Find the pair of colons in the middle, then read the two sides. The first line follows the page, the second shows the grouping with parentheses.</span></p>
+<div class="proof-slip"><div class="formula-line"><span class="refcode">B6</span><span class="math">p ⥽ q . q ⥽ r : ⥽ : p ⥽ r</span></div>
+<div class="formula-line"><span class="refcode">B6</span><span class="math">(p ⥽ q)(q ⥽ r) ⥽ (p ⥽ r)</span></div>
+</div>
+<details id="postulates"><summary><span class="zh" lang="zh-Hans">第 493 页的 B1–B9</span>
+<span class="en" lang="en">B1–B9 on page 493</span></summary>
+<div class="table-wrap"><table><thead><tr><th scope="col">№</th><th scope="col"><span class="zh" lang="zh-Hans">公设</span>
+<span class="en" lang="en">Postulate</span></th><th scope="col"><span class="zh" lang="zh-Hans">读法</span>
+<span class="en" lang="en">Reading</span></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">B1</th><td><span class="math">pq . ⥽ . qp</span></td><td><span class="zh" lang="zh-Hans">交换</span>
+<span class="en" lang="en">Commutation</span></td></tr>
+<tr><th scope="row">B2</th><td><span class="math">pq . ⥽ . p</span></td><td><span class="zh" lang="zh-Hans">简化</span>
+<span class="en" lang="en">Simplification</span></td></tr>
+<tr><th scope="row">B3</th><td><span class="math">p . ⥽ . pp</span></td><td><span class="zh" lang="zh-Hans">重复</span>
+<span class="en" lang="en">Duplication</span></td></tr>
+<tr><th scope="row">B4</th><td><span class="math">(pq)r . ⥽ . p(qr)</span></td><td><span class="zh" lang="zh-Hans">结合</span>
+<span class="en" lang="en">Association</span></td></tr>
+<tr><th scope="row">B5</th><td><span class="math">p ⥽ ∼(∼p)</span></td><td><span class="zh" lang="zh-Hans">双重否定</span>
+<span class="en" lang="en">Double negation</span></td></tr>
+<tr><th scope="row">B6</th><td><span class="math">p ⥽ q . q ⥽ r : ⥽ : p ⥽ r</span></td><td><span class="zh" lang="zh-Hans">传递</span>
+<span class="en" lang="en">Transitivity</span></td></tr>
+<tr><th scope="row">B7</th><td><span class="math">p . p ⥽ q : ⥽ : q</span></td><td><span class="zh" lang="zh-Hans">严格分离</span>
+<span class="en" lang="en">Strict detachment</span></td></tr>
+<tr><th scope="row">B8</th><td><span class="math">◇(pq) ⥽ ◇p</span></td><td><span class="zh" lang="zh-Hans">可能性的投影</span>
+<span class="en" lang="en">Projection</span></td></tr>
+<tr><th scope="row">B9</th><td><span class="math">(∃ p, q) : ∼(p ⥽ q) . ∼(p ⥽ ∼q)</span></td><td><span class="zh" lang="zh-Hans">存在公设</span>
+<span class="en" lang="en">Existence postulate</span></td></tr>
+</tbody></table></div>
+<p>
+  <span class="zh" lang="zh-Hans">相应的推理操作包括一致代入 Sa、严格等价替换 Sb、合取引入 Ad 与严格分离 Smp。B9 单列存在要求。</span>
+<span class="en" lang="en">The rules include uniform substitution (Sa), replacement of strict equivalents (Sb), adjunction (Ad) and strict detachment (Smp). B9 states an existence condition.</span></p>
+
+</details>
+<h2><span class="zh" lang="zh-Hans">S1 到 S5</span>
+<span class="en" lang="en">From S1 to S5</span></h2>
+<p>
+  <span class="zh" lang="zh-Hans">Lewis 在附录二中并排写下两列公设。A 组来自对 1918 年系统的修订，B 组来自《符号逻辑》正文。下表按命题部分列出五套系统的基础。</span>
+<span class="en" lang="en">Appendix II sets two lists of postulates side by side. Set A revises the system of 1918. Set B comes from the main text of <i>Symbolic Logic</i>. Here are the propositional bases of the five systems.</span></p>
+<div class="table-wrap"><table><thead><tr><th scope="col"><span class="zh" lang="zh-Hans">系统</span>
+<span class="en" lang="en">System</span></th><th scope="col"><span class="zh" lang="zh-Hans">公设基础</span>
+<span class="en" lang="en">Basis</span></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">S1</th><td>B1–B7</td></tr>
+<tr><th scope="row">S2</th><td>B1–B7 + B8</td></tr>
+<tr><th scope="row">S3</th><td>A1–A8</td></tr>
+<tr><th scope="row">S4</th><td>B1–B7 + C10</td></tr>
+<tr><th scope="row">S5</th><td>B1–B7 + C11　<span class="zh" lang="zh-Hans">或</span>
+<span class="en" lang="en">or</span>　B1–B7 + C10 + C12</td></tr>
+</tbody></table></div>
+<p>
+  <span class="zh" lang="zh-Hans">S4 中已经能推出 A8 和 B8。沈有鼎的证明还告诉我们，从 S4 再添 C12 就到了 S5。</span>
+<span class="en" lang="en">A8 and B8 are derivable in S4. Shen’s proof shows why adding C12 to S4 gives S5.</span></p>
+<a href="research-2.html#proof" class="text-link"><span class="zh" lang="zh-Hans">回到第（14）项</span>
+<span class="en" lang="en">Return to item (14)</span> <span aria-hidden="true">→</span></a><section id="matrix"><h2><span class="zh" lang="zh-Hans">四个值，五组矩阵</span>
+<span class="en" lang="en">Four values, five matrices</span></h2>
+<p>
+  <span class="zh" lang="zh-Hans">第 493–494 页给出了五种解释。每组使用同一张合取表，同一个否定运算，只改动 ◇。以 1、2 为指定值。一条公设在这组矩阵中成立，要求它在每个赋值下都取指定值。</span>
+<span class="en" lang="en">The five interpretations on pp. 493–494 share conjunction and negation. Only ◇ varies. The designated values are 1 and 2. A postulate holds in a matrix if it is designated at every valuation.</span></p>
+<div class="formula-line"><span class="refcode">C10</span><span class="math">∼◇∼p ⥽ ∼◇∼∼◇∼p</span></div>
+<div class="formula-line"><span class="refcode">C11</span><span class="math">◇p ⥽ ∼◇∼◇p</span></div>
+<div class="formula-line"><span class="refcode">C12</span><span class="math">p ⥽ ∼◇∼◇p</span></div>
+<div class="lab" id="matrices"><div class="lab-title"><div class="kicker"><span class="zh" lang="zh-Hans">动手试一试</span>
+<span class="en" lang="en">Try it</span></div>
+<h3><span class="zh" lang="zh-Hans">用第二组试 p = 2</span>
+<span class="en" lang="en">Start with Group II and p = 2</span></h3>
+</div>
+<div class="enhance" hidden><div class="row"><label><span class="zh" lang="zh-Hans">矩阵组</span>
+<span class="en" lang="en">Group</span><select id="group">
+    <option value="II" data-zh="II" data-en="II">II</option>
+    <option value="I" data-zh="I" data-en="I">I</option>
+    <option value="III" data-zh="III" data-en="III">III</option>
+    <option value="IV" data-zh="IV" data-en="IV">IV</option>
+    <option value="V" data-zh="V" data-en="V">V</option></select></label><label><span class="zh" lang="zh-Hans">高亮一行</span>
+<span class="en" lang="en">Highlight</span><select id="matrix-p">
+    <option value="2" data-zh="p = 2" data-en="p = 2">p = 2</option>
+    <option value="1" data-zh="p = 1" data-en="p = 1">p = 1</option>
+    <option value="3" data-zh="p = 3" data-en="p = 3">p = 3</option>
+    <option value="4" data-zh="p = 4" data-en="p = 4">p = 4</option></select></label></div>
+<div id="matrix-table"></div>
+<div id="matrix-report" role="status"></div>
+<details><summary><span class="zh" lang="zh-Hans">展开这一行的计算</span>
+<span class="en" lang="en">Expand the highlighted row</span></summary>
+<div id="matrix-trace"></div>
+</details>
+</div>
+<p>
+  <span class="zh" lang="zh-Hans">第二组的 ◇ 依次取 1、2、1、4。代入 p = 2，C10、C11、C12 的值分别为 1、3、3。后两条取到非指定值。</span>
+<span class="en" lang="en">In Group II the possibility column reads 1, 2, 1, 4. With p = 2 the three postulates take values 1, 3, 3 respectively. The latter two fail.</span></p>
+</div>
+<details><summary><span class="zh" lang="zh-Hans">五组输入表</span>
+<span class="en" lang="en">The five input tables</span></summary>
+<div class="table-wrap"><table><thead><tr><th scope="col">p</th><th scope="col">∼p</th><th scope="col">◇ I</th><th scope="col">◇ II</th><th scope="col">◇ III</th><th scope="col">◇ IV</th><th scope="col">◇ V</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">1</th><td>4</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td></tr>
+<tr><th scope="row">2</th><td>3</td><td>1</td><td>2</td><td>1</td><td>2</td><td>2</td></tr>
+<tr><th scope="row">3</th><td>2</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td></tr>
+<tr><th scope="row">4</th><td>1</td><td>3</td><td>4</td><td>4</td><td>4</td><td>3</td></tr>
+</tbody></table></div>
+<p>
+  <span class="zh" lang="zh-Hans">合取表按 p 从 1 到 4 排列，列为 q。</span>
+<span class="en" lang="en">The product table has rows p and columns q, ordered from 1 through 4.</span></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">pq</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><th scope="row">2</th><td>2</td><td>2</td><td>4</td><td>4</td></tr>
+<tr><th scope="row">3</th><td>3</td><td>4</td><td>3</td><td>4</td></tr>
+<tr><th scope="row">4</th><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+</tbody></table></div>
+
+</details>
+<p>
+  <span class="zh" lang="zh-Hans">第二组满足 B1–B7 和 C10，所以它给出了 S4 推不出 C11、C12 的反例。比较第三组，留意只改动一个可能值会发生什么。</span>
+<span class="en" lang="en">Group II satisfies B1–B7 and C10. It is therefore a counterexample to deriving C11 or C12 in S4. Compare Group III and watch the effect of changing just one possibility value.</span></p>
+<details id="reading-note"><summary><span class="zh" lang="zh-Hans">校读札记 · 第 498 页的两个赋值</span>
+<span class="en" lang="en">Reading note · Two valuations on p. 498</span></summary>
+<p>
+  <span class="zh" lang="zh-Hans">按第 497 页左栏的蕴涵式，逐项查第 493 页。第（9）项列出第二组 p = 2、4 使 C11 失效。在 p = 4 时，◇4 = 4，∼◇∼4 = 4，因此 C11 取 4 ⥽ 4 = 1。取 p = 2 才得到反例 3。</span>
+<span class="en" lang="en">Using the implicational forms on p. 497 and the tables on p. 493, compare item (9), which lists 2 and 4 for C11 in Group II. At p = 4, ◇4 = 4 and ∼◇∼4 = 4. Hence C11 gives 4 ⥽ 4 = 1. The counterexample at 2 gives 3.</span></p>
+<p>
+  <span class="zh" lang="zh-Hans">第（8）项称第一组在 p = 3 时三式都失效。直接查表，C10 此时为 4 ⥽ 4 = 2，仍是指定值。改取 p = 1，三式的值就都是 4。两项独立性结论各自都有反例支持。</span>
+<span class="en" lang="en">Item (8) lists p = 3 for all three failures in Group I. Here C10 evaluates to 4 ⥽ 4 = 2, a designated value. With p = 1, all three yield 4. Both independence arguments retain their counterexamples.</span></p>
+<a href="https://www.filosoficas.unam.mx/~morado/Cursos/17Modal/LewisAppendix.pdf#page=7" class="inline" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-Hans">对读附录二第 498 页</span>
+<span class="en" lang="en">Compare Appendix II, p. 498</span> ↗</a>
+</details>
+</section>
+<h2><span class="zh" lang="zh-Hans">翻到原书</span>
+<span class="en" lang="en">Read the text</span></h2>
+<ul class="sources"><li id="ref-lewis-1932"><time><span id="ref-lewis-1959" class="anchor"></span>1932</time><div>C. I. Lewis &amp; C. H. Langford<br><a href="https://www.filosoficas.unam.mx/~morado/Cursos/17Modal/LewisAppendix.pdf" target="_blank" rel="noopener noreferrer">Symbolic Logic · Appendix II ↗</a><small>The Structure of the System of Strict Implication · Dover 1959, 492–502</small></div>
+</li>
+<li id="ref-lewis-1918"><time>1918</time><div>C. I. Lewis<br><a href="https://archive.org/details/asurveyofsymboli00lewiuoft" target="_blank" rel="noopener noreferrer">A Survey of Symbolic Logic ↗</a><small>University of California Press · Ch. V</small></div>
+</li>
+<li id="ref-becker-1930"><time>1930</time><div>Oskar Becker<br><a href="https://doi.org/10.1007/978-3-030-87548-0" target="_blank" rel="noopener noreferrer">Zur Logik der Modalitäten ↗</a><small>Jahrbuch für Philosophie und phänomenologische Forschung 11, 497–548 · 503, 510–517 · English edition 2022</small></div>
+</li>
+</ul><a href="sources.html" class="text-link"><span class="zh" lang="zh-Hans">查阅全部文献</span>
+<span class="en" lang="en">All sources</span> <span aria-hidden="true">→</span></a></article>
+  </main>
+  <footer><div class="frame end"><div><strong><span class="zh" lang="zh-Hans">中国逻辑学家与早期模态逻辑</span><span class="en" lang="en">Chinese Logicians and Early Modal Logic</span></strong>
+  <small><span class="zh" lang="zh-Hans">祝瑞 整理</span><span class="en" lang="en">Edited by Rui Zhu</span>　·　2026</small></div>
+  <div><a href="https://github.com/Raycaesar/CN_logicians_EML" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://github.com/Raycaesar/CN_logicians_EML/discussions/1" target="_blank" rel="noopener noreferrer"><a href="https://ray-logic-lab.pages.dev/"
+   target="_blank"
+   rel="noopener noreferrer">
+  <span class="zh" lang="zh-Hans">个人主页</span>
+  <span class="en" lang="en">Personal Website</span> ↗
+</a><span class="zh" lang="zh-Hans">讨论与勘误</span><span class="en" lang="en">Discussion</span> ↗</a> <a href="#top"><span class="zh" lang="zh-Hans">页首</span><span class="en" lang="en">Top</span> ↑</a></div></div></footer>
+</body>
+</html>

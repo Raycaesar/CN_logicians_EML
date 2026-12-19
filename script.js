@@ -1,305 +1,105 @@
-/* Shared language, accordion, and root-scoped mathematics utilities. */
-(function (global) {
-    'use strict';
+// The Chinese text and every formula are readable before any script runs.
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const key = 'cnlogic.language';
+  const title = document.querySelector('title');
+  title.dataset.zh = title.textContent;
+  const english = () => root.lang === 'en';
+  const pick = (zh, en) => (english() ? en : zh);
 
-    const LANGUAGE_STORAGE_KEY = 'cnlogic.language';
-    const MATH_OPTIONS = Object.freeze({
-        delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false },
-            { left: '\\(', right: '\\)', display: false },
-            { left: '\\[', right: '\\]', display: true }
-        ],
-        throwOnError: false,
-        strict: 'warn',
-        ignoredClasses: ['no-auto-render', 'math-pending']
+  function setLanguage(lang) {
+    root.lang = lang === 'en' ? 'en' : 'zh-Hans';
+    title.textContent = pick(title.dataset.zh, title.dataset.en);
+    document.querySelectorAll('[data-en-label]').forEach((el) => {
+      el.setAttribute('aria-label', pick(el.dataset.zhLabel, el.dataset.enLabel));
+    });
+    document.querySelectorAll('option[data-en]').forEach((el) => {
+      el.textContent = pick(el.dataset.zh, el.dataset.en);
+    });
+    // Keep language links portable, including when the site is opened from a folder.
+    if (location.protocol === 'file:' || params.has('lang')) {
+      document.querySelectorAll('a[href]').forEach((a) => {
+        const path = a.getAttribute('href');
+        if (!/^[\w-]+\.html(?:[?#]|$)/.test(path)) return;
+        const url = new URL(path, location.href);
+        url.searchParams.set('lang', pick('zh', 'en'));
+        a.setAttribute('href', path.split(/[?#]/)[0] + url.search + url.hash);
+      });
+    }
+    document.dispatchEvent(new Event('languagechange'));
+  }
+
+  const params = new URLSearchParams(location.search);
+  let start = params.get('lang');
+  try {
+    start ||= localStorage.getItem(key);
+  } catch {
+    /* storage is optional */
+  }
+  setLanguage(start);
+  window.HistorySite = { pick, english };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const swap = document.querySelector('#lang-toggle');
+    swap.hidden = false;
+    swap.onclick = () => {
+      const next = pick('en', 'zh');
+      setLanguage(next);
+      try {
+        localStorage.setItem(key, next);
+      } catch {
+        /* private browsing */
+      }
+      if (params.has('lang')) {
+        params.set('lang', next);
+        try {
+          history.replaceState(null, '', '?' + params + location.hash);
+        } catch {}
+      }
+    };
+    setLanguage(root.lang);
+    document.querySelectorAll('img').forEach((image) => {
+      const fail = () => image.classList.add('missing');
+      image.addEventListener('error', fail);
+      image.addEventListener('load', () => image.classList.remove('missing'));
+      if (image.complete && !image.naturalWidth) fail();
     });
 
-    function normaliseLanguage(value) {
-        return value === 'en' || value === 'zh' ? value : null;
+    function reveal() {
+      const target = document.getElementById(decodeURIComponentSafe(location.hash.slice(1)));
+      if (!target) return;
+      for (let el = target; el; el = el.parentElement) {
+        if (el.tagName === 'DETAILS') el.open = true;
+      }
+      requestAnimationFrame(() => target.scrollIntoView());
     }
-
-    function readStoredLanguage() {
-        try {
-            return normaliseLanguage(global.localStorage.getItem(LANGUAGE_STORAGE_KEY));
-        } catch (error) {
-            return null;
-        }
+    function decodeURIComponentSafe(s) {
+      try {
+        return decodeURIComponent(s);
+      } catch {
+        return '';
+      }
     }
+    window.addEventListener('hashchange', reveal);
+    reveal();
 
-    function saveLanguage(language) {
-        try {
-            global.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-        } catch (error) {
-            // Local storage can be disabled; the current page still remains usable.
-        }
-    }
-
-    function getRequestedLanguage() {
-        try {
-            return normaliseLanguage(new URLSearchParams(global.location.search).get('lang'));
-        } catch (error) {
-            return null;
-        }
-    }
-
-    function resolveLanguage() {
-        return getRequestedLanguage() || readStoredLanguage() || 'zh';
-    }
-
-    function setDocumentLanguage(language) {
-        document.documentElement.lang = language === 'en' ? 'en' : 'zh-Hans';
-    }
-
-    function updateLanguageControl(control, language) {
-        if (!control) {
-            return;
-        }
-
-        const isEnglish = language === 'en';
-        control.textContent = isEnglish ? '中文' : 'EN';
-        control.setAttribute('aria-pressed', String(isEnglish));
-        control.setAttribute(
-            'aria-label',
-            isEnglish
-                ? 'Current language: English. Switch to Chinese.'
-                : '当前语言：中文。切换为 English。'
-        );
-        control.dataset.language = language;
-    }
-
-    function setDocumentTitle(title) {
-        if (title) {
-            document.title = title;
-        }
-    }
-
-    /* Only use with reviewed, static source strings defined in this repository. */
-    function replaceTrustedHTML(root, html) {
-        if (!root) {
-            return;
-        }
-        root.innerHTML = html;
-        delete root.dataset.mathRendered;
-    }
-
-    function showMathFallbackNotice() {
-        const notice = document.getElementById('math-fallback');
-        if (notice) {
-            notice.hidden = false;
-        }
-    }
-
-    function renderMath(root) {
-        const target = root || document.body;
-        if (!target || target.dataset.mathRendered === 'true') {
-            return true;
-        }
-
-        if (typeof global.renderMathInElement !== 'function') {
-            showMathFallbackNotice();
-            return false;
-        }
-
-        try {
-            global.renderMathInElement(target, MATH_OPTIONS);
-            target.dataset.mathRendered = 'true';
-            return true;
-        } catch (error) {
-            console.warn('KaTeX rendering failed; raw TeX remains available.', error);
-            showMathFallbackNotice();
-            return false;
-        }
-    }
-
-    function applyTranslations(translations, language, options) {
-        const root = options && options.root ? options.root : document;
-        const htmlKeys = new Set((options && options.htmlKeys) || []);
-        const values = translations && translations[language] ? translations[language] : {};
-        const changed = [];
-
-        root.querySelectorAll('[data-i18n]').forEach((element) => {
-            const key = element.dataset.i18n;
-            if (!Object.prototype.hasOwnProperty.call(values, key)) {
-                return;
-            }
-
-            if (htmlKeys.has(key)) {
-                replaceTrustedHTML(element, values[key]);
-            } else {
-                element.textContent = values[key];
-                delete element.dataset.mathRendered;
-            }
-            changed.push(element);
+    const chapters = [...document.querySelectorAll('.chapter')];
+    if (chapters.length) {
+      const links = document.querySelectorAll('.toc a');
+      let last = -1;
+      function track() {
+        let current = 0;
+        chapters.forEach((el, i) => {
+          if (el.getBoundingClientRect().top < 160) current = i;
         });
-
-        return changed;
+        if (last === current) return;
+        if (last >= 0) links[last].removeAttribute('aria-current');
+        links[current].setAttribute('aria-current', 'location');
+        last = current;
+      }
+      window.addEventListener('scroll', track, { passive: true });
+      track();
     }
-
-    function revealEnhancement(root) {
-        if (!root) {
-            return false;
-        }
-
-        try {
-            root.hidden = false;
-            if (typeof root.removeAttribute === 'function') {
-                root.removeAttribute('hidden');
-            }
-            if (typeof root.disabled === 'boolean') {
-                root.disabled = false;
-                if (typeof root.removeAttribute === 'function') {
-                    root.removeAttribute('disabled');
-                }
-            }
-            if (
-                typeof root.getAttribute === 'function'
-                && root.getAttribute('aria-disabled') !== null
-            ) {
-                root.setAttribute('aria-disabled', 'false');
-            }
-            return true;
-        } catch (error) {
-            return false;
-        }
-    }
-
-    function restoreAccordionFallback(scope) {
-        if (!scope || typeof scope.querySelectorAll !== 'function') {
-            return;
-        }
-
-        scope.querySelectorAll('.accordion').forEach((button) => {
-            if (typeof button.disabled === 'boolean') {
-                button.disabled = true;
-            }
-            button.setAttribute('aria-disabled', 'true');
-            button.setAttribute('aria-expanded', 'true');
-            button.classList.remove('active');
-
-            const panel = button.nextElementSibling;
-            if (panel && panel.classList.contains('panel')) {
-                panel.hidden = false;
-            }
-        });
-    }
-
-    function initializeAccordions(root) {
-        const scope = root || document;
-        if (!scope || typeof scope.querySelectorAll !== 'function') {
-            return false;
-        }
-
-        const buttons = Array.from(scope.querySelectorAll('.accordion'));
-        if (buttons.length === 0) {
-            restoreAccordionFallback(scope);
-            return false;
-        }
-
-        const items = buttons.map((button) => {
-            const panel = button.nextElementSibling;
-            return { button, panel };
-        });
-
-        const hasRequiredRelationships = items.every(({ button, panel }) => (
-            button.tagName === 'BUTTON'
-            && panel
-            && panel.classList.contains('panel')
-            && button.id
-            && panel.id
-            && button.getAttribute('aria-controls') === panel.id
-        ));
-
-        if (!hasRequiredRelationships) {
-            restoreAccordionFallback(scope);
-            return false;
-        }
-
-        try {
-            items.forEach(({ button, panel }) => {
-                button.type = 'button';
-                panel.setAttribute('role', 'region');
-                panel.setAttribute('aria-labelledby', button.id);
-            });
-
-            items.forEach(({ button, panel }) => {
-                const setExpanded = (expanded) => {
-                    button.setAttribute('aria-expanded', String(expanded));
-                    button.classList.toggle('active', expanded);
-                    panel.hidden = !expanded;
-                };
-
-                button.addEventListener('click', () => {
-                    setExpanded(button.getAttribute('aria-expanded') !== 'true');
-                });
-            });
-
-            items.forEach(({ button, panel }) => {
-                button.setAttribute('aria-expanded', 'false');
-                button.classList.remove('active');
-                panel.hidden = true;
-                if (!revealEnhancement(button)) {
-                    throw new Error('Unable to enable an accordion control.');
-                }
-            });
-            return true;
-        } catch (error) {
-            restoreAccordionFallback(scope);
-            return false;
-        }
-    }
-
-    function initializeLanguage(options) {
-        const settings = options || {};
-        const control = settings.control || document.getElementById('lang-toggle');
-        let language = resolveLanguage();
-
-        const apply = (nextLanguage) => {
-            language = normaliseLanguage(nextLanguage) || 'zh';
-            setDocumentLanguage(language);
-            const changed = applyTranslations(settings.translations || {}, language, {
-                root: settings.root || document,
-                htmlKeys: settings.htmlKeys || []
-            });
-
-            if (typeof settings.onLanguageChange === 'function') {
-                settings.onLanguageChange(language, changed);
-            }
-
-            const title = typeof settings.titles === 'function'
-                ? settings.titles(language)
-                : settings.titles && settings.titles[language];
-            setDocumentTitle(title);
-            updateLanguageControl(control, language);
-            saveLanguage(language);
-            return language;
-        };
-
-        if (control) {
-            control.type = 'button';
-            control.addEventListener('click', () => {
-                apply(language === 'zh' ? 'en' : 'zh');
-            });
-        }
-
-        apply(language);
-
-        return Object.freeze({
-            getLanguage: () => language,
-            setLanguage: apply,
-            toggle: () => apply(language === 'zh' ? 'en' : 'zh')
-        });
-    }
-
-    const api = Object.freeze({
-        applyTranslations,
-        initializeAccordions,
-        initializeLanguage,
-        revealEnhancement,
-        renderMath,
-        replaceTrustedHTML,
-        setDocumentTitle
-    });
-    global.CNLogic = api;
-
-}(window));
+  });
+})();

@@ -1,324 +1,199 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hans">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>沈有乾与 Ladd-Franklin | 研究详情</title>
-    <meta name="description" content="Ladd-Franklin 的类代数、沈有乾1927年的阐释与现代重构问题 / Ladd-Franklin's class algebra, Eugene Shen's 1927 exposition, and a modern reconstruction question">
-    <link rel="canonical" href="https://raycaesar.github.io/CN_logicians_EML/research-1.html">
-    <meta property="og:title" content="研究版块 I：沈有乾与 Ladd-Franklin | Theme I: Eugene Shen &amp; Ladd-Franklin">
-    <meta property="og:description" content="Ladd-Franklin 的类代数、沈有乾1927年的阐释与现代重构问题 / Ladd-Franklin's class algebra, Eugene Shen's 1927 exposition, and a modern reconstruction question">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://raycaesar.github.io/CN_logicians_EML/research-1.html">
-    <meta property="og:site_name" content="Early Chinese Logicians &amp; Modal Logic">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="css/research.css">
-    <link rel="stylesheet" href="css/franklin-explorer.css">
-    <link rel="stylesheet" href="css/print.css" media="print">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Eugene Shen · Reading a syllogism backwards · Modal Logic History">沈有乾 · 把三段论倒过来读 · 模态逻辑史</title>
+  <meta name="description" content="沈有乾把结论换成它的矛盾命题，让两条前提和一个结论变成三句不能同时为真的话。 / Eugene Shen replaces the conclusion with its contradictory, turning a syllogism into three statements that cannot all be true.">
+  <meta property="og:title" content="沈有乾 · 把三段论倒过来读 · 模态逻辑史">
+  <meta property="og:description" content="沈有乾把结论换成它的矛盾命题，让两条前提和一个结论变成三句不能同时为真的话。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://cn-logicians-eml.pages.dev/research-1.html">
+  <link rel="canonical" href="https://cn-logicians-eml.pages.dev/research-1.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/research.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="script.js"></script>
+  <script defer src="js/franklin-explorer.js"></script>
+  <script defer src="js/research-1.js"></script>
 </head>
-<body class="research-page research-1-page">
-    <a class="skip-link" href="#theme1-content"><span lang="zh-Hans">跳到主要内容</span><span aria-hidden="true"> / </span><span lang="en">Skip to main content</span></a>
+<body class="story" id="top">
+  <a class="skip" href="#theme1-content"><span class="zh" lang="zh-Hans">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
+  <header class="mast"><div class="frame mast-inner">
+    <a class="wordmark" href="index.html"><img src="assets/mark.svg" alt="" width="38" height="38">
+      <span><span class="zh" lang="zh-Hans">模态逻辑史</span><span class="en" lang="en">Modal Logic History</span><small><span class="zh" lang="zh-Hans">MODAL LOGIC HISTORY</span><span class="en" lang="en">模态逻辑史</span></small></span>
+    </a>
+    <nav aria-label="主导航 / Navigation"><a href="index.html"><span class="zh" lang="zh-Hans">首页</span><span class="en" lang="en">Home</span></a><a href="scholar.html"><span class="zh" lang="zh-Hans">人物</span><span class="en" lang="en">People</span></a><a href="timeline.html"><span class="zh" lang="zh-Hans">年表</span><span class="en" lang="en">Timeline</span></a><a href="index.html#tools"><span class="zh" lang="zh-Hans">演示</span><span class="en" lang="en">Demos</span></a><a href="sources.html"><span class="zh" lang="zh-Hans">文献</span><span class="en" lang="en">Sources</span></a></nav>
+    <button id="lang-toggle" type="button" hidden><span class="zh" lang="zh-Hans">EN</span><span class="en" lang="en">中文</span></button>
+  </div></header>
+  <main class="frame" tabindex="-1" id="theme1-content">
+<header class="story-lead">
+      <div>
+        <div class="kicker"><a href="scholar.html?id=shen-youqian"><span class="zh" lang="zh-Hans">沈有乾</span>
+<span class="en" lang="en">Eugene Shen</span></a> <b> / </b> 1927 </div>
+        <h1><span class="zh" lang="zh-Hans">把三段论倒过来读</span>
+<span class="en" lang="en">Reading a syllogism backwards</span></h1>
+        <p>
+  <span class="zh" lang="zh-Hans">沈有乾把结论换成它的矛盾命题，让两条前提和一个结论变成三句不能同时为真的话。</span>
+<span class="en" lang="en">Eugene Shen replaces the conclusion with its contradictory, turning a syllogism into three statements that cannot all be true.</span></p>
 
-    <nav aria-label="Primary navigation / 主导航">
-        <div class="nav-container">
-            <a class="logo" href="index.html">ModLogHistory</a>
-            <ul class="nav-links">
-                <li><a href="index.html" data-i18n="nav_home">首页</a></li>
-                <li><a href="index.html#about" data-i18n="nav_about">项目简介</a></li>
-                <li><a href="index.html#research" aria-current="location" data-i18n="nav_research">研究计划</a></li>
-                <li><a href="research-3.html" data-i18n="nav_theme_3">版块 III</a></li>
-                <li><a href="research-4.html" data-i18n="nav_theme_4">版块 IV</a></li>
-                <li><a href="index.html#team" data-i18n="nav_team">研究团队</a></li>
-                <li><a href="index.html#publications" data-i18n="nav_publications">成果与资料</a></li>
-                <li><a href="https://github.com/Raycaesar/CN_logicians_EML/discussions/1" target="_blank" rel="noopener noreferrer" data-i18n="nav_forum">讨论区</a></li>
-            </ul>
-            <button id="lang-toggle" type="button" hidden aria-disabled="true">EN</button>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <h1 data-i18n="page_title">研究版块 I：沈有乾与 Ladd-Franklin</h1>
-        <p data-i18n="page_subtitle">Ladd-Franklin 的类代数、沈有乾1927年的阐释与现代重构问题</p>
+        <a href="scholar.html?id=shen-youqian" class="text-link"><span class="zh" lang="zh-Hans">沈有乾小传</span>
+<span class="en" lang="en">About Eugene Shen</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <a href="scholar.html?id=shen-youqian" class="portrait p1"><img width="414" height="521" src="portraits/shen-youqian/eugene1.jpg" alt="沈有乾 · Eugene Shen" loading="eager"></a>
     </header>
+    <div class="reading"><aside class="toc"><div><div class="kicker"><span class="zh" lang="zh-Hans">本页目录</span>
+<span class="en" lang="en">On this page</span></div>
+<a href="#whales"><small>01</small> <span class="zh" lang="zh-Hans">三句不能同时为真的话</span>
+<span class="en" lang="en">Three incompatible statements</span></a><a href="#wedge"><small>02</small> <span class="zh" lang="zh-Hans">横线画在哪里？</span>
+<span class="en" lang="en">Where does the bar go?</span></a><a href="#try"><small>03</small> <span class="zh" lang="zh-Hans">让结论换个位置</span>
+<span class="en" lang="en">Move the conclusion</span></a><a href="#references"><small>04</small> <span class="zh" lang="zh-Hans">文献选读</span>
+<span class="en" lang="en">Selected sources</span></a></div>
+</aside>
+    <article>
+      <section id="whales" class="chapter">
+        <span id="theme1-panel-1" class="anchor"></span><span id="theme1-accordion-1" class="anchor"></span>
+        <h2><small>01</small><span class="zh" lang="zh-Hans">三句不能同时为真的话</span>
+<span class="en" lang="en">Three incompatible statements</span></h2>
+        <p>
+  <span class="zh" lang="zh-Hans">“所有鲸都是哺乳动物。没有哺乳动物是鱼。所以，没有鲸是鱼。”把最后一句改成“有些鲸是鱼”，再把“所以”拿掉。现在，三句话中哪一句是结论？</span>
+<span class="en" lang="en">“All whales are mammals. No mammals are fish. So no whales are fish.” Change the last claim to “Some whales are fish” and remove “so”. Which of the three statements is now the conclusion?</span></p>
+<figure class="quote"><blockquote lang="zh-Hans"><span class="zh" lang="zh-Hans">所有鲸都是哺乳动物。<br>没有哺乳动物是鱼。<br>有些鲸是鱼。</span>
+<span class="en" lang="en">All whales are mammals.<br>No mammals are fish.<br>Some whales are fish.</span></blockquote><figcaption><span class="zh" lang="zh-Hans">反三段论的一个例子</span>
+<span class="en" lang="en">An example of an antilogism</span></figcaption></figure>
+<p>
+  <span class="zh" lang="zh-Hans">三句合起来有矛盾。假如有一头鲸是鱼，按第一句，它也是哺乳动物，恰好与第二句冲突。因而保留任意两句，就能推出剩下一句的矛盾命题。三段论里固定的结论位置由此变得可以移动。</span>
+<span class="en" lang="en">They cannot all hold. A whale that was a fish would also be a mammal by the first claim, contradicting the second. Any two statements imply the contradictory of the third. The position traditionally assigned to the conclusion can now move.</span></p>
+<p>
+  <span class="zh" lang="zh-Hans">1927 年，沈有乾以 Eugene Shen 署名，在《心灵》（<i>Mind</i>）发表七页短文。他在第 58 页用这种换位的眼光说明拉德-弗兰克林的反三段论，把分散的有效式归到一个公式之下。</span>
+<span class="en" lang="en">In a seven-page article published in <i>Mind</i> in 1927, Eugene Shen used this change in perspective to explain Ladd-Franklin’s antilogism. On p. 58 he shows how different valid moods can be read through a single formula.</span></p>
+<a href="https://doi.org/10.1093/mind/XXXVI.141.54" class="inline" target="_blank" rel="noopener noreferrer">Eugene Shen · Mind 36, 54–60 ↗</a>
+      </section>
+      <section id="wedge" class="chapter">
+        <span id="theme1-panel-2" class="anchor"></span><span id="theme1-accordion-2" class="anchor"></span>
+        <h2><small>02</small><span class="zh" lang="zh-Hans">横线画在哪里？</span>
+<span class="en" lang="en">Where does the bar go?</span></h2>
+        <p>
+  <span class="zh" lang="zh-Hans">1883 年，Christine Ladd 用两种楔号写类与类之间的关系。带横线的楔号表示两类相斥，普通楔号表示两类有共同成员。横线若放在字母上，就表示该类的补类。</span>
+<span class="en" lang="en">In 1883 Christine Ladd used two wedges to relate classes. The barred wedge means exclusion and the plain wedge asserts an overlap. A bar over a letter takes the complement of that class.</span></p>
+<div class="proof-slip"><div class="formula-line"><span class="refcode">01</span><span class="math">M <span class="over">∨</span> <span class="over">P</span></span>　<span class="zh" lang="zh-Hans">所有 M 都是 P</span>
+<span class="en" lang="en">All M are P</span></div>
+<div class="formula-line"><span class="refcode">02</span><span class="math">S <span class="over">∨</span> P</span>　<span class="zh" lang="zh-Hans">没有 S 是 P</span>
+<span class="en" lang="en">No S is P</span></div>
+<div class="formula-line"><span class="refcode">03</span><span class="math">S ∨ M</span>　<span class="zh" lang="zh-Hans">有些 S 是 M</span>
+<span class="en" lang="en">Some S are M</span></div>
+</div>
+<p>
+  <span class="zh" lang="zh-Hans">令 M 代表鲸，P 代表哺乳动物，S 代表鱼。第一式排除了“鲸而非哺乳动物”，第三式却给了我们一条同时属于 S 和 M 的鱼。沿着它的归属，就能读出前面的矛盾。</span>
+<span class="en" lang="en">Let M stand for whales, P for mammals and S for fish. Line 1 excludes whales that are not mammals. Line 3 supplies a member of both S and M. Following that member gives the contradiction above.</span></p>
+<details><summary><span class="zh" lang="zh-Hans">八种形式怎样排出来？</span>
+<span class="en" lang="en">Where do the eight forms come from?</span></summary>
+<p>
+  <span class="zh" lang="zh-Hans">两端的类都可以换成补类，共四种搭配。每种搭配都可以问“相斥”或“相交”，得到八式。</span>
+<span class="en" lang="en">Each class can be complemented, giving four pairs. Exclusion and overlap give two statements for each pair.</span></p>
+<div class="table-wrap"><table><thead><tr><th scope="col"><span class="zh" lang="zh-Hans">相斥</span>
+<span class="en" lang="en">Exclusion</span></th><th scope="col"><span class="zh" lang="zh-Hans">相交</span>
+<span class="en" lang="en">Overlap</span></th><th scope="col"><span class="zh" lang="zh-Hans">所考察的区域</span>
+<span class="en" lang="en">Region tested</span></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><span class="math">S <span class="over">∨</span> P</span></th><td><span class="math">S ∨ P</span></td><td><span class="math">S ∩ P</span></td></tr>
+<tr><th scope="row"><span class="math">S <span class="over">∨</span> <span class="over">P</span></span></th><td><span class="math">S ∨ <span class="over">P</span></span></td><td><span class="math">S ∩ <span class="over">P</span></span></td></tr>
+<tr><th scope="row"><span class="math"><span class="over">S</span> <span class="over">∨</span> P</span></th><td><span class="math"><span class="over">S</span> ∨ P</span></td><td><span class="math"><span class="over">S</span> ∩ P</span></td></tr>
+<tr><th scope="row"><span class="math"><span class="over">S</span> <span class="over">∨</span> <span class="over">P</span></span></th><td><span class="math"><span class="over">S</span> ∨ <span class="over">P</span></span></td><td><span class="math"><span class="over">S</span> ∩ <span class="over">P</span></span></td></tr>
+</tbody></table></div>
+<a href="research-4.html#eight" class="text-link"><span class="zh" lang="zh-Hans">对照金岳霖《逻辑》中的八句中文</span>
+<span class="en" lang="en">Compare the eight sentences in Jin’s Logic</span> <span aria-hidden="true">→</span></a>
+</details>
 
-    <main id="theme1-content" class="content-container" tabindex="-1">
-        
-        <button id="theme1-accordion-1" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme1-panel-1" data-i18n="acc_1">1. 研究背景：历史材料与现代重构</button>
-        <div id="theme1-panel-1" class="panel">
-            <p data-i18n="p_1_1">现代模态逻辑的常见历史叙述会讨论 <strong>C.I. Lewis</strong>、<strong>Hugh MacColl</strong> 等人。Roy Cook 对 Ladd-Franklin 逻辑的近期研究支持一种现代模态解读。</p>
-            <p data-i18n="p_1_2"><strong>研究假设：</strong>Cook 在Taller Feminist Approaches to Logic 2024 的演讲<a href="https://www.youtube.com/live/yDtQc8s-ARc?si=kCrOsdSbpiOI63l-"  target="_blank" rel="noopener noreferrer" class="ref-link">
-Taller Feminist Approaches to Logic 2024 的演讲</a>,
+      </section>
+      <section id="try" class="chapter">
+        <span id="theme1-panel-3" class="anchor"></span><span id="theme1-accordion-3" class="anchor"></span>
+        <h2><small>03</small><span class="zh" lang="zh-Hans">让结论换个位置</span>
+<span class="en" lang="en">Move the conclusion</span></h2>
+        <span id="franklin-tool" class="anchor"></span><span id="franklin-explorer-title" class="anchor"></span><div class="lab" id="franklin-explorer"><div class="lab-title"><div class="kicker"><span class="zh" lang="zh-Hans">动手试一试</span>
+<span class="en" lang="en">Try it</span></div>
+<h3><span class="zh" lang="zh-Hans">从任意两句推出第三句的反面</span>
+<span class="en" lang="en">Derive the contradictory of a third statement</span></h3>
+</div>
+<div class="enhance" hidden><label><span class="zh" lang="zh-Hans">选择例子</span>
+<span class="en" lang="en">Example</span><select id="franklin-preset">
+    <option value="source-triad" data-zh="鲸、哺乳动物和鱼" data-en="Whales, mammals and fish">鲸、哺乳动物和鱼</option>
+    <option value="barbara" data-zh="Barbara · 全称推理" data-en="Barbara · universal">Barbara · 全称推理</option>
+    <option value="baroco" data-zh="Baroco" data-en="Baroco">Baroco</option>
+    <option value="bocardo" data-zh="Bocardo" data-en="Bocardo">Bocardo</option>
+    <option value="invalid-middle" data-zh="反例 · 中项不周延" data-en="Counterexample · undistributed middle">反例 · 中项不周延</option>
+    <option value="existential-trap" data-zh="反例 · 空类" data-en="Counterexample · empty class">反例 · 空类</option>
+    <option value="false-triad" data-zh="可同时为真的三句" data-en="A consistent triple">可同时为真的三句</option></select></label><div id="franklin-preview"></div>
+<div id="franklin-result" class="result" aria-live="polite"></div>
+<details><summary><span class="zh" lang="zh-Hans">自己编辑三句话</span>
+<span class="en" lang="en">Edit all three statements</span></summary>
+<label><span class="zh" lang="zh-Hans">读作</span>
+<span class="en" lang="en">Read as</span><select id="franklin-mode">
+    <option value="triad" data-zh="三句话" data-en="Three statements">三句话</option>
+    <option value="argument" data-zh="两个前提和一个结论" data-en="Two premises and a conclusion">两个前提和一个结论</option></select></label><div id="franklin-editor"></div>
+<p>
+  <span class="zh" lang="zh-Hans">字母前的 ∼ 表示补类。相斥允许空类，相交要求至少有一个共同成员。每行选两个不同的字母。</span>
+<span class="en" lang="en">A prefixed ∼ selects a complement. Exclusion allows empty classes. Overlap requires a common member. Pick different letters in each row.</span></p>
 
-<a href="https://sites.google.com/view/unilog2025/k-speakers/roy-cook" target="_blank" rel="noopener noreferrer" class="ref-link">Unilog的2025 演讲</a>和 Cook 的<a href="#ref-cook-ajl" class="ref-link">论文</a>为重新考察 <a href="scholar.html?id=ladd-franklin" class="scholar-link">Christine Ladd-Franklin (CLF)</a> 的关系性、类代数系统提供了依据。它是否可重构为接近系统 D 的现代体系仍是待检验问题；要建立这种关系，必须给出明确的形式翻译并逐项比较原则。</p>
-        </div>
+</details>
+<details><summary><span class="zh" lang="zh-Hans">查看检验过程</span>
+<span class="en" lang="en">Inspect the test</span></summary>
+<div id="franklin-analysis"></div>
+<p>
+  <span class="zh" lang="zh-Hans">三个类将对象分成八种归属。程序检验这些归属的非空组合，最多 255 种。只要找到一个能使前提真而结论假的组合，就能给出反例。</span>
+<span class="en" lang="en">Three classes give eight membership types. The program tests nonempty sets of types, at most 255. A set making the premises true and the conclusion false supplies a counterexample.</span></p>
 
-        <button id="theme1-accordion-2" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme1-panel-2" data-i18n="acc_2">2. CLF 的逻辑：从 19 世纪符号到现代语言</button>
-        <div id="theme1-panel-2" class="panel">
-            <p data-i18n="p_2_1">以下面板给出保守的类代数解释。原体系是关系性的类代数，不应把面板中的有限现代类比当作完整的命题逻辑翻译。</p>
-            
-            <div id="franklin-tool">
-                <section class="widget-container franklin-static" aria-labelledby="franklin-static-title">
-                    <h2 id="franklin-static-title" data-franklin-i18n="static_title">Ladd-Franklin 技法：排除关系与不一致三元组</h2>
-                    <p data-franklin-i18n="static_purpose">本工具处理类项之间的排除与不完全排除，并检验三个类项是否符合 Ladd-Franklin 的不一致三元组形式。交互核验需要 JavaScript；下列说明始终可读。</p>
-
-                    <section class="franklin-source-card" data-source-ids="A-P1" aria-labelledby="franklin-signs-title">
-                        <p class="franklin-layer-label" data-franklin-i18n="original_label">原始文献读法</p>
-                        <h3 id="franklin-signs-title" data-franklin-i18n="signs_title">两个关系号</h3>
-                        <dl class="franklin-sign-list">
-                            <div>
-                                <dt><span data-franklin-spoken="exclusion" aria-label="A 上划楔号 B，排除关系">A ∨̅ B</span></dt>
-                                <dd data-franklin-i18n="excl_explanation">上划楔号表示排除：两个类没有共同成员。</dd>
-                            </div>
-                            <div>
-                                <dt><span data-franklin-spoken="overlap" aria-label="A 普通楔号 B，不完全排除或重叠关系">A ∨ B</span></dt>
-                                <dd data-franklin-i18n="overlap_explanation">普通楔号表示不完全排除或重叠：两个类有共同成员。它绝不是普通布尔析取“或”。</dd>
-                            </div>
-                        </dl>
-                        <p class="franklin-source-line">A-P1: Ladd 1883, pp. 25–26</p>
-                    </section>
-
-                    <section class="franklin-source-card" data-source-ids="A-P1" aria-labelledby="franklin-triad-title">
-                        <p class="franklin-layer-label" data-franklin-i18n="historical_label">历史转写</p>
-                        <h3 id="franklin-triad-title" data-franklin-i18n="triad_title">规范不一致三元组</h3>
-                        <p class="franklin-static-formula" data-franklin-spoken="triad" aria-label="S 上划楔号 P；M 上划楔号 P 的补集；S 普通楔号 M">S ∨̅ P；M ∨̅ P̅；S ∨ M</p>
-                        <p class="franklin-source-line">A-P1: Ladd 1883, pp. 39–41</p>
-                    </section>
-
-                    <section class="franklin-source-card" data-source-ids="A-P1 A-P2" aria-labelledby="franklin-derivation-title">
-                        <p class="franklin-layer-label" data-franklin-i18n="reconstruction_label">现代集合规范化 / 本站引导式重构</p>
-                        <h3 id="franklin-derivation-title" data-franklin-i18n="derivation_title">一个获许可的推导</h3>
-                        <p data-franklin-i18n="derivation_text">由 E(S,P) 与 E(M,~P) 可推出 E(S,M)：其矛盾式 O(S,M) 与两前提组成经确认的不一致三元组。这不是消去或约分。</p>
-                        <p class="franklin-source-line">LF-R5, LF-R8, LF-R9 — A-P1: Ladd 1883, pp. 40–41; A-P2: Ladd-Franklin 1912, pp. 647–649</p>
-                    </section>
-
-                    <aside class="franklin-limitation" data-source-ids="A-P1 A-P2 A-P3 A-P4" aria-labelledby="franklin-limitation-title">
-                        <h3 id="franklin-limitation-title" data-franklin-i18n="limitation_title">文献与范围限制</h3>
-                        <p data-franklin-i18n="limitation_text">本实现仅使用已核实的 1883 与 1912 规则。沈有乾 1927 年论文全文及 Ladd-Franklin 1928 年说明的未访问部分不提供任何程序规则；本工具也不是完整类代数、通用证明器或系统 D。</p>
-                    </aside>
-                </section>
-
-                <section id="franklin-explorer" class="franklin-explorer" aria-labelledby="franklin-explorer-title" hidden>
-                    <header class="franklin-explorer-header">
-                        <h2 id="franklin-explorer-title" data-franklin-i18n="explorer_title">Ladd-Franklin 技法工作台</h2>
-                        <p data-franklin-i18n="explorer_intro">选择例题或编辑三个关系式，再逐步查看规范化、论证转写、六项形式检验与独立的 255 模型核验。</p>
-                    </header>
-
-                    <div class="franklin-controls">
-                        <div class="franklin-control-grid">
-                            <label for="franklin-preset" data-franklin-i18n="preset_label">例题</label>
-                            <select id="franklin-preset">
-                                <option value="source-triad" data-franklin-i18n="preset_source">1883 规范三元组</option>
-                                <option value="barbara" data-franklin-i18n="preset_barbara">Barbara</option>
-                                <option value="baroco" data-franklin-i18n="preset_baroco">Baroco（原文 Baroko）</option>
-                                <option value="bocardo" data-franklin-i18n="preset_bocardo">Bocardo（原文 Bokardo）</option>
-                                <option value="invalid-middle" data-franklin-i18n="preset_invalid_middle">无效中项操作</option>
-                                <option value="existential-trap" data-franklin-i18n="preset_existential">存在预设陷阱</option>
-                                <option value="false-triad" data-franklin-i18n="preset_false_triad">貌似三元组但不成立</option>
-                                <option value="custom" data-franklin-i18n="preset_custom">自定义输入</option>
-                            </select>
-
-                            <label for="franklin-mode" data-franklin-i18n="mode_label">输入模式</label>
-                            <select id="franklin-mode">
-                                <option value="argument" data-franklin-i18n="mode_argument">两前提与结论</option>
-                                <option value="triad" data-franklin-i18n="mode_triad">三个关系式</option>
-                            </select>
-                        </div>
-
-                        <fieldset class="franklin-helper" data-source-ids="A-P1">
-                            <legend data-franklin-i18n="helper_title">八种文献支持形式生成器</legend>
-                            <p class="franklin-source-line">LF-R1 — A-P1: Ladd 1883, pp. 25–26</p>
-                            <div class="franklin-helper-grid">
-                                <label for="franklin-helper-form" data-franklin-i18n="helper_form">形式</label>
-                                <select id="franklin-helper-form">
-                                    <option value="NO_A_B" data-franklin-i18n="form_no">没有 A 是 B</option>
-                                    <option value="SOME_A_B" data-franklin-i18n="form_some">有些 A 是 B</option>
-                                    <option value="ALL_A_B" data-franklin-i18n="form_all">所有 A 都是 B</option>
-                                    <option value="SOME_A_NOT_B" data-franklin-i18n="form_some_not">有些 A 不是 B</option>
-                                    <option value="A_INCLUDES_ALL_B" data-franklin-i18n="form_includes">A 包含所有 B</option>
-                                    <option value="A_NOT_INCLUDE_ALL_B" data-franklin-i18n="form_not_includes">A 不包含所有 B</option>
-                                    <option value="NOTHING_BESIDES_A_B" data-franklin-i18n="form_nothing_besides">除 A、B 外别无他物</option>
-                                    <option value="SOMETHING_BESIDES_A_B" data-franklin-i18n="form_something_besides">除 A、B 外尚有他物</option>
-                                </select>
-
-                                <label for="franklin-helper-target" data-franklin-i18n="helper_target">写入位置</label>
-                                <select id="franklin-helper-target">
-                                    <option value="0">关系式 1</option>
-                                    <option value="1">关系式 2</option>
-                                    <option value="2">关系式 3</option>
-                                </select>
-
-                                <label for="franklin-helper-left" data-franklin-i18n="helper_left">A 项</label>
-                                <select id="franklin-helper-left">
-                                    <option value="S">S</option>
-                                    <option value="P">P</option>
-                                    <option value="M">M</option>
-                                </select>
-
-                                <label for="franklin-helper-right" data-franklin-i18n="helper_right">B 项</label>
-                                <select id="franklin-helper-right">
-                                    <option value="P">P</option>
-                                    <option value="S">S</option>
-                                    <option value="M">M</option>
-                                </select>
-
-                                <button id="franklin-helper-apply" class="franklin-button franklin-button-secondary" type="button" data-franklin-i18n="helper_apply">生成关系式</button>
-                            </div>
-                        </fieldset>
-
-                        <fieldset class="franklin-input-group" aria-describedby="franklin-form-error">
-                            <legend data-franklin-i18n="input_title">结构化输入</legend>
-                            <div class="franklin-editor-grid">
-                                <fieldset class="franklin-statement-editor" data-statement-index="0" aria-describedby="franklin-form-error">
-                                    <legend class="franklin-editor-legend">关系式 1</legend>
-                                    <label for="franklin-relation-0" data-franklin-i18n="relation_label">关系</label>
-                                    <select id="franklin-relation-0" data-field="relation">
-                                        <option value="EXCL" data-franklin-i18n="relation_excl">排除（上划楔号）</option>
-                                        <option value="OVERLAP" data-franklin-i18n="relation_overlap">不完全排除/重叠（普通楔号，非“或”）</option>
-                                    </select>
-                                    <div class="franklin-term-row">
-                                        <label for="franklin-left-term-0" data-franklin-i18n="left_term">左项</label>
-                                        <select id="franklin-left-term-0" data-field="left-term"><option>S</option><option>P</option><option>M</option></select>
-                                        <label class="franklin-check" for="franklin-left-negated-0"><input id="franklin-left-negated-0" data-field="left-negated" type="checkbox"> <span data-franklin-i18n="complement_left">左项取补集</span></label>
-                                    </div>
-                                    <div class="franklin-term-row">
-                                        <label for="franklin-right-term-0" data-franklin-i18n="right_term">右项</label>
-                                        <select id="franklin-right-term-0" data-field="right-term"><option>S</option><option>P</option><option>M</option></select>
-                                        <label class="franklin-check" for="franklin-right-negated-0"><input id="franklin-right-negated-0" data-field="right-negated" type="checkbox"> <span data-franklin-i18n="complement_right">右项取补集</span></label>
-                                    </div>
-                                </fieldset>
-
-                                <fieldset class="franklin-statement-editor" data-statement-index="1" aria-describedby="franklin-form-error">
-                                    <legend class="franklin-editor-legend">关系式 2</legend>
-                                    <label for="franklin-relation-1" data-franklin-i18n="relation_label">关系</label>
-                                    <select id="franklin-relation-1" data-field="relation">
-                                        <option value="EXCL" data-franklin-i18n="relation_excl">排除（上划楔号）</option>
-                                        <option value="OVERLAP" data-franklin-i18n="relation_overlap">不完全排除/重叠（普通楔号，非“或”）</option>
-                                    </select>
-                                    <div class="franklin-term-row">
-                                        <label for="franklin-left-term-1" data-franklin-i18n="left_term">左项</label>
-                                        <select id="franklin-left-term-1" data-field="left-term"><option>S</option><option>P</option><option>M</option></select>
-                                        <label class="franklin-check" for="franklin-left-negated-1"><input id="franklin-left-negated-1" data-field="left-negated" type="checkbox"> <span data-franklin-i18n="complement_left">左项取补集</span></label>
-                                    </div>
-                                    <div class="franklin-term-row">
-                                        <label for="franklin-right-term-1" data-franklin-i18n="right_term">右项</label>
-                                        <select id="franklin-right-term-1" data-field="right-term"><option>S</option><option>P</option><option>M</option></select>
-                                        <label class="franklin-check" for="franklin-right-negated-1"><input id="franklin-right-negated-1" data-field="right-negated" type="checkbox"> <span data-franklin-i18n="complement_right">右项取补集</span></label>
-                                    </div>
-                                </fieldset>
-
-                                <fieldset class="franklin-statement-editor" data-statement-index="2" aria-describedby="franklin-form-error">
-                                    <legend class="franklin-editor-legend">关系式 3</legend>
-                                    <label for="franklin-relation-2" data-franklin-i18n="relation_label">关系</label>
-                                    <select id="franklin-relation-2" data-field="relation">
-                                        <option value="EXCL" data-franklin-i18n="relation_excl">排除（上划楔号）</option>
-                                        <option value="OVERLAP" data-franklin-i18n="relation_overlap">不完全排除/重叠（普通楔号，非“或”）</option>
-                                    </select>
-                                    <div class="franklin-term-row">
-                                        <label for="franklin-left-term-2" data-franklin-i18n="left_term">左项</label>
-                                        <select id="franklin-left-term-2" data-field="left-term"><option>S</option><option>P</option><option>M</option></select>
-                                        <label class="franklin-check" for="franklin-left-negated-2"><input id="franklin-left-negated-2" data-field="left-negated" type="checkbox"> <span data-franklin-i18n="complement_left">左项取补集</span></label>
-                                    </div>
-                                    <div class="franklin-term-row">
-                                        <label for="franklin-right-term-2" data-franklin-i18n="right_term">右项</label>
-                                        <select id="franklin-right-term-2" data-field="right-term"><option>S</option><option>P</option><option>M</option></select>
-                                        <label class="franklin-check" for="franklin-right-negated-2"><input id="franklin-right-negated-2" data-field="right-negated" type="checkbox"> <span data-franklin-i18n="complement_right">右项取补集</span></label>
-                                    </div>
-                                </fieldset>
-                            </div>
-                            <p id="franklin-form-error" class="franklin-error" role="alert" hidden></p>
-                        </fieldset>
-
-                        <div id="franklin-target-wrap" class="franklin-target-control">
-                            <label for="franklin-target" data-franklin-i18n="target_label">三元组目标项</label>
-                            <select id="franklin-target">
-                                <option value="0" data-franklin-i18n="target_1">关系式 1</option>
-                                <option value="1" data-franklin-i18n="target_2">关系式 2</option>
-                                <option value="2" data-franklin-i18n="target_3">关系式 3</option>
-                            </select>
-                        </div>
-
-                        <div class="franklin-actions">
-                            <button id="franklin-analyze" class="franklin-button" type="button" data-franklin-i18n="analyze">开始逐步核验</button>
-                            <button id="franklin-reset" class="franklin-button franklin-button-secondary" type="button" data-franklin-i18n="reset">重置为 1883 规范三元组</button>
-                        </div>
-                    </div>
-
-                    <section class="franklin-preview" data-source-ids="A-P1 A-S1 A-S4" aria-labelledby="franklin-preview-title">
-                        <h3 id="franklin-preview-title" data-franklin-i18n="preview_title">四层规范化预览</h3>
-                        <div class="franklin-table-wrap" tabindex="0" role="region" aria-labelledby="franklin-preview-title">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th scope="col" data-franklin-i18n="role_header">角色</th>
-                                        <th scope="col" data-franklin-i18n="phrase_header">原始文献读法：文献支持语句</th>
-                                        <th scope="col" data-franklin-i18n="historical_header">历史转写</th>
-                                        <th scope="col" data-franklin-i18n="normalized_header">现代集合规范化：有符号规范式</th>
-                                        <th scope="col" data-franklin-i18n="set_header">现代集合条件</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="franklin-preview-body"></tbody>
-                            </table>
-                        </div>
-                        <p class="franklin-source-line">LF-R2, LF-R3 — A-P1: Ladd 1883, pp. 25–26; A-S1: Russinoff 1999; A-S4: Cook 2025</p>
-                    </section>
-
-                    <section class="franklin-process" aria-labelledby="franklin-steps-title">
-                        <h3 id="franklin-steps-title" data-franklin-i18n="steps_title">获许可步骤</h3>
-                        <ol id="franklin-step-list" class="franklin-step-list"></ol>
-                        <div class="franklin-step-navigation">
-                            <button id="franklin-previous" class="franklin-button franklin-button-secondary" type="button" data-franklin-i18n="previous">上一步</button>
-                            <button id="franklin-next" class="franklin-button" type="button" data-franklin-i18n="next">下一步</button>
-                            <button id="franklin-show-all" class="franklin-button franklin-button-secondary" type="button" data-franklin-i18n="show_all">显示全部步骤</button>
-                        </div>
-                    </section>
-
-                    <section class="franklin-result" aria-labelledby="franklin-result-title">
-                        <h3 id="franklin-result-title" data-franklin-i18n="result_title">最终诊断</h3>
-                        <p><strong id="franklin-result-code">—</strong></p>
-                        <p id="franklin-result-text"></p>
-                        <p id="franklin-result-detail" class="franklin-result-detail"></p>
-                    </section>
-                    <p id="franklin-status" class="franklin-visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
-                </section>
-            </div>
-        </div>
-
-      
-        <button id="theme1-accordion-3" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme1-panel-3" data-i18n="acc_3">3. 沈有乾1927年的阐释与发展</button>
-        <div id="theme1-panel-3" class="panel">
-            <p data-i18n="p_3_1">1927年，<a href="scholar.html?id=shen-youqian" class="scholar-link">沈有乾 (Eugene Shen)</a> 发表<a href="#ref-shen-1927" class="ref-link">论文</a>，阐释并发展 Ladd-Franklin 的记号、八种命题形式、变换方法，以及把三段论推理归约到反三段论框架的做法。该文不是系统 D 的证明，也不以捍卫几何性质为主旨。</p>
-            <p data-i18n="p_3_2">时间顺序是：沈有乾的论文发表于1927年；Ladd-Franklin 的<a href="#ref-lf-1928" class="ref-link">优先权说明</a>发表于1928年，并对 W. E. Johnson 涉及“Antilogism”一词的未注明使用提出指称；Ladd-Franklin 后来引用了沈有乾。因此，沈有乾不可能是在回应尚未发生的1928年优先权争议。</p>
-        </div>
-        <button id="theme1-accordion-4" class="accordion" type="button" disabled aria-disabled="true" aria-expanded="true" aria-controls="theme1-panel-4" data-i18n="acc_4">4. C.I. Lewis 对 CLF 的评价与体系演变</button>
-        <div id="theme1-panel-4" class="panel">
-            <p data-i18n="p_4_1">本项目将比较 C.I. Lewis 的<a href="#ref-lewis-1918" class="ref-link">著作</a>对 Ladd-Franklin 的引用与两套体系的不同形式背景。现阶段不能据此断言一条从反三段论直接通向严格蕴涵或系统 D 的线性演化路径；这种关系需要文献证据和明确的形式比较。</p>
-        </div>
-
-        <h2 data-i18n="acc_5">5. 参考资料</h2>
-        <div class="reference-panel">
-            <ul class="pub-list">
-                <li id="ref-lf-1883">Ladd-Franklin, C. (1883). <a href="https://archive.org/details/studiesinlogic00gilmgoog" target="_blank" rel="noopener noreferrer">On the Algebra of Logic</a>. In C. S. Peirce (Ed.), <em>Studies in Logic</em> (pp. 17-71). Boston: Little, Brown, and Company.</li>
-                
-                <li id="ref-lf-1928">Ladd-Franklin, C. (1928). <a href="https://academic.oup.com/mind/article-abstract/XXXVII/148/532/981332" target="_blank" rel="noopener noreferrer">The Antilogism</a>. <em>Mind</em>, 37(148), 532-534.</li>
-                
-                <li id="ref-shen-1927">Shen, E. (1927). <a href="https://academic.oup.com/mind/article-abstract/XXXVI/141/54/948757" target="_blank" rel="noopener noreferrer">The Ladd-Franklin Formula in Logic: The Antilogism</a>. <em>Mind</em>, 36(141), 54-60.</li>
-                
-                <li id="ref-cook-ajl">Cook, R. T. (2025). <a href="https://ojs.victoria.ac.nz/ajl/article/download/8246/8667/16185" target="_blank" rel="noopener noreferrer">Understanding Christine Ladd-Franklin’s Logic</a>. <em>Australasian Journal of Logic</em>, 22(4).</li>
-                
-                
-                <li id="ref-lewis-1918">Lewis, C.I. (1918). <em>A Survey of Symbolic Logic</em>. Berkeley: University of California Press.</li>
-                
-                <li id="ref-lewis-1959">Lewis, C.I. &amp; Langford, C.H. (1959). <a href="https://www.hist-analytic.com/Lewisstrict.pdf" target="_blank" rel="noopener noreferrer"><em>Symbolic Logic</em></a> (2nd ed.). New York: Dover Publications.</li>
-            </ul>
-        </div>
-    </main>
-
-    <footer>
-        <p data-i18n="footer_text">&copy; 2026 Project on Early Chinese Logicians &amp; Modal Logic.</p>
-    </footer>
-
-    <script src="script.js"></script>
-    <script src="js/franklin-explorer.js"></script>
-    <script src="js/research-1.js"></script>
+</details>
+<button type="button" id="franklin-reset" ><span class="zh" lang="zh-Hans">回到鲸的例子</span>
+<span class="en" lang="en">Reset to whales</span></button></div>
+<p>
+  <span class="zh" lang="zh-Hans">保留前两句，得到“没有鱼是鲸”。如果保留第一句和第三句，得到的则是“有些鱼是哺乳动物”。</span>
+<span class="en" lang="en">Keep lines 1 and 2 to get “No fish are whales”. Keep lines 1 and 3 instead to get “Some fish are mammals”.</span></p>
+</div>
+<p>
+  <span class="zh" lang="zh-Hans">这种改写抓住了“不能同时为真”。读 Lewis 时也可以从不可能性入手。若 p 严格蕴涵 q，那么 p 与 ∼q 同时成立是不可能的。一个从类的排斥出发，一个从命题的可能性出发，都让我们把目光转向反例。</span>
+<span class="en" lang="en">This reformulation focuses on what cannot hold together. Lewis’s strict implication also invites a reading in terms of impossibility. If p strictly implies q, then p together with ∼q is impossible. Class exclusion and propositional possibility both direct attention to a potential counterexample.</span></p>
+<a href="lewis.html" class="text-link"><span class="zh" lang="zh-Hans">读 Lewis 对严格蕴涵的定义</span>
+<span class="en" lang="en">Read Lewis’s definition of strict implication</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section id="references" class="chapter">
+        <span id="theme1-panel-4" class="anchor"></span><span id="theme1-accordion-4" class="anchor"></span>
+        <h2><small>04</small><span class="zh" lang="zh-Hans">文献选读</span>
+<span class="en" lang="en">Selected sources</span></h2>
+        <ul class="sources"><li id="ref-shen-1927"><time>1927</time><div>Eugene Shen · 沈有乾<br><a href="https://doi.org/10.1093/mind/XXXVI.141.54" target="_blank" rel="noopener noreferrer">The Ladd-Franklin Formula in Logic: The Antilogism ↗</a><small>Mind 36 (141), 54–60 · 55, 58</small></div>
+</li>
+<li id="ref-lf-1883"><time>1883</time><div>Christine Ladd<br><a href="https://archive.org/details/studiesinlogic00gilmgoog" target="_blank" rel="noopener noreferrer">On the Algebra of Logic ↗</a><small>Studies in Logic, 17–71 · 25–26, 37–41</small></div>
+</li>
+<li id="ref-lf-1912"><time>1912</time><div>Christine Ladd-Franklin<br><a href="https://www.unav.es/gep/ImplicationExistenceLogic1912.pdf" target="_blank" rel="noopener noreferrer">Implication and Existence in Logic ↗</a><small>The Philosophical Review 21, 641–665 · 647–649</small></div>
+</li>
+<li id="ref-lf-1928"><time>1928</time><div>Christine Ladd-Franklin<br><a href="https://academic.oup.com/mind/article-abstract/XXXVII/148/532/981332" target="_blank" rel="noopener noreferrer">The Antilogism ↗</a><small>Mind 37 (148), 532–534</small></div>
+</li>
+<li id="ref-uckelman"><time>2021</time><div>Sara L. Uckelman<br><a href="https://durham-repository.worktribe.com/OutputFile/1249567#page=27" target="_blank" rel="noopener noreferrer">What Problem Did Ladd-Franklin (Think She) Solve(d)? ↗</a><small>Notre Dame Journal of Formal Logic 62 (3), 527–552 · Manuscript pp. 27–28</small></div>
+</li>
+<li id="ref-cook-2025"><time><span id="ref-cook-ajl" class="anchor"></span>2025</time><div>Roy T. Cook<br><a href="https://doi.org/10.26686/ajl.v22i4.8246" target="_blank" rel="noopener noreferrer">Understanding Christine Ladd-Franklin’s Logic ↗</a><small>Australasian Journal of Logic 22 (4), 366–395</small></div>
+</li>
+<li id="ref-lewis-1918"><time>1918</time><div>C. I. Lewis<br><a href="https://archive.org/details/asurveyofsymboli00lewiuoft" target="_blank" rel="noopener noreferrer">A Survey of Symbolic Logic ↗</a><small>University of California Press · Ch. V</small></div>
+</li>
+<li id="ref-lewis-1932"><time><span id="ref-lewis-1959" class="anchor"></span>1932</time><div>C. I. Lewis &amp; C. H. Langford<br><a href="https://www.filosoficas.unam.mx/~morado/Cursos/17Modal/LewisAppendix.pdf" target="_blank" rel="noopener noreferrer">Symbolic Logic · Appendix II ↗</a><small>The Structure of the System of Strict Implication · Dover 1959, 492–502</small></div>
+</li>
+</ul><a href="sources.html" class="text-link"><span class="zh" lang="zh-Hans">查阅全部文献</span>
+<span class="en" lang="en">All sources</span> <span aria-hidden="true">→</span></a>
+      </section>
+</article></div>
+<div class="next"><div class="kicker"><span class="zh" lang="zh-Hans">下一篇</span>
+<span class="en" lang="en">Next essay</span></div>
+<a href="research-2.html" class="text-link"><span class="zh" lang="zh-Hans">沈有鼎 · 一条脚注里的证明</span>
+<span class="en" lang="en">Shen Yuting · A proof in a footnote</span> <span aria-hidden="true">→</span></a></div>
+  </main>
+  <footer><div class="frame end"><div><strong><span class="zh" lang="zh-Hans">中国逻辑学家与早期模态逻辑</span><span class="en" lang="en">Chinese Logicians and Early Modal Logic</span></strong>
+  <small><span class="zh" lang="zh-Hans">祝瑞 整理</span><span class="en" lang="en">Edited by Rui Zhu</span>　·　2026</small></div>
+  <div><a href="https://github.com/Raycaesar/CN_logicians_EML" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://github.com/Raycaesar/CN_logicians_EML/discussions/1" target="_blank" rel="noopener noreferrer"><a href="https://ray-logic-lab.pages.dev/"
+   target="_blank"
+   rel="noopener noreferrer">
+  <span class="zh" lang="zh-Hans">个人主页</span>
+  <span class="en" lang="en">Personal Website</span> ↗
+</a><span class="zh" lang="zh-Hans">讨论与勘误</span><span class="en" lang="en">Discussion</span> ↗</a> <a href="#top"><span class="zh" lang="zh-Hans">页首</span><span class="en" lang="en">Top</span> ↑</a></div></div></footer>
 </body>
 </html>
